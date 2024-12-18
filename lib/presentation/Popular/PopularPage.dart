@@ -116,6 +116,27 @@ class Popularpage extends StatelessWidget {
                                       color: Colors.amber,
                                     ),
                                   ),
+<<<<<<< HEAD
+=======
+                                  // Obx(() {
+                                  //   return Container(
+                                  //     width: 30.w,
+                                  //     height: 27.h,
+                                  //     decoration: BoxDecoration(
+                                  //       color: Colors.grey.shade100,
+                                  //       borderRadius: BorderRadius.circular(30.r),
+                                  //     ),
+                                  //     child: Icon(
+                                  //       favoriteController.isFavorite(item['image'].toString())
+                                  //           ? Icons.favorite
+                                  //           : Icons.favorite_border,
+                                  //       color: favoriteController.isFavorite(item['image'].toString())
+                                  //           ? Color(0xFFEB1C23)
+                                  //           : Colors.grey,
+                                  //     ),
+                                  //   );
+                                  // }),
+>>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
                                 ],
                               ),
                             ],
