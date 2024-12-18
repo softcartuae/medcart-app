@@ -23,13 +23,8 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       child: GetMaterialApp(
         title: 'Flutter Demo',
-<<<<<<< HEAD
         home: ViewPage(),
         // initialRoute: AppRoutes.Splash,
-=======
-        // home: ViewPage(),
-        initialRoute: AppRoutes.Splash,
->>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
         getPages: AppPages.Lists,
         debugShowCheckedModeBanner: false,
       ),

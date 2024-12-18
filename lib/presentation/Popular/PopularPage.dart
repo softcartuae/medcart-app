@@ -116,8 +116,6 @@ class Popularpage extends StatelessWidget {
                                       color: Colors.amber,
                                     ),
                                   ),
-<<<<<<< HEAD
-=======
                                   // Obx(() {
                                   //   return Container(
                                   //     width: 30.w,
@@ -136,7 +134,6 @@ class Popularpage extends StatelessWidget {
                                   //     ),
                                   //   );
                                   // }),
->>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
                                 ],
                               ),
                             ],

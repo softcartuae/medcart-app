@@ -1,78 +1,15 @@
-<<<<<<< HEAD
-=======
 import 'dart:convert';
->>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-<<<<<<< HEAD
-import 'package:get/get_core/src/get_main.dart';
-
-import '../../data/models/brand_models.dart';
-import '../../data/models/category_models.dart';
-=======
 import 'package:http/http.dart' as http;
 import '../home_screen/model/Home_Model.dart';
->>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
 import 'BrandProducts.dart';
 
 class Brandpage extends StatelessWidget {
   Brandpage({super.key});
 
-<<<<<<< HEAD
-  final BrandModel brandModel = BrandModel();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 60.h,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          itemCount: brandModel.imageUrls.length,
-          shrinkWrap: true,
-          itemBuilder: (context, index) {
-            return GestureDetector(
-              onTap: () {
-                Get.to(BrandProductsPage(
-                  brandName: brandModel.text1[index], // Provide a brand name
-                  products: brandModel.brandProducts[index], // Pass the products
-                ),);
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Container(
-                  width: 140.w,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Colors.grey),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.shade200,
-                        blurRadius: 4,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Image.network(
-                    brandModel.imageUrls[index],
-                    width: 138.w,
-                    height: 80.h,
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-=======
   Future<List<Brand>> fetchBrands() async {
     const String url = 'https://tackletips.in/api/index'; // Update with your API URL
     try {
@@ -152,7 +89,7 @@ class Brandpage extends StatelessWidget {
                         ],
                       ),
                       child: Image.network(
-                       "https://tackletips.in/uploads/brands/logo/${brand.brandImage}",
+                        "https://tackletips.in/uploads/brands/logo/${brand.brandImage}",
                         width: 138.w,
                         height: 80.h,
                         fit: BoxFit.fill,
@@ -168,4 +105,3 @@ class Brandpage extends StatelessWidget {
     );
   }
 }
->>>>>>> 62550bef9380fb58beec11283df4e252d18c8fc0
