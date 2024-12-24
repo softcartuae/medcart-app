@@ -1,473 +1,153 @@
-import 'dart:convert';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:fishing_tackles/presentation/ProductView/ProductView.dart';
-import 'package:fishing_tackles/presentation/home_screen/model/Home_Model.dart';
-import 'package:fishing_tackles/widgets/app_bar/Appbar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:get/get.dart';
-import 'package:http/http.dart'as http;
+import 'package:flutter/services.dart';
+import 'package:telr_payment_gateway/telr_payment_gateway.dart';
 
-class ApiService {
-  final String baseUrl = 'https://tackletips.in/api/index';
-  final box = GetStorage();
-  Future<ApiResponse?> fetchApiResponse() async {
-    try {
-      final response = await http.get(Uri.parse(baseUrl));
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> data = json.decode(response.body);
-        return ApiResponse.fromJson(data['data']);
-      } else {
-        throw Exception('Failed to load data: ${response.statusCode}');
-      }
-    } catch (e) {
-      print("Error in fetchApiResponse: $e");
-      return null;
-    }
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Telr Payment Demo',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: PaymentScreen(),
+    );
   }
 }
 
-
-class ViewPageController extends GetxController {
-  var isLoading = true.obs;
-  var apiResponse = Rx<ApiResponse?>(null);
-  var activeIndex = 0.obs;
-
-  final ApiService _apiService = ApiService();
-
-  Future<void> fetchApiResponse() async {
-    try {
-      isLoading.value = true;
-      final result = await _apiService.fetchApiResponse();
-      if (result != null) {
-        apiResponse.value = result;
-      } else {
-        throw Exception("No data received from the API");
-      }
-    } catch (e) {
-      print("Error in fetchApiResponse: $e");
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  void setActiveIndex(int index) {
-    activeIndex.value = index;
-  }
+class PaymentScreen extends StatefulWidget {
+  @override
+  _PaymentScreenState createState() => _PaymentScreenState();
 }
 
+class _PaymentScreenState extends State<PaymentScreen> {
+  // Example store credentials for testing
+  final String storeId = "31730"; // Replace with your actual store ID
+  final String secretKey = "6QsRj-Wxw7S@R6sz"; // Replace with your actual secret key
+  final String amount = "20"; // Payment amount
+  final String currency = "AED"; // Currency
+  final String transactionType = "sale"; // Transaction type
+  final String language = "EN"; // Language
+  String _platformVersion = 'Unknown'; // To track platform version
 
+  @override
+  void initState() {
+    super.initState();
+    initPlatformState();
+  }
 
-class ViewPage extends StatelessWidget {
-  ViewPage({Key? key}) : super(key: key);
+  // Initialize platform state asynchronously
+  Future<void> initPlatformState() async {
+    String platformVersion;
+    try {
+      platformVersion = await TelrPaymentGateway.platformVersion ?? 'Unknown platform version';
+    } on PlatformException {
+      platformVersion = 'Failed to get platform version.';
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _platformVersion = platformVersion;
+    });
+  }
+
+  // Method to initiate payment using Telr Payment Gateway
+  Future<void> initiatePayment() async {
+    try {
+      // Log the payment parameters for debugging purposes
+      print("Initiating Payment with the following details:");
+      print("Store ID: $storeId");
+      print("Secret Key: $secretKey");
+      print("Amount: $amount");
+      print("Currency: $currency");
+      print("Transaction Type: $transactionType");
+      print("Language: $language");
+
+      // Log billing details
+      print("Billing Details:");
+      print("Name: John Doe");
+      print("Email: john.doe@example.com");
+      print("Phone: 528636596");
+      print("City: Dubai");
+      print("Country: AE");
+
+      // Call TelrPaymentGateway to initiate the payment and get the response
+      String message = await TelrPaymentGateway.callTelRForTransaction(
+        store_id: storeId,
+        key: secretKey,
+        amount: amount,
+        app_install_id: "123456", // Your app install ID
+        app_name: "TelR",
+        app_user_id: "12345", // User ID
+        app_version: "1.0.0", // App version
+        sdk_version: "123", // SDK version
+        mode: "1", // Set mode to "0" for test, "1" for live mode
+        tran_type: transactionType,
+        tran_cart_id: "1003", // Transaction Cart ID
+        desc: "Test Payment", // Payment description
+        tran_lang: language,
+        tran_currency: currency,
+        bill_city: "Dubai", // Billing city
+        bill_country: "AE", // Billing country
+        bill_region: "Dubai", // Billing region
+        bill_address: "SIT GTower", // Billing address
+        bill_first_name: "John", // Billing first name
+        bill_last_name: "Doe", // Billing last name
+        bill_title: "Mr", // Billing title
+        bill_email: "john.doe@example.com", // Billing email
+        bill_phone: "528636596", // Billing phone
+      ) ?? 'Unknown Message';
+
+      // Print the response message (URL or status)
+      print("Telr Payment Response: $message");
+
+      // Check if the response is success or failure
+      if (message == "SUCCESS") {
+        print("Payment successful!");
+      } else {
+        print("Payment failed with response: $message");
+      }
+
+      // Show feedback to the user based on payment success or failure
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message == "SUCCESS" ? "Payment Successful!" : "Payment Failed!"),
+        ),
+      );
+    } catch (e) {
+      // Catch any errors and print debug information
+      print("Error occurred during payment process: $e");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('An error occurred during payment!')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Get the controller instance
-    final controller = Get.put(ViewPageController());
-
-    // Fetch the data when the page is initialized
-    controller.fetchApiResponse();
-
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: 'Home',
+      appBar: AppBar(
+        title: Text('Telr Payment Gateway'),
       ),
-      body: Obx(() {
-        if (controller.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
-        } else if (controller.apiResponse.value == null) {
-          return const Center(child: Text('No data available'));
-        } else {
-          final data = controller.apiResponse.value!;
-          // Create a list of widgets to be dynamically rendered
-          final sections = [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Search...',
-                        hintStyle: TextStyle(color: Colors.black),
-                        suffixIcon: Icon(Icons.search),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide.none,
-                        ),
-                        filled: true,
-                        fillColor: Colors.grey.shade100,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Container(
-                    height: 40.h,
-                    width: 50.w,
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Icon(Icons.filter_alt, color: Colors.white),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 16.h),
-            _buildCarousel(data.slider),
-            SizedBox(height: 13.h),
-            Brandd(data.brands),
-            SizedBox(height: 13.h),
-            categoryy(data.category),
-            SizedBox(height: 13.h),
-            _buildSection('Products', data.seasonalProduct,"https://tackletips.in/uploads/product/"),
-            SizedBox(height: 13.h),
-            _buildSection('Offers', data.offer,"https://tackletips.in/uploads/offer/"),
-            SizedBox(height: 13.h),
-            _buildSection('NewProducts', data.newProducts,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewReal', data.newReal,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewRod', data.newRod,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewLine', data.newLine,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewLure', data.newLure,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewAccessories', data.newAccessories,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewTerminal', data.newTerminal,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewApparel', data.newApparel,""),
-            SizedBox(height: 13.h),
-            _buildSection('NewSpare', data.newSpare,""),
-            SizedBox(height: 13.h),
-            _buildSection('Featured', data.featured,""),
-            SizedBox(height: 13.h),
-            Brandd(data.featBrands),
-          ];
-
-          return ListView.builder(
-            padding: EdgeInsets.zero,
-            itemCount: sections.length,
-            itemBuilder: (context, index) {
-              return sections[index];
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('Running on: $_platformVersion\n'),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () async {
+              // Trigger payment when the button is clicked
+              await initiatePayment();
             },
-          );
-        }
-      }),
-    );
-  }
-
-  Widget _buildCarousel(List<Sliderss> sliders) {
-    final controller = Get.put(ViewPageController());
-    return Column(
-      children: [
-        CarouselSlider(
-          options: CarouselOptions(
-            height: 150.h,
-            enlargeCenterPage: true,
-            aspectRatio: 16 / 9,
-            viewportFraction: 0.9,
-            onPageChanged: (index, reason) {
-              controller.setActiveIndex(index);
-            },
+            child: Text('Pay Now'),
           ),
-          items: sliders.map((slider) {
-            return Builder(
-              builder: (BuildContext context) {
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                          "https://tackletips.in/uploads/home-slider/${slider.imgName}"),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                );
-              },
-            );
-          }).toList(),
-        ),
-        SizedBox(height: 8), // Add some space between carousel and indicator
-        Obx(() {
-          return AnimatedSmoothIndicator(
-            activeIndex: controller.activeIndex.value, // Use the reactive variable for the active index
-            count: sliders.length, // The number of images in the carousel
-            effect: ExpandingDotsEffect(
-              activeDotColor: Colors.black,
-              dotColor: Colors.grey.shade300,
-              dotHeight: 8.0,
-              dotWidth: 8.0,
-              expansionFactor: 3.0,
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  // Section Builder
-  Widget _buildSection(String title, List<Product> products, String ImageUrl) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12.w),
-          child: Text(
-            title,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ),
-        SizedBox(height: 10.h,),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 13.w),
-          child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // 2 items per row
-              crossAxisSpacing: 12, // Space between columns
-              mainAxisSpacing: 12, // Space between rows
-              childAspectRatio: 0.8, // Adjust the aspect ratio for the cards
-            ),
-            shrinkWrap: true, // Allow GridView to fit its height
-            physics: const NeverScrollableScrollPhysics(), // Disable scrolling (handled by parent ListView)
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              return GestureDetector(
-                // onTap: () {
-                //   // Navigate to a product details page (if needed)
-                //   Get.to(() => Productview(
-                //     name: product.name,
-                //     image: product.productImage,
-                //     price: product.productPrice.toString(),
-                //     description: product.description ?? '',
-                //   ));
-                // },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.shade200,
-                        blurRadius: 5,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(height: 10.h),
-                        Image.network(
-                          "${ImageUrl}/${product.productImage}",
-                          height: 100,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                          const Icon(Icons.broken_image, size: 50),
-                        ),
-                        Text(
-                          product.name,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                        ),
-                        // Text(product.productId,style: TextStyle(
-                        //   fontSize: 12,
-                        //   fontWeight: FontWeight.bold,
-                        // ),
-                        //   textAlign: TextAlign.center,
-                        //   maxLines: 2,
-                        // ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '\₹${product.productPrice}',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.green,
-                              ),
-                            ),
-                            // RatingBar.builder(
-                            //   // initialRating: product.rating ?? 0.0,
-                            //   minRating: 1,
-                            //   direction: Axis.horizontal,
-                            //   itemCount: 5,
-                            //   itemSize: 10,
-                            //   itemPadding: const EdgeInsets.symmetric(horizontal: 2.0),
-                            //   glowColor: Colors.yellow,
-                            //   onRatingUpdate: (rating) {},
-                            //   itemBuilder: (context, _) => const Icon(
-                            //     Icons.star,
-                            //     color: Colors.amber,
-                            //   ),
-                            // ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-
-  Widget Brandd(List<Brand> brand) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 50.h,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: brand.length,
-            itemBuilder: (context, index) {
-              final product = brand[index];
-              // return Card(
-              //   margin: const EdgeInsets.all(8.0),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Image.network(
-              //         "https://tackletips.in/uploads/brands/logo/${product.brandImage}",
-              //         width: 150,
-              //         height: 100,
-              //         fit: BoxFit.cover,
-              //         errorBuilder: (context, error, stackTrace) =>
-              //         const Icon(Icons.broken_image, size: 100),
-              //       ),
-              //     ],
-              //   ),
-              // );
-              return GestureDetector(
-                onTap: () {
-                  print("Tapped Brand ID: ${product.id}");
-                  // You can navigate or perform other actions here
-                  // Get.to(BrandProductsPage(
-                  //   brandName: product.brandName, // Ensure this field exists
-                  // ));
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
-                  child: Container(
-                    width: 140.w,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: Colors.grey),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.shade200,
-                          blurRadius: 4,
-                          spreadRadius: 2,
-                        ),
-                      ],
-                    ),
-                    child: Image.network(
-                      "https://tackletips.in/uploads/brands/logo/${product.brandImage}",
-                      width: 138.w,
-                      height: 80.h,
-                      fit: BoxFit.fill,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Icon(Icons.image_outlined);
-                      },
-                    ),
-                  ),
-                ),
-              );
-
-            },
-          ),
-        ),
-      ],
-    );
-  }
-  Widget categoryy( List<Category> category) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Category",style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),)
-          ],
-        ),
-        SizedBox(height: 16.h),
-        GridView.builder(
-          scrollDirection: Axis.vertical,
-          shrinkWrap: true,
-          gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 20,
-            mainAxisSpacing: 15,
-            mainAxisExtent: 90,
-            // childAspectRatio: 0.8,
-          ),
-          itemCount: category.length,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            final item = category[index];
-            final ImageUrl = "https://tackletips.in/uploads/category/${item.catImage}";
-            return GestureDetector(
-              // onTap: () {
-              //   final products = controller.getProductsByCategory(item['name']!);
-              //   Get.to(() => CategoryProductsPage(
-              //     categoryName: item['name'].toString(),
-              //     products: products,
-              //   ));
-              // },
-              child: Column(
-                children: [
-                  Container(
-                    width: 60.w,
-                    height: 52.h,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(30.r),
-                      color: Colors.white,
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(30.r), // Match the container's border
-                      child: Image.network(
-                        ImageUrl,
-                        fit: BoxFit.fill,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Icon(
-                            Icons.image_not_supported_outlined,
-                            size: 30.w,
-                            color: Colors.grey.shade400,
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  Text(item.name.toString(),style: TextStyle(fontSize: 10.sp),)
-                ],
-              ),
-            );
-          },
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

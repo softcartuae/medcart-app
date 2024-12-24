@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../core/constants/Rest.dart';
 import '../../data/models/popular_models.dart';
 import '../../widgets/Drawer.dart';
 import '../../widgets/app_bar/Appbar.dart';
@@ -57,7 +58,7 @@ class Productview extends StatelessWidget {
                   itemCount: image.length + 2,
                   itemBuilder: (context, index) {
                     return Image.network(
-                      image,
+                      "${RestApi.Image_Url}/product/thumb_images/${image}",
                       height: 200.h,
                       width: 200.w,
                       fit: BoxFit.contain,

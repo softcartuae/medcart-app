@@ -1,38 +1,33 @@
-import 'dart:convert';
-
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:http/http.dart'as http;
+import '../../../tst.dart';
+import '../model/Home_Model.dart';
+import '../service/HomeServcie.dart';
 
 class HomeController extends GetxController {
-  var selectedCategory = 0.obs; // To track the selected category
-  var selectedBottomNavItem = 0.obs; // To track the selected bottom nav item
-  var currentIndex = 0.obs; // To track the current carousel slider index
-  var carouselImages = <String>[].obs; // List for image URLs
-  // List of images for the carousel slider
+  var isLoading = true.obs;
+  var apiResponse = Rx<ApiResponse?>(null);
+  var activeIndex = 0.obs;
 
+  final ApiService _apiService = ApiService();
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchCarouselData();
-  }
-
-  Future<void> fetchCarouselData() async {
-    const String url = 'https://tackletips.in/api/index';
+  Future<void> fetchApiResponse() async {
     try {
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> data = json.decode(response.body);
-        final List sliders = data['data']['slider'];
-        carouselImages.value = sliders
-            .map((slider) => "https://tackletips.in/uploads/home-slider/${slider['img_name']}")
-            .toList();
+      isLoading.value = true;
+      final result = await _apiService.fetchApiResponse();
+      if (result != null) {
+        apiResponse.value = result;
       } else {
-        throw Exception('Failed to load carousel data');
+        throw Exception("No data received from the API");
       }
     } catch (e) {
-      print('Error fetching carousel data: $e');
+      print("Error in fetchApiResponse: $e");
+    } finally {
+      isLoading.value = false;
     }
+  }
+
+  void setActiveIndex(int index) {
+    activeIndex.value = index;
   }
 }

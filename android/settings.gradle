@@ -22,4 +22,8 @@ plugins {
     id "org.jetbrains.kotlin.android" version "1.8.22" apply false
 }
 
+// Include the app module
 include ":app"
+
+// Include any other modules you may have
+include ":telr_payment_gateway" // Add this line if you have the telr_payment_gateway module

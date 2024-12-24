@@ -41,8 +41,13 @@ dependencies:
   carousel_slider:
   smooth_page_indicator:
   flutter_rating_bar:
+  telr_payment_gateway:
   get_storage:
   http:
+  html:
+  xml:
+#  shimmer:
+
 
 dev_dependencies:
   flutter_test:

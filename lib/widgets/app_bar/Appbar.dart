@@ -13,21 +13,21 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     this.onMenuTap,
     this.onNotifiTap,
-     this.avatarUrl,
+    this.avatarUrl,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.transparent, // Transparent to show gradient
       elevation: 0,
       leading: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: 14.w),
+        padding: EdgeInsets.symmetric(horizontal: 14.w),
         child: Row(
           children: [
             Container(
               height: 32.h,
-                width: 38.w,
+              width: 38.w,
               decoration: BoxDecoration(
                 color: Colors.grey.shade200,
                 borderRadius: BorderRadius.circular(30.r),
@@ -52,7 +52,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Colors.white, // Ensure the text is visible on the gradient
           ),
         ),
       ),
@@ -61,22 +61,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Row(
             children: [
-              // Container(
-              //   height: 32.h,
-              //   width: 38.w,
-              //   decoration: BoxDecoration(
-              //     color: Colors.grey.shade200,
-              //     borderRadius: BorderRadius.circular(30.r),
-              //   ),
-              //   child: IconButton(
-              //     icon: Icon(
-              //       Icons.notifications,
-              //       color: Colors.black,
-              //       size: 24.0,
-              //     ),
-              //     onPressed: onNotifiTap,
-              //   ),
-              // ),
               SizedBox(width: 8.w),
               GestureDetector(
                 onTap: () {
@@ -91,6 +75,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
         ),
       ],
+      flexibleSpace: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.black,
+              Colors.grey.shade700,
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+      ),
     );
   }
 

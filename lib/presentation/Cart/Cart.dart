@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
+import '../../core/constants/Rest.dart';
 import '../../data/models/cart_models.dart';
 import '../../widgets/Drawer.dart';
 import '../../widgets/app_bar/Appbar.dart';
@@ -77,7 +78,7 @@ class Cart extends StatelessWidget {
                       child: Row(
                         children: [
                           Image.network(
-                            item['image'],
+                            "${RestApi.Image_Url}/product/thumb_images/${item['image']}",
                             width: 60.w,
                             height: 60.h,
                           ),

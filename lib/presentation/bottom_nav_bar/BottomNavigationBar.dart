@@ -1,4 +1,5 @@
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
+import 'package:fishing_tackles/tst.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +13,7 @@ class CustomBottomNavBar extends StatelessWidget {
   final BottomnavController controller = Get.put(BottomnavController());
 
   final List<Widget> pages = [
+    // ViewPage(),
     Homepage(),
     Order(),
   ];

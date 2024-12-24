@@ -2,6 +2,7 @@
 import 'package:fishing_tackles/routes/App_Pages.dart';
 import 'package:fishing_tackles/routes/App_Routes.dart';
 import 'package:fishing_tackles/tst.dart';
+import 'package:fishing_tackles/tst2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       child: GetMaterialApp(
         title: 'Flutter Demo',
-        home: ViewPage(),
+        home: PaymentScreen(),
         // initialRoute: AppRoutes.Splash,
         getPages: AppPages.Lists,
         debugShowCheckedModeBanner: false,

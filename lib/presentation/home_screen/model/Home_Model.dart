@@ -42,7 +42,8 @@ class ApiResponse {
   factory ApiResponse.fromJson(Map<String, dynamic> json) {
     return ApiResponse(
       seasonalProduct: json['seasonal_product'] != null
-          ? List<Product>.from(json['seasonal_product'].map((x) => Product.fromJson(x)))
+          ? List<Product>.from(
+              json['seasonal_product'].map((x) => Product.fromJson(x)))
           : [],
       offer: json['offer'] != null
           ? List<Product>.from(json['offer'].map((x) => Product.fromJson(x)))
@@ -63,16 +64,20 @@ class ApiResponse {
           ? List<Product>.from(json['new_lure'].map((x) => Product.fromJson(x)))
           : [],
       newAccessories: json['new_accesories'] != null
-          ? List<Product>.from(json['new_accesories'].map((x) => Product.fromJson(x)))
+          ? List<Product>.from(
+              json['new_accesories'].map((x) => Product.fromJson(x)))
           : [],
       newTerminal: json['new_terminal'] != null
-          ? List<Product>.from(json['new_terminal'].map((x) => Product.fromJson(x)))
+          ? List<Product>.from(
+              json['new_terminal'].map((x) => Product.fromJson(x)))
           : [],
       newApparel: json['new_apparel'] != null
-          ? List<Product>.from(json['new_apparel'].map((x) => Product.fromJson(x)))
+          ? List<Product>.from(
+              json['new_apparel'].map((x) => Product.fromJson(x)))
           : [],
       newSpare: json['new_spare'] != null
-          ? List<Product>.from(json['new_spare'].map((x) => Product.fromJson(x)))
+          ? List<Product>.from(
+              json['new_spare'].map((x) => Product.fromJson(x)))
           : [],
       featured: json['featured'] != null
           ? List<Product>.from(json['featured'].map((x) => Product.fromJson(x)))
@@ -87,13 +92,15 @@ class ApiResponse {
           ? List<Brand>.from(json['brands'].map((x) => Brand.fromJson(x)))
           : [],
       category: json['category'] != null
-          ? List<Category>.from(json['category'].map((x) => Category.fromJson(x)))
+          ? List<Category>.from(
+              json['category'].map((x) => Category.fromJson(x)))
           : [],
       blog: json['blog'] != null
           ? List<Blog>.from(json['blog'].map((x) => Blog.fromJson(x)))
           : [],
       testimonial: json['testimonial'] != null
-          ? List<Testimonial>.from(json['testimonial'].map((x) => Testimonial.fromJson(x)))
+          ? List<Testimonial>.from(
+              json['testimonial'].map((x) => Testimonial.fromJson(x)))
           : [],
     );
   }
