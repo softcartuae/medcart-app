@@ -1,28 +1,33 @@
-import 'package:fishing_tackles/presentation/Cart/Cart.dart';
-import 'package:fishing_tackles/presentation/home_screen/page/HomePage.dart';
-import 'package:fishing_tackles/presentation/splash_screen/Splash.dart';
-import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get.dart';
 
-import '../presentation/bottom_nav_bar/BottomNavigationBar.dart';
-import 'App_Routes.dart';
+import '../presentation/Language Selection/language_selection.dart';
+import '../presentation/bottomnav/page/bottom_nav.dart';
+import '../presentation/sign_in_screen/page/login_page.dart';
+import '../presentation/sign_up_screen/page/signup_page.dart';
+import '../presentation/splash_screen/models/splash_page.dart';
+import 'app_routes.dart';
+
 
 class AppPages {
   static var Lists = [
     GetPage(
-      name: AppRoutes.Cart,
-      page: () => Cart(),
+      name: AppRoutes.Splash,
+      page: () => SplashPage(),
+    ),
+    GetPage(
+      name: AppRoutes.Login,
+      page: () => LoginPage(),
+    ),
+    GetPage(
+      name: AppRoutes.SignUp,
+      page: () => SignupPage(),
     ),
     GetPage(
       name: AppRoutes.BottomNav,
       page: () => CustomBottomNavBar(),
-    ),
-    GetPage(
-      name: AppRoutes.Home,
-      page: () => Homepage(),
-    ),
-    GetPage(
-      name: AppRoutes.Splash,
-      page: () => SplashPage(),
+    ),  GetPage(
+      name: AppRoutes.Language,
+      page: () => WelcomePage(),
     ),
   ];
 }

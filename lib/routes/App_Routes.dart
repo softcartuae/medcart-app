@@ -3,6 +3,5 @@ class AppRoutes{
   static const String Login='/login';
   static const String SignUp='/signup';
   static const String BottomNav='/bottomnav';
-  static const String Cart='/cart';
-  static const String Home='/home';
+  static const String Language='/language';
 }

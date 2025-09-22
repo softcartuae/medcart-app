@@ -1,4 +1,4 @@
-package com.example.fishing_tackles
+package com.armaan.minimarket
 
 import io.flutter.embedding.android.FlutterActivity
 

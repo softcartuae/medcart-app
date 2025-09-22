@@ -1,4 +1,4 @@
-name: fishing_tackles
+name: armaan_mini_market
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.2+3
 
 environment:
   sdk: ^3.5.2
@@ -34,21 +34,60 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  get:
-  animated_bottom_navigation_bar:
+#  cupertino_icons: ^1.0.8
+#  get:
+#  animated_bottom_navigation_bar:
+#  flutter_screenutil:
+#  carousel_slider:
+#  smooth_page_indicator:
+#  flutter_rating_bar:
+#  telr_payment_gateway:
+#  get_storage:
+#  http:
+#  html:
+#  xml:
+  cupertino_icons: ^1.0.6
   flutter_screenutil:
+  get:
+  google_fonts:
   carousel_slider:
   smooth_page_indicator:
-  flutter_rating_bar:
-  telr_payment_gateway:
   get_storage:
-  http:
-  html:
-  xml:
-#  shimmer:
-
-
+  lottie:
+#  qr_code_scanner:
+  share_plus:
+  intl_phone_field:
+  flutter_svg:
+  pinput:
+  shimmer:
+  curved_navigation_bar: ^1.0.6
+  intl:
+  firebase_auth: ^5.3.1
+  firebase_core: ^3.6.0
+  cloud_firestore:
+  firebase_app_check:
+  flutter_localization:
+  firebase_messaging:
+  geolocator: ^10.1.0
+  flutter_map_location_marker:
+  latlong2:
+  geocoding:
+  flutter_map:
+  flutter_compass:
+  url_launcher:
+  telr_payment_gateway:
+  flutter_staggered_grid_view:
+  permission_handler:
+  mobile_scanner :
+  cached_network_image:
+  esc_pos_printer:
+  esc_pos_utils:
+  webview_flutter:
+  webview_flutter_wkwebview:
+  webview_flutter_android:
+  pay:
+#  blue_thermal_printer:
+  flutter_animate:
 dev_dependencies:
   flutter_test:
     sdk: flutter
