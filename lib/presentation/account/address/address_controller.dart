@@ -16,6 +16,9 @@ class AddressController extends GetxController {
   final TextEditingController addressController = TextEditingController();
   // var currentLocation = LatLng(0, 0).obs;
   var currentLocation = Rx<LatLng>(LatLng(24.4971, 54.4060));
+  // void onInit() {
+  //   getCurrentLocation();
+  // }
 
   Future<void> fetchCoordinates(String address) async {
     if (address.isEmpty) return;
@@ -23,7 +26,8 @@ class AddressController extends GetxController {
       isLoading.value = true;
       List<Location> locations = await locationFromAddress(address);
       if (locations.isNotEmpty) {
-        currentLocation.value = LatLng(locations[0].latitude, locations[0].longitude);
+        currentLocation.value =
+            LatLng(locations[0].latitude, locations[0].longitude);
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to fetch location: $e');
@@ -31,10 +35,12 @@ class AddressController extends GetxController {
       isLoading.value = false;
     }
   }
+
   Future<void> getCurrentLocation() async {
     isLoading.value = true;
     try {
-      Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
       currentLocation.value = LatLng(position.latitude, position.longitude);
     } catch (e) {
       // Handle error (e.g., permission denied)
@@ -43,14 +49,15 @@ class AddressController extends GetxController {
       isLoading.value = false;
     }
   }
+
   Future<void> reverseGeocode(LatLng coordinates) async {
     try {
       isLoading.value = true;
-      List<Placemark> placemarks =
-      await placemarkFromCoordinates(coordinates.latitude, coordinates.longitude);
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+          coordinates.latitude, coordinates.longitude);
       if (placemarks.isNotEmpty) {
         addressController.text =
-        '${placemarks[0].name}, ${placemarks[0].locality}, ${placemarks[0].country}';
+            '${placemarks[0].name}, ${placemarks[0].locality}, ${placemarks[0].country}';
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to fetch address: $e');
@@ -64,7 +71,7 @@ class AddressController extends GetxController {
     final String token = GetStorage().read('access_token');
     final Map<String, dynamic> requestBody = {
       "address": addressController.text,
-      "latitude":currentLocation.value.latitude,
+      "latitude": currentLocation.value.latitude,
       "longitude": currentLocation.value.longitude,
     };
     try {
@@ -77,18 +84,16 @@ class AddressController extends GetxController {
         },
         body: jsonEncode({
           "address": addressController.text,
-          "latitude":currentLocation.value.latitude,
+          "latitude": currentLocation.value.latitude,
           "longitude": currentLocation.value.longitude,
         }),
       );
-print(requestBody);
-print(token);
+      print(requestBody);
+      print(token);
       if (response.statusCode == 201) {
         final responseData = jsonDecode(response.body);
         print("Response Body: ${response.body}");
-        changeaddress
-        ? Get.off(OrderDetails())
-        : Get.back();
+        changeaddress ? Get.off(OrderDetails()) : Get.back();
         // Get.replace(() => OrderDetails());
         // Get.back(result: true);
 
@@ -99,7 +104,11 @@ print(token);
             context: Get.context!,
             builder: (context) => AlertDialog(
               backgroundColor: Colors.white,
-              title: Text("Delivery Unavailable",style: TextStyle(color: Colors.red,fontWeight: FontWeight.bold),),
+              title: Text(
+                "Delivery Unavailable",
+                style:
+                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+              ),
               content: Text(
                 "Sorry, Your location is outside of Al Reem area. So delivery not available in your location.",
               ),
@@ -108,7 +117,10 @@ print(token);
                   onPressed: () {
                     Navigator.of(context).pop(); // Close the dialog
                   },
-                  child: Text("OK",style: TextStyle(color: Colors.black),),
+                  child: Text(
+                    "OK",
+                    style: TextStyle(color: Colors.black),
+                  ),
                 ),
               ],
             ),
@@ -116,7 +128,7 @@ print(token);
         }
       } else {
         responseMessage.value =
-        "Failed to post address: ${response.statusCode}";
+            "Failed to post address: ${response.statusCode}";
         print("Failed to post address: ${response.statusCode}");
       }
     } catch (e) {

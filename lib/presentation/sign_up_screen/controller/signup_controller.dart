@@ -51,12 +51,12 @@ class SignupController extends GetxController {
   // Send OTP without registering the user
   Future<void> startOtpVerification() async {
     if (_validateForm()) {
-      // final phoneNumber = mobileNoController.text;
-      // if (registeredMobileNumbers.contains(phoneNumber)) {
-      //   Get.snackbar('Error', 'This mobile number is already registered.',
-      //       snackPosition: SnackPosition.BOTTOM);
-      //   return; // Stop the registration process
-      // }
+      final phoneNumber = mobileNoController.text;
+      if (registeredMobileNumbers.contains(phoneNumber)) {
+        Get.snackbar('Error', 'This mobile number is already registered.',
+            snackPosition: SnackPosition.BOTTOM);
+        return; // Stop the registration process
+      }
       isLoading.value = true;
       await sendOtp();
       showOtpField.value = true; // Show OTP field after sending OTP
@@ -135,6 +135,8 @@ class SignupController extends GetxController {
       final double? latitude = GetStorage().read('latitude');
       final double? longitude = GetStorage().read('longitude');
       final String? language = GetStorage().read('selectedLanguage') ?? 'English';
+         String? fcmToken = GetStorage().read('fcm_token');
+
 
       final response = await http.post(
         Uri.parse(Api.Register),
@@ -150,7 +152,8 @@ class SignupController extends GetxController {
           'shop_id': selectedStoreId,
           'latitude': latitude,
           'longitude': longitude,
-          'language': language
+          'language': language,
+           'fcm_token': fcmToken,
         }),
       );
 

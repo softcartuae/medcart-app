@@ -35,45 +35,50 @@ class CustomBottomNavBar extends StatelessWidget {
 
   final List<GlobalKey<NavigatorState>> navigatorKeys = List.generate(
     6,
-        (index) => GlobalKey<NavigatorState>(),
+    (index) => GlobalKey<NavigatorState>(),
   );
 
   @override
   Widget build(BuildContext context) {
-    final BottomNavController bottomNavController = Get.put(BottomNavController());
+    final BottomNavController bottomNavController =
+        Get.put(BottomNavController());
     final CartController cartController = Get.put(CartController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     final HomeController homeController = Get.put(HomeController());
-    final NotificationController notificationController =Get.put(NotificationController()); // Use the existing controller
+    final NotificationController notificationController =
+        Get.put(NotificationController()); // Use the existing controller
 
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
         body: Obx(
-              () {
-                return WillPopScope(
-                  onWillPop: () async {
-                    final NavigatorState? currentNavigator = navigatorKeys[bottomNavController.selectedIndex.value].currentState;
-                    if (currentNavigator != null && currentNavigator.canPop()) {
-                      currentNavigator.pop();
-                      return false; // Prevent the app from closing
-                    } else {
-                      return true; // Allow the app to close if there's nothing to pop
-                    }
-                  },
-                  child: Navigator(
-                    key: navigatorKeys[bottomNavController.selectedIndex.value],
-                    onGenerateRoute: (settings) {
-                      return MaterialPageRoute(
-                        builder: (_) => pages[bottomNavController.selectedIndex.value],
-                      );
-                    },
-                  ),
-                );
+          () {
+            return WillPopScope(
+              onWillPop: () async {
+                final NavigatorState? currentNavigator =
+                    navigatorKeys[bottomNavController.selectedIndex.value]
+                        .currentState;
+                if (currentNavigator != null && currentNavigator.canPop()) {
+                  currentNavigator.pop();
+                  return false; // Prevent the app from closing
+                } else {
+                  return true; // Allow the app to close if there's nothing to pop
+                }
+              },
+              child: Navigator(
+                key: navigatorKeys[bottomNavController.selectedIndex.value],
+                onGenerateRoute: (settings) {
+                  return MaterialPageRoute(
+                    builder: (_) =>
+                        pages[bottomNavController.selectedIndex.value],
+                  );
+                },
+              ),
+            );
           },
         ),
         bottomNavigationBar: Obx(
-              () {
+          () {
             final cartItemCount = cartController.isLoggedIn()
                 ? int.tryParse(cartController.total_quantity.value) ?? 0
                 : cartController.localCartItemCount;
@@ -82,15 +87,19 @@ class CustomBottomNavBar extends StatelessWidget {
               currentIndex: bottomNavController.selectedIndex.value,
               onTap: (index) {
                 if (index == 0) {
-                  navigatorKeys[0].currentState?.popUntil((route) => route.isFirst);
+                  navigatorKeys[0]
+                      .currentState
+                      ?.popUntil((route) => route.isFirst);
                   bottomNavController.updateIndex(index);
                   // homeController.fetchCategories();
-                //   GetStorage().write('selectedButton', 'grocery');
-                //   print('Selected Button: Grocery');
-                } else if (index == 3) { // Wishlist index
+                  //   GetStorage().write('selectedButton', 'grocery');
+                  //   print('Selected Button: Grocery');
+                } else if (index == 3) {
+                  // Wishlist index
                   // Force recreation of the wishlist page and controller
                   navigatorKeys[3] = GlobalKey<NavigatorState>();
-                  Get.delete<WishlistController>(); // Remove existing controller
+                  Get.delete<
+                      WishlistController>(); // Remove existing controller
                   Get.put(WishlistController()); // Create new controller
                 }
                 bottomNavController.updateIndex(index);
@@ -101,7 +110,8 @@ class CustomBottomNavBar extends StatelessWidget {
                   label: languagecontroller.homeText,
                 ),
                 BottomNavigationBarItem(
-                  icon: _buildIcon('assets/categories.svg', 1, bottomNavController),
+                  icon: _buildIcon(
+                      'assets/categories.svg', 1, bottomNavController),
                   label: languagecontroller.categoriesText,
                 ),
                 BottomNavigationBarItem(
@@ -190,7 +200,6 @@ class CustomBottomNavBar extends StatelessWidget {
                 //   ),
                 //   label: languagecontroller.notificationText,
                 // ),
-
               ],
               selectedItemColor: Color(0xFFEB1C23),
               unselectedItemColor: Colors.black,
@@ -200,10 +209,9 @@ class CustomBottomNavBar extends StatelessWidget {
               selectedFontSize: 8.sp,
               unselectedFontSize: 8.sp,
               selectedLabelStyle: TextStyle(
-                fontSize: 8.sp,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0
-              ),
+                  fontSize: 8.sp,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0),
               unselectedLabelStyle: TextStyle(
                 fontSize: 8.sp,
                 letterSpacing: 0, // Adds slight spacing for unselected labels
@@ -216,7 +224,8 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon(String imagePath, int index, BottomNavController controller) {
+  Widget _buildIcon(
+      String imagePath, int index, BottomNavController controller) {
     bool isSelected = controller.selectedIndex.value == index;
     return Container(
       height: 34.h,

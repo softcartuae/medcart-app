@@ -338,10 +338,10 @@ class CheckOutPage extends StatelessWidget {
                         isSelected: cartController.selectedPaymentMethod.value == PaymentMethod.debitCreditCard,
                           onTap: () async {
                             cartController.selectedPaymentMethod.value = PaymentMethod.debitCreditCard;
-                            final paymentUrl = await cartController.initiatePayment();
-                            if (paymentUrl != null) {
-                              showTelrPaymentSheet(paymentUrl);
-                            }
+                            // final paymentUrl = await cartController.initiatePayment();
+                            // if (paymentUrl != null) {
+                            //   showTelrPaymentSheet(paymentUrl);
+                            // }
                           }
                       )),
                       Obx(() => _buildPaymentMethod(

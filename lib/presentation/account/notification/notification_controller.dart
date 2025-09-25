@@ -3,6 +3,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:armaan_mini_market/data/apiClient/api.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'dart:developer';
 
 import '../../../data/models/notification_model.dart';
 
@@ -17,7 +18,7 @@ class NotificationController extends GetxController {
 
   Future<void> fetchNotifications() async {
     if (userId == null) {
-      print('User ID is not available');
+      log('User ID is not available');
       isLoading.value = false;
       return;
     }

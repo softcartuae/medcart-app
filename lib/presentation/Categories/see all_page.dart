@@ -20,7 +20,7 @@ class SeeAllPage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.red,
         appBar: AppBar(
           leading:  IconButton(
             icon: Container(

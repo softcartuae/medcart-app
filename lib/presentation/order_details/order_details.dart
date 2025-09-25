@@ -26,7 +26,7 @@ class OrderDetails extends StatelessWidget {
   final MapController mapController = MapController();
   final SignupController signupController = Get.put(SignupController());
   final WelcomeController languagecontroller = Get.put(WelcomeController());
-final UserController userController = Get.put(UserController());
+  final UserController userController = Get.put(UserController());
   final TextEditingController textController = TextEditingController();
   GetStorage Box = GetStorage();
   @override
@@ -34,12 +34,7 @@ final UserController userController = Get.put(UserController());
     final box = GetStorage();
     final SignupController signupController = Get.put(SignupController());
     final token = box.read('access_token');
-    final amount = [
-      "AED 2",
-      "AED 4",
-      "AED 6",
-      "Custom ✗"
-    ];
+    final amount = ["AED 2", "AED 4", "AED 6", "Custom ✗"];
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
@@ -55,10 +50,10 @@ final UserController userController = Get.put(UserController());
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(
-                      Icons.arrow_back_ios_rounded,
-                      color: Color(0xFFEB1C23),
-                      size: 20.sp,
-                    ))),
+                  Icons.arrow_back_ios_rounded,
+                  color: Color(0xFFEB1C23),
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
@@ -93,95 +88,107 @@ final UserController userController = Get.put(UserController());
                     padding: EdgeInsets.symmetric(horizontal: 14.w),
                     child: token != null
                         ? FutureBuilder<UserModel?>(
-                      future: userController.fetchUserData(), // Fetch user data
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.waiting) {
-                          return Center(child: CircularProgressIndicator());
-                        } else if (snapshot.hasData) {
-                          final user = snapshot.data;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                user?.name ?? 'Name',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16.sp,
-                                ),
-                              ),
-                              Text(
-                                user?.mobileNo ?? 'Ph no:',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 13.sp,
-                                ),
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "${languagecontroller.kmText}: ${user?.distance ?? ''}",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  Column(
-                                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        languagecontroller.totalamountText,
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 12.sp,
-                                        ),
+                            future: userController
+                                .fetchUserData(), // Fetch user data
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return Center(
+                                    child: CircularProgressIndicator());
+                              } else if (snapshot.hasData) {
+                                final user = snapshot.data;
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      user?.name ?? 'Name',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 16.sp,
                                       ),
-                                      if (cartController.isLoggedIn() &&
-                                          cartController.getCartItems().isNotEmpty) ...[
-                                        Obx(() {
-                                          return Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.green,
-                                              // borderRadius: BorderRadius.circular(5.r),
-                                            ),
-                                            child: IntrinsicWidth(
-                                              child: Padding(
-                                                padding: EdgeInsets.symmetric(horizontal: 8.w),
-                                                child: Text(
-                                                  "\AED ${cartController.total_amount.value}",
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 14.sp,
-                                                    color: Colors.white,
-                                                  ),
-                                                ),
+                                    ),
+                                    Text(
+                                      user?.mobileNo ?? 'Ph no:',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13.sp,
+                                      ),
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          "${languagecontroller.kmText}: ${user?.distance ?? ''}",
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        Column(
+                                          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              languagecontroller
+                                                  .totalamountText,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 12.sp,
                                               ),
                                             ),
-                                          );
-                                        }),
-                                      ]
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 10.h),
-                            ],
-                          );
-                        } else {
-                          return Center(child: Text('No user data found.'));
-                        }
-                      },
-                    )
+                                            if (cartController.isLoggedIn() &&
+                                                cartController
+                                                    .getCartItems()
+                                                    .isNotEmpty) ...[
+                                              Obx(() {
+                                                return Container(
+                                                  decoration: const BoxDecoration(
+                                                    color: Colors.green,
+                                                    // borderRadius: BorderRadius.circular(5.r),
+                                                  ),
+                                                  child: IntrinsicWidth(
+                                                    child: Padding(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                              horizontal: 8.w),
+                                                      child: Text(
+                                                        "\AED ${cartController.total_amount.value}",
+                                                        style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 14.sp,
+                                                          color: Colors.white,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              }),
+                                            ]
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 10.h),
+                                  ],
+                                );
+                              } else {
+                                return Center(
+                                    child: Text('No user data found.'));
+                              }
+                            },
+                          )
                         : Center(
-                      child: Text(
-                        languagecontroller.pleaseloginText,
-                        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
-                      ),
-                    ),
+                            child: Text(
+                              languagecontroller.pleaseloginText,
+                              style: TextStyle(
+                                  fontSize: 18.sp, fontWeight: FontWeight.bold),
+                            ),
+                          ),
                   ),
                 ),
               ),
@@ -199,8 +206,7 @@ final UserController userController = Get.put(UserController());
                             left: BorderSide(color: Colors.black38, width: 1),
                             right: BorderSide(color: Colors.black38, width: 1),
                           ),
-                          borderRadius: BorderRadius.circular(10)
-                      ),
+                          borderRadius: BorderRadius.circular(10)),
                       child: Column(
                         children: [
                           // Map Container
@@ -215,24 +221,29 @@ final UserController userController = Get.put(UserController());
                               child: FlutterMap(
                                 mapController: mapController,
                                 options: MapOptions(
-                                  initialCenter: cartController.userLocation.value,
+                                  initialCenter:
+                                      cartController.userLocation.value,
                                   initialZoom: 15.0,
                                   onTap: (tapPosition, point) {
-                                    cartController.currentLocation.value = point;
+                                    cartController.currentLocation.value =
+                                        point;
                                   },
                                 ),
                                 children: [
                                   TileLayer(
-                                    urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                                    urlTemplate:
+                                        'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
                                     subdomains: ['0', '1', '2', '3'],
                                   ),
                                   MarkerLayer(
                                     markers: [
                                       Marker(
-                                        point: cartController.userLocation.value,
+                                        point:
+                                            cartController.userLocation.value,
                                         width: 40.w,
                                         height: 40.h,
-                                        child: Icon(Icons.location_pin, size: 40, color: Colors.red),
+                                        child: Icon(Icons.location_pin,
+                                            size: 40, color: Colors.red),
                                       ),
                                     ],
                                   ),
@@ -244,30 +255,35 @@ final UserController userController = Get.put(UserController());
                             width: double.infinity,
                             padding: EdgeInsets.all(12.w),
                             decoration: BoxDecoration(
-                              color: Colors.white,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey.withOpacity(0.2),
-                                  spreadRadius: 1,
-                                  blurRadius: 4,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
-                              borderRadius: BorderRadius.only(bottomLeft: Radius.circular(10),bottomRight: Radius.circular(10))
-                            ),
+                                color: Colors.white,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.grey.withOpacity(0.2),
+                                    spreadRadius: 1,
+                                    blurRadius: 4,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
+                                borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(10),
+                                    bottomRight: Radius.circular(10))),
                             child: Obx(() {
                               final user = cartController.userData.value!;
                               return Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(Icons.location_on, size: 20.sp, color: Colors.black),
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                              
+                               children: [
+                                  Icon(Icons.location_on,
+                                      size: 20.sp, color: Colors.black),
                                   SizedBox(width: 8.w),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          user['address'] ?? 'No address available',
+                                          user['address'] ??
+                                              'No address available',
                                           style: TextStyle(
                                             fontSize: 12.sp,
                                             color: Colors.black,
@@ -278,7 +294,9 @@ final UserController userController = Get.put(UserController());
                                         SizedBox(height: 4.h),
                                         Text(
                                           "Mobile number: ${user['mobile_no'] ?? ''}",
-                                          style: TextStyle(fontSize: 11.sp, color: Colors.grey[700]),
+                                          style: TextStyle(
+                                              fontSize: 11.sp,
+                                              color: Colors.grey[700]),
                                         ),
                                       ],
                                     ),
@@ -290,7 +308,7 @@ final UserController userController = Get.put(UserController());
                                     child: Text(
                                       'Change',
                                       style: TextStyle(
-                                        color: Colors.black,
+                                        color: Colors.red,
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -306,18 +324,31 @@ final UserController userController = Get.put(UserController());
                     SizedBox(
                       height: 10.h,
                     ),
-                    Text("Special requests",style: TextStyle(fontWeight: FontWeight.w700,color: Colors.black,fontSize: 16.sp),),
+                    Text(
+                      "Special requests",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
+                          fontSize: 16.sp),
+                    ),
                     ListTile(
                       leading: Icon(Icons.chat_bubble_outline),
-                      title: Text("Any special requests?",style: TextStyle(fontWeight: FontWeight.w600),),
-                      subtitle: Text("Anything else we need to know?",style: TextStyle(fontWeight: FontWeight.w500),),
+                      title: Text(
+                        "Any special requests?",
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      subtitle: Text(
+                        "Anything else we need to know?",
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
                       onTap: () {
                         Get.dialog(
                           AlertDialog(
                             title: Text("Special Request"),
                             content: TextField(
                               controller: textController,
-                              decoration: InputDecoration(hintText: "Enter your request here"),
+                              decoration: InputDecoration(
+                                  hintText: "Enter your request here"),
                             ),
                             actions: [
                               TextButton(
@@ -326,7 +357,8 @@ final UserController userController = Get.put(UserController());
                               ),
                               TextButton(
                                 onPressed: () {
-                                  cartController.specialRequest.value = textController.text;
+                                  cartController.specialRequest.value =
+                                      textController.text;
                                   Get.back(); // Close dialog
                                 },
                                 child: Text("Submit"),
@@ -366,25 +398,25 @@ final UserController userController = Get.put(UserController());
                                 ),
                                 child: Center(
                                   child: item['image'] != null &&
-                                      item['image'].isNotEmpty
+                                          item['image'].isNotEmpty
                                       ? Image.network(
-                                    '${Api.ImageUrl}/products/${item['image']}',
-                                    width: 80.w,
-                                    height: 80.h,
-                                    fit: BoxFit.contain,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                        Icon(
+                                          '${Api.ImageUrl}/products/${item['image']}',
+                                          width: 80.w,
+                                          height: 80.h,
+                                          fit: BoxFit.contain,
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  Icon(
+                                            Icons.hide_image_outlined,
+                                            size: 50.sp,
+                                            color: Colors.grey,
+                                          ),
+                                        )
+                                      : Icon(
                                           Icons.hide_image_outlined,
                                           size: 50.sp,
                                           color: Colors.grey,
                                         ),
-                                  )
-                                      : Icon(
-                                    Icons.hide_image_outlined,
-                                    size: 50.sp,
-                                    color: Colors.grey,
-                                  ),
                                 ),
                               ),
                               title: Text(
@@ -404,28 +436,26 @@ final UserController userController = Get.put(UserController());
                                       style: TextStyle(color: Colors.green),
                                     ),
                                     SizedBox(
-                                      width: 5
-                                          .w,
+                                      width: 5.w,
                                     ),
                                     Text(
                                       '*${item['quantity']}',
                                       style: TextStyle(color: Colors.green),
                                     ),
-                                  ]
-                                  else if (Box.read('selectedButton') ==
+                                  ] else if (Box.read('selectedButton') ==
                                       'laundry') ...[
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children:
-                                      (item['services'] as List<dynamic>? ??
-                                          [])
-                                          .map<Widget>((service) {
+                                          (item['services'] as List<dynamic>? ??
+                                                  [])
+                                              .map<Widget>((service) {
                                         // Extract service name from the nested structure
                                         final serviceName = (service is Map &&
-                                            service['service'] != null &&
-                                            service['service']['name'] !=
-                                                null)
+                                                service['service'] != null &&
+                                                service['service']['name'] !=
+                                                    null)
                                             ? service['service']['name']
                                             : 'Unknown Service';
                                         print('Services: ${item['services']}');
@@ -438,41 +468,40 @@ final UserController userController = Get.put(UserController());
                                   ],
                                 ],
                               ),
-
                               trailing: Box.read('selectedButton') == 'laundry'
                                   ? Padding(
-                                padding:
-                                EdgeInsets.symmetric(vertical: 12.h),
-                                child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.end,
-                                  children: (item['services']
-                                  as List<dynamic>? ??
-                                      [])
-                                      .map<Widget>((service) {
-                                    final servicePrice =
-                                    (service is Map &&
-                                        service['price'] != null)
-                                        ? service['price']
-                                        : '0';
-                                    return Text(
-                                      '\AED${servicePrice}',
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 12.h),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: (item['services']
+                                                    as List<dynamic>? ??
+                                                [])
+                                            .map<Widget>((service) {
+                                          final servicePrice =
+                                              (service is Map &&
+                                                      service['price'] != null)
+                                                  ? service['price']
+                                                  : '0';
+                                          return Text(
+                                            '\AED${servicePrice}',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 10.sp,
+                                            ),
+                                          );
+                                        }).toList(),
+                                      ),
+                                    )
+                                  : Text(
+                                      calculateTotalPrice(
+                                          item['price'], item['quantity']),
                                       style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 10.sp,
                                       ),
-                                    );
-                                  }).toList(),
-                                ),
-                              )
-                                  : Text(
-                                calculateTotalPrice(
-                                    item['price'], item['quantity']),
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 10.sp,
-                                ),
-                              ),
+                                    ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14.r),
                               ),
@@ -531,7 +560,7 @@ final UserController userController = Get.put(UserController());
                                     fontWeight: FontWeight.w500),
                               ),
                               Obx(
-                                    () => Text(
+                                () => Text(
                                   "\AED ${cartController.delivery_charge.value}",
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
@@ -555,11 +584,14 @@ final UserController userController = Get.put(UserController());
                                     color: Colors.grey,
                                     fontWeight: FontWeight.w500),
                               ),
-                              Text("AED 0.00",style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18.sp,
-                                color: Colors.black,
-                              ),)
+                              Text(
+                                "AED 0.00",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18.sp,
+                                  color: Colors.black,
+                                ),
+                              )
                             ],
                           ),
                           Divider(
@@ -618,7 +650,9 @@ final UserController userController = Get.put(UserController());
                               style: TextStyle(color: Colors.white)),
                           ontap: () {
                             final user = userController.user.value;
-                            if (user == null || user.address == null || user.address!.isEmpty) {
+                            if (user == null ||
+                                user.address == null ||
+                                user.address!.isEmpty) {
                               Get.snackbar(
                                 'Address Required',
                                 'Please add an address before proceeding.',
@@ -628,7 +662,8 @@ final UserController userController = Get.put(UserController());
                               );
                             } else {
                               // Navigate to DeliveryTimeSlots if the address is not empty
-                              List<dynamic> cartItems = cartController.getCartItems();
+                              List<dynamic> cartItems =
+                                  cartController.getCartItems();
                               cartController.delivery_charge.value;
                               Get.to(CheckOutPage(
                                 cartItems: cartItems,
@@ -655,9 +690,9 @@ final UserController userController = Get.put(UserController());
 String calculateTotalPrice(dynamic price, dynamic quantity) {
   try {
     final double priceValue =
-    price is int ? price.toDouble() : double.parse(price.toString());
+        price is int ? price.toDouble() : double.parse(price.toString());
     final int quantityValue =
-    quantity is int ? quantity : int.parse(quantity.toString());
+        quantity is int ? quantity : int.parse(quantity.toString());
 
     final double total = priceValue * quantityValue;
 

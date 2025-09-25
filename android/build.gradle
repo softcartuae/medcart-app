@@ -1,23 +1,4 @@
-// Root-level build.gradle file
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        flatDir {
-            dirs 'libs'
-        }
-    }
-}
-
-rootProject.buildDir = "../build"
-
-subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
-}
-
-subprojects {
-    project.evaluationDependsOn(":app")
-}
+// Root-level build.gradle
 
 buildscript {
     repositories {
@@ -25,12 +6,45 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Add the Google services classpath
-        classpath 'com.google.gms:google-services:4.4.2' // Use the latest version
+        
+        // Google services plugin
+        classpath 'com.google.gms:google-services:4.4.2' // update if needed
+        // Note: No AGP classpath here, app-level uses plugins {} in modern projects
     }
 }
 
-// Ensure Material Components and other configurations
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        flatDir {
+            dirs 'libs' // for local AARs
+        }
+    }
+}
+
+// Redirect build folders
+rootProject.buildDir = "../build"
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+        afterEvaluate { project ->
+            if (project.hasProperty('android')) {
+                project.android {
+                    if (namespace == null) {
+                        namespace project.group
+                    }
+                }
+            }
+        }
+    }
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// Clean task
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

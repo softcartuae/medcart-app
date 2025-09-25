@@ -28,16 +28,15 @@ Future<void> main() async {
   Get.lazyPut(() => ProductsController());
   await Firebase.initializeApp(
       options: FirebaseOptions(
-        apiKey: "AIzaSyCz-cOyLCXi6EcdJT9ZVKSO3IBOUnz8LqU",
-        appId: "1:923637485364:android:65ee82c180a36893045f61",
-        messagingSenderId: "923637485364",
-        projectId: "grocery-4a4ff",
-      )
-  );
+    apiKey: "AIzaSyCz-cOyLCXi6EcdJT9ZVKSO3IBOUnz8LqU",
+    appId: "1:923637485364:android:65ee82c180a36893045f61",
+    messagingSenderId: "923637485364",
+    projectId: "grocery-4a4ff",
+  ));
   await FirebaseApi().initNotifications();
-  await FirebaseAppCheck.instance.activate(
-   androidProvider: AndroidProvider.playIntegrity
-  );
+
+  await FirebaseAppCheck.instance
+      .activate(androidProvider: AndroidProvider.playIntegrity);
 
   runApp(const MyApp());
 }
@@ -67,9 +66,9 @@ class MyApp extends StatelessWidget {
           Locale('es'),
         ],
         title: 'Flutter Demo',
-         // home: PrinterPage(),
-         initialRoute: AppRoutes.Splash,
-         getPages: AppPages.Lists,
+        // home: PrinterPage(),
+        initialRoute: AppRoutes.Splash,
+        getPages: AppPages.Lists,
         debugShowCheckedModeBanner: false,
       ),
     );

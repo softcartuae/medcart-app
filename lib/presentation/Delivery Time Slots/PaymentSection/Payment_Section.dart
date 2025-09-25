@@ -13,7 +13,6 @@ class PaymentSection extends StatelessWidget {
   final String selectedTimeSlot;
   final List<dynamic> cartItems;
 
-
   const PaymentSection({
     super.key,
     required this.cartItems,
@@ -24,9 +23,9 @@ class PaymentSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PaymentMethodController paymentMethodController =
-    Get.put(PaymentMethodController());
+        Get.put(PaymentMethodController());
     final DeliveryTimeController deliveryTimeController =
-    Get.put(DeliveryTimeController());
+        Get.put(DeliveryTimeController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     final List<String> paybycashItems = [
       'NO Change Needed',
@@ -39,153 +38,153 @@ class PaymentSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-         languagecontroller.paymentText,
+          languagecontroller.paymentText,
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15.sp),
         ),
         SizedBox(height: 10.h),
         Row(
           children: [
             Obx(() => GestureDetector(
-              onTap: () {
-                paymentMethodController.updateSelectedIndex(0);
-              },
-              child: Container(
-                width: 104.w,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: paymentMethodController.selectedIndex.value == 0
-                      ? Color(0xFFEB1C23)
-                      : Colors.white,
-                  border: Border.all(
-                      color:
-                      paymentMethodController.selectedIndex.value == 0
-                          ? Colors.transparent
-                          : Colors.black),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 2.h),
-                    Text(
-                      languagecontroller.cashText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 0
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                  onTap: () {
+                    paymentMethodController.updateSelectedIndex(0);
+                  },
+                  child: Container(
+                    width: 104.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: paymentMethodController.selectedIndex.value == 0
+                          ? Color(0xFFEB1C23)
+                          : Colors.white,
+                      border: Border.all(
+                          color:
+                              paymentMethodController.selectedIndex.value == 0
+                                  ? Colors.transparent
+                                  : Colors.black),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                    Text(
-                      languagecontroller.availableText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 0
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 2.h),
+                        Text(
+                          languagecontroller.cashText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 0
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                        Text(
+                          languagecontroller.availableText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 0
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            )),
+                  ),
+                )),
             SizedBox(width: 10.w),
             Obx(() => GestureDetector(
-              onTap: () {
-                paymentMethodController.updateSelectedIndex(1);
-              },
-              child: Container(
-                width: 104.w,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: paymentMethodController.selectedIndex.value == 1
-                      ? Color(0xFFEB1C23)
-                      : Colors.white,
-                  border: Border.all(
-                      color:
-                      paymentMethodController.selectedIndex.value == 1
-                          ? Colors.transparent
-                          : Colors.black),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 2.h),
-                    Text(
-                      languagecontroller.cardText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 1
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                  onTap: () {
+                    paymentMethodController.updateSelectedIndex(1);
+                  },
+                  child: Container(
+                    width: 104.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: paymentMethodController.selectedIndex.value == 1
+                          ? Color(0xFFEB1C23)
+                          : Colors.white,
+                      border: Border.all(
+                          color:
+                              paymentMethodController.selectedIndex.value == 1
+                                  ? Colors.transparent
+                                  : Colors.black),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                    Text(
-                      languagecontroller.availableText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 1
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 2.h),
+                        Text(
+                          languagecontroller.cardText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 1
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                        Text(
+                          languagecontroller.availableText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 1
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            )),
+                  ),
+                )),
             SizedBox(width: 10.w),
             Obx(() => GestureDetector(
-              onTap: () {
-                paymentMethodController.updateSelectedIndex(2);
-                 paymentMethodController.initiatePayment();
-              },
-              child: Container(
-                width: 104.w,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: paymentMethodController.selectedIndex.value == 2
-                      ? Color(0xFFEB1C23)
-                      : Colors.white,
-                  border: Border.all(
-                      color:
-                      paymentMethodController.selectedIndex.value == 2
-                          ? Colors.transparent
-                          : Colors.black),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 2.h),
-                    Text(
-                      languagecontroller.payonileText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 2
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                  onTap: () {
+                    paymentMethodController.updateSelectedIndex(2);
+                    //  paymentMethodController.initiatePayment();
+                  },
+                  child: Container(
+                    width: 104.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: paymentMethodController.selectedIndex.value == 2
+                          ? Color(0xFFEB1C23)
+                          : Colors.white,
+                      border: Border.all(
+                          color:
+                              paymentMethodController.selectedIndex.value == 2
+                                  ? Colors.transparent
+                                  : Colors.black),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                    Text(
-                      languagecontroller.availableText,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color:
-                        paymentMethodController.selectedIndex.value == 2
-                            ? Colors.white
-                            : Colors.black,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 2.h),
+                        Text(
+                          languagecontroller.payonileText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 2
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                        Text(
+                          languagecontroller.availableText,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color:
+                                paymentMethodController.selectedIndex.value == 2
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            )),
+                  ),
+                )),
           ],
         ),
         SizedBox(height: 20.h),
@@ -204,10 +203,10 @@ class PaymentSection extends StatelessWidget {
                       border: Border.all(color: Colors.grey.shade200)),
                   child: ListTile(
                     title:
-                    Text(items[index], style: TextStyle(fontSize: 14.sp)),
+                        Text(items[index], style: TextStyle(fontSize: 14.sp)),
                     trailing: Obx(() {
                       final isChecked =
-                      paymentMethodController.cashCheckedList[index];
+                          paymentMethodController.cashCheckedList[index];
                       return Container(
                         height: 30.h,
                         width: 34.w,
@@ -224,7 +223,7 @@ class PaymentSection extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.r)),
                           side: MaterialStateBorderSide.resolveWith(
-                                (states) => BorderSide.none,
+                            (states) => BorderSide.none,
                           ),
                         ),
                       );
@@ -244,8 +243,9 @@ class PaymentSection extends StatelessWidget {
           children: [
             Button(
               size: Size(80.w, 44.h),
-              color:Color(0xFFEB1C23),
-              text: Text(languagecontroller.prevText, style: TextStyle(color: Colors.white)),
+              color: Color(0xFFEB1C23),
+              text: Text(languagecontroller.prevText,
+                  style: TextStyle(color: Colors.white)),
               ontap: () {
                 deliveryTimeController.backToDeliveryTime();
               },
@@ -254,8 +254,9 @@ class PaymentSection extends StatelessWidget {
             Button(
               size: Size(100.w, 44.h),
               color: Color(0xFFEB1C23),
-              text: Text(languagecontroller.confirmText, style: TextStyle(color: Colors.white)),
-              ontap: () async{
+              text: Text(languagecontroller.confirmText,
+                  style: TextStyle(color: Colors.white)),
+              ontap: () async {
                 //await paymentMethodController.initiatePayment();
                 paymentMethodController.postOrder();
               },

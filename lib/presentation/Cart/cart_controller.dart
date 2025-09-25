@@ -1,15 +1,16 @@
+// ignore_for_file: unused_import
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
+// import 'package:geocoding/geocoding.dart';
+// import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lottie/lottie.dart';
-import 'package:telr_payment_gateway/telr_payment_gateway.dart';
+// import 'package:telr_payment_gateway/telr_payment_gateway.dart';
 import 'dart:convert';
 
 import '../../Completedpage.dart';
@@ -505,8 +506,8 @@ class CartController extends GetxController {
     // final CollectionTimeController collectionTimecontroller =
     // Get.find<CollectionTimeController>();
 
-    final BottomNavController bottomNavController =
-    Get.find<BottomNavController>();
+    // final BottomNavController bottomNavController =
+    // Get.find<BottomNavController>();
     final String token = box.read('access_token');
 
     print('count: ${total_quantity}');
@@ -590,9 +591,39 @@ class CartController extends GetxController {
         print("tipToSesssnd$tipToSend");
         print("dhdhd$body");
         print('Order placed successfully: ${response.body}');
+        // Try to extract orderId and orderDate from response
+        String? createdOrderId;
+        String? createdOrderDate;
+        try {
+          final Map<String, dynamic> respJson = json.decode(response.body);
+          dynamic dataNode = respJson['data'] ?? respJson;
+          if (dataNode is Map<String, dynamic>) {
+            if (dataNode.containsKey('order') && dataNode['order'] is Map<String, dynamic>) {
+              final orderNode = dataNode['order'] as Map<String, dynamic>;
+              if (orderNode['id'] != null) createdOrderId = orderNode['id'].toString();
+              if (createdOrderId == null && orderNode['order_id'] != null) {
+                createdOrderId = orderNode['order_id'].toString();
+              }
+              final dynamic dateCandidate = orderNode['created_at'] ?? orderNode['date'] ?? orderNode['order_date'];
+              if (dateCandidate != null) createdOrderDate = dateCandidate.toString();
+            }
+            if (createdOrderId == null && dataNode['order_id'] != null) {
+              createdOrderId = dataNode['order_id'].toString();
+            }
+            if (createdOrderId == null && dataNode['id'] != null) {
+              createdOrderId = dataNode['id'].toString();
+            }
+            if (createdOrderDate == null) {
+              final dynamic dateCandidate = dataNode['created_at'] ?? dataNode['date'] ?? dataNode['order_date'];
+              if (dateCandidate != null) createdOrderDate = dateCandidate.toString();
+            }
+          }
+        } catch (e) {
+          // ignore parse error, keep orderId null
+        }
         clearLocalCart();
         GetStorage().remove('status');
-        if (selectedPaymentMethodss.value!.toLowerCase() == 'cash' ||
+        if (selectedPaymentMethodss.value.toLowerCase() == 'cash' ||
             selectedPaymentMethodss.value.toLowerCase() == 'card') {
           Get.dialog(
             Center(
@@ -608,7 +639,7 @@ class CartController extends GetxController {
           );
 
           Future.delayed(Duration(seconds: 4), () {
-            Get.offAll(() => Completedpage());
+            Get.offAll(() => Completedpage(orderId: createdOrderId, orderDate: createdOrderDate));
           });
         } else {
           Get.offAll(() => CustomBottomNavBar());
@@ -699,92 +730,92 @@ var isLoading = false.obs;
   // }
 
 
-  Future<String?> initiatePayment() async {
-    final user = userData.value!;
-    try {
-      print("Billing Details:");
-      print("Name: John Doe");
-      print("Email: john.doe@example.com");
-      print("Phone: 528636596");
-      print("City: Dubai");
-      print("Country: AE");
+  // Future<String?> initiatePayment() async {
+  //   final user = userData.value!;
+  //   try {
+  //     print("Billing Details:");
+  //     print("Name: John Doe");
+  //     print("Email: john.doe@example.com");
+  //     print("Phone: 528636596");
+  //     print("City: Dubai");
+  //     print("Country: AE");
 
-      String message = await TelrPaymentGateway.callTelRForTransaction(
-        store_id: '31730',
-        key: '6QsRj-Wxw7S@R6sz',
-        amount: totalPrice.toString(),
-        app_install_id: "123456",
-        app_name: "Grocery",
-        app_user_id: "12345",
-        app_version: "1.0.0",
-        sdk_version: "123",
-        mode: "1",
-        tran_type: 'sale',
-        tran_cart_id: "1003",
-        desc: "Test Payment",
-        tran_lang: 'EN',
-        tran_currency: 'AED',
-        bill_city: "Dubai",
-        bill_country: "AE",
-        bill_region: "Dubai",
-        bill_address: "${user['address']??'N/A'}",
-        bill_first_name: "${user['name']??'N/A'}",
-        bill_last_name: "",
-        bill_title: "Mr",
-        bill_email: "${user['email']??'N/A'}",
-        bill_phone: "528636596",
-      ) ?? 'Unknown Message';
+  //     String message = await TelrPaymentGateway.callTelRForTransaction(
+  //       store_id: '31730',
+  //       key: '6QsRj-Wxw7S@R6sz',
+  //       amount: totalPrice.toString(),
+  //       app_install_id: "123456",
+  //       app_name: "Grocery",
+  //       app_user_id: "12345",
+  //       app_version: "1.0.0",
+  //       sdk_version: "123",
+  //       mode: "1",
+  //       tran_type: 'sale',
+  //       tran_cart_id: "1003",
+  //       desc: "Test Payment",
+  //       tran_lang: 'EN',
+  //       tran_currency: 'AED',
+  //       bill_city: "Dubai",
+  //       bill_country: "AE",
+  //       bill_region: "Dubai",
+  //       bill_address: "${user['address']??'N/A'}",
+  //       bill_first_name: "${user['name']??'N/A'}",
+  //       bill_last_name: "",
+  //       bill_title: "Mr",
+  //       bill_email: "${user['email']??'N/A'}",
+  //       bill_phone: "528636596",
+  //     ) ?? 'Unknown Message';
 
-      print("Telr Payment Response: $message");
+  //     print("Telr Payment Response: $message");
 
-      // Show loading animation
-      Get.dialog(
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Lottie.asset('assets/r00lF9hJbe.json'),
-            ],
-          ),
-        ),
-        barrierDismissible: false,
-        barrierColor: Colors.black.withOpacity(0.5),
-      );
+  //     // Show loading animation
+  //     Get.dialog(
+  //       Center(
+  //         child: Column(
+  //           mainAxisSize: MainAxisSize.min,
+  //           children: [
+  //             Lottie.asset('assets/r00lF9hJbe.json'),
+  //           ],
+  //         ),
+  //       ),
+  //       barrierDismissible: false,
+  //       barrierColor: Colors.black.withOpacity(0.5),
+  //     );
 
-      // Handle different payment statuses
-      if (message.toUpperCase() == 'SUCCESS') {
-        print('Success: Payment Successful');
-        await Future.delayed(Duration(seconds: 4), () {
-          Get.back(); // Close the dialog
-          postOrder(); // Process the successful order
-        });
-      } else {
-        // Payment failed or declined
-        print('Failed: Payment Failed - $message');
-        await Future.delayed(Duration(seconds: 2), () {
-          Get.back(); // Close the dialog
-          Get.back(); // Go back to previous page
-          Get.snackbar(
-            'Payment Declined',
-            'Your transaction was declined. Please try another payment method.',
-            backgroundColor: Colors.red,
-            colorText: Colors.white,
-            duration: Duration(seconds: 5),
-          );
-        });
-      }
-    } catch (e) {
-      print("Error occurred during payment process: $e");
-      Get.back(); // Close any open dialogs
-      Get.snackbar(
-        'Error',
-        'Something went wrong with the payment process',
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-    }
-    return null;
-  }
+  //     // Handle different payment statuses
+  //     if (message.toUpperCase() == 'SUCCESS') {
+  //       print('Success: Payment Successful');
+  //       await Future.delayed(Duration(seconds: 4), () {
+  //         Get.back(); // Close the dialog
+  //         postOrder(); // Process the successful order
+  //       });
+  //     } else {
+  //       // Payment failed or declined
+  //       print('Failed: Payment Failed - $message');
+  //       await Future.delayed(Duration(seconds: 2), () {
+  //         Get.back(); // Close the dialog
+  //         Get.back(); // Go back to previous page
+  //         Get.snackbar(
+  //           'Payment Declined',
+  //           'Your transaction was declined. Please try another payment method.',
+  //           backgroundColor: Colors.red,
+  //           colorText: Colors.white,
+  //           duration: Duration(seconds: 5),
+  //         );
+  //       });
+  //     }
+  //   } catch (e) {
+  //     print("Error occurred during payment process: $e");
+  //     Get.back(); // Close any open dialogs
+  //     Get.snackbar(
+  //       'Error',
+  //       'Something went wrong with the payment process',
+  //       backgroundColor: Colors.red,
+  //       colorText: Colors.white,
+  //     );
+  //   }
+  //   return null;
+  // }
 
   Future<void> login() async {
     try {

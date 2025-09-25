@@ -18,7 +18,8 @@ class AddressPage extends StatelessWidget {
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // await controller.getCurrentLocation();
-      mapController.move(controller.currentLocation.value, 13.0); // Move map to current location
+      mapController.move(controller.currentLocation.value,
+          13.0); // Move map to current location
     });
     return Scaffold(
       backgroundColor: Colors.white,
@@ -33,10 +34,10 @@ class AddressPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30.r)),
               child: Center(
                   child: Icon(
-                    Icons.arrow_back_ios_rounded,
-                    color: Color(0xFFEB1C23),
-                    size: 20.sp,
-                  ))),
+                Icons.arrow_back_ios_rounded,
+                color: Color(0xFFEB1C23),
+                size: 20.sp,
+              ))),
           onPressed: () {
             Get.back();
           },
@@ -60,81 +61,120 @@ class AddressPage extends StatelessWidget {
                   controller: controller.addressController,
                   maxLines: 3,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.location_on, color: Color(0xFFEB1C23)),
+                    prefixIcon:
+                        const Icon(Icons.location_on, color: Color(0xFFEB1C23)),
                     labelText: 'Address',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: Color(0xFFEB1C23), width: 2),
+                      borderSide:
+                          const BorderSide(color: Color(0xFFEB1C23), width: 2),
                     ),
                     hintText: 'Enter your full address here',
                   ),
                 ),
               ),
               Obx(() => controller.isLoading.value
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xFFEB1C23)))
+                  ? const Center(
+                      child:
+                          CircularProgressIndicator(color: Color(0xFFEB1C23)))
                   : Button(
-                color: Color(0xFFEB1C23),
-                ontap: () async {
-                  await controller.fetchCoordinates(controller.addressController.text);
-                  mapController.move(controller.currentLocation.value, 15.0);
-                },
-                text: Text('Search Address', style: TextStyle(color: Colors.white)),
-              )),
+                      color: Color(0xFFEB1C23),
+                      ontap: () async {
+                        await controller.fetchCoordinates(
+                            controller.addressController.text);
+                        mapController.move(
+                            controller.currentLocation.value, 15.0);
+                      },
+                      text: Text('Search Address',
+                          style: TextStyle(color: Colors.white)),
+                    )),
               SizedBox(height: 10.h),
               SizedBox(
                 height: 350.h,
-                child: Obx(() {
-                  return FlutterMap(
-                    mapController: mapController,
-                    options: MapOptions(
-                      initialCenter: controller.currentLocation.value, // Use initialCenter
-                      initialZoom: 15.0, // Use initialZoom
-                      onTap: (tapPosition, point) async {
-                        controller.currentLocation.value = point;
-                        await controller.reverseGeocode(point);
-                      },
-                    ),
-                    children: [
-                      TileLayer(
-                        urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-                        subdomains: ['0', '1', '2', '3'],
-                      ),
-
-                      CurrentLocationLayer(),
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: controller.currentLocation.value,
-                            width: 40.w,
-                            height: 40.h,
-                            child:  Icon(
-                              Icons.location_pin,
-                              size: 40,
-                              color: Colors.red,
-                            ),
+                child: Stack(
+                  children: [
+                    Obx(() {
+                      return FlutterMap(
+                        mapController: mapController,
+                        options: MapOptions(
+                          initialCenter: controller.currentLocation.value,
+                          initialZoom: 15.0,
+                          onTap: (tapPosition, point) async {
+                            controller.currentLocation.value = point;
+                            await controller.reverseGeocode(point);
+                          },
+                        ),
+                        children: [
+                          TileLayer(
+                            urlTemplate:
+                                'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                            subdomains: ['0', '1', '2', '3'],
+                          ),
+                          CurrentLocationLayer(),
+                          MarkerLayer(
+                            markers: [
+                              Marker(
+                                point: controller.currentLocation.value,
+                                width: 40.w,
+                                height: 40.h,
+                                child: Icon(
+                                  Icons.location_pin,
+                                  size: 40,
+                                  color: Colors.red,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
+                      );
+                    }),
+                    // Current Location Button
+                    Positioned(
+                      bottom: 15.h,
+                      right: 15.w,
+                      child: FloatingActionButton(
+                        onPressed: () async {
+                          // Get current location and move map to it
+                          await controller.getCurrentLocation();
+                          await controller
+                              .reverseGeocode(controller.currentLocation.value);
+
+                          mapController.move(
+                            controller.currentLocation.value,
+                            15.0,
+                          );
+                        },
+                        backgroundColor: Colors.white,
+                        child: Icon(
+                          Icons.my_location,
+                          color: Colors.red,
+                        ),
+                        mini: true,
                       ),
-                    ],
-                  );
-                }),
+                    ),
+                  ],
+                ),
               ),
               // Display Latitude and Longitude
               Obx(() {
                 return Text(
                   'Latitude: ${controller.currentLocation.value.latitude}, '
-                      'Longitude: ${controller.currentLocation.value.longitude}',
+                  'Longitude: ${controller.currentLocation.value.longitude}',
                   style: TextStyle(fontSize: 10.sp, color: Colors.black),
                 );
               }),
-              SizedBox(height: 10.h,),
+              SizedBox(
+                height: 10.h,
+              ),
               Button(
                 color: Color(0xFFEB1C23),
                 ontap: () async {
                   await controller.postAddress(changeaddress: changeaddress);
                 },
-                text: Text('Submit Address', style: TextStyle(color: Colors.white)),
+                text: Text('Submit Address',
+                    style: TextStyle(color: Colors.white)),
               ),
             ],
           ),

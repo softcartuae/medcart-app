@@ -3,19 +3,55 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:armaan_mini_market/main.dart';
 import 'package:lottie/lottie.dart';
+import 'package:intl/intl.dart';
 import 'package:armaan_mini_market/presentation/bottomnav/page/bottom_nav.dart';
 
 class Completedpage extends StatelessWidget {
-  const Completedpage({super.key});
+  final String? orderId;
+  final String? orderDate;
+  const Completedpage({super.key, this.orderId, this.orderDate});
 
   @override
   Widget build(BuildContext context) {
+    String _formatOrderDate(String raw) {
+      try {
+        // Try ISO or common formats
+        DateTime? parsed = DateTime.tryParse(raw);
+        if (parsed == null) {
+          // Fallback: if raw contains space 'YYYY-MM-DD HH:mm', take date part
+          final datePart = raw.split(' ').first;
+          parsed = DateTime.tryParse(datePart);
+        }
+        if (parsed != null) {
+          return DateFormat('dd MMM yyyy').format(parsed.toLocal());
+        }
+      } catch (_) {}
+      // Last fallback: take first 10 chars if it looks like a date
+      return raw.length >= 10 ? raw.substring(0, 10) : raw;
+    }
+
+    String _formatOrderTime(String raw) {
+      try {
+        DateTime? parsed = DateTime.tryParse(raw);
+        if (parsed == null) {
+          // Try combining date and time if split
+          final parts = raw.split(' ');
+          if (parts.length >= 2) {
+            parsed = DateTime.tryParse('${parts[0]}T${parts[1]}');
+          }
+        }
+        if (parsed != null) {
+          return DateFormat('hh:mm a').format(parsed.toLocal());
+        }
+      } catch (_) {}
+      return '';
+    }
+
     return WillPopScope(
       onWillPop: () async {
         GetStorage().write('status', '0');
-        Get.offAll( CustomBottomNavBar());
+        Get.offAll(CustomBottomNavBar());
         return false;
       },
       child: Scaffold(
@@ -25,7 +61,7 @@ class Completedpage extends StatelessWidget {
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
               GetStorage().write('status', '0');
-              Get.offAll( CustomBottomNavBar());
+              Get.offAll(CustomBottomNavBar());
             },
           ),
           title: const Text(''),
@@ -67,6 +103,27 @@ class Completedpage extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, color: Colors.black54),
               ).animate().fadeIn(duration: 900.ms, delay: 400.ms),
+              if (orderId != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Order ID: \#$orderId',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black87,
+                  ),
+                ).animate().fadeIn(duration: 900.ms, delay: 500.ms),
+              ],
+              if (orderDate != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Order Date : ${_formatOrderDate(orderDate!)} ${_formatOrderTime(orderDate!)}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.black54,
+                  ),
+                ).animate().fadeIn(duration: 900.ms, delay: 600.ms),
+              ],
             ],
           ),
         ),

@@ -5,7 +5,8 @@ import '../../order_details/my_orders_view.dart';
 import 'notification_controller.dart';
 
 class NotificationPage extends StatelessWidget {
-  final NotificationController notificationController = Get.put(NotificationController());
+  final NotificationController notificationController =
+      Get.put(NotificationController());
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +70,8 @@ class NotificationPage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.notifications_off_outlined, size: 60.sp, color: Colors.grey[400]),
+                Icon(Icons.notifications_off_outlined,
+                    size: 60.sp, color: Colors.grey[400]),
                 SizedBox(height: 10.h),
                 Text(
                   "No Notifications Available",
@@ -91,7 +93,8 @@ class NotificationPage extends StatelessWidget {
               return GestureDetector(
                 onTap: () {
                   print(notification.orderId);
-                  notificationController.markNotificationAsRead(notification.id);
+                  notificationController
+                      .markNotificationAsRead(notification.id);
                   if (notification.orderId != null) {
                     Get.to(() => OrderViewPage(orderId: notification.orderId!));
                   }
@@ -116,7 +119,9 @@ class NotificationPage extends StatelessWidget {
                       clipBehavior: Clip.none,
                       children: [
                         CircleAvatar(
-                          backgroundColor: notification.isRead? Colors.grey.shade400:Color(0xFFEB1C23),
+                          backgroundColor: notification.isRead
+                              ? Colors.grey.shade400
+                              : Color(0xFFEB1C23),
                           radius: 25.r,
                           child: Icon(
                             Icons.notifications_active_outlined,
@@ -144,7 +149,9 @@ class NotificationPage extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
-                        color: notification.isRead? Colors.grey.shade400 : Colors.black87,
+                        color: notification.isRead
+                            ? Colors.grey.shade400
+                            : Colors.black87,
                       ),
                     ),
                     subtitle: Padding(
@@ -156,7 +163,9 @@ class NotificationPage extends StatelessWidget {
                             notification.datetime,
                             style: TextStyle(
                               fontSize: 14.sp,
-                              color: notification.isRead? Colors.grey.shade400:Colors.grey[600],
+                              color: notification.isRead
+                                  ? Colors.grey.shade400
+                                  : Colors.grey[600],
                             ),
                           ),
                           // Text(
