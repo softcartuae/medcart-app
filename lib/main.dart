@@ -52,8 +52,8 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       child: GetMaterialApp(
         translations: TranslationService(),
-        locale: Locale('en'),
-        fallbackLocale: Locale('en'),
+        locale: const Locale('en'),
+        fallbackLocale: const Locale('en'),
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,

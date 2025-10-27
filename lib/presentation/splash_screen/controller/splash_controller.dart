@@ -8,7 +8,6 @@ import '../../bottomnav/page/bottom_nav.dart';
 import '../../shop.dart';
 import '../../shop_controller.dart';
 
-
 class SplashController extends GetxController {
   SplashScreenModel? splashData;
 
@@ -20,7 +19,8 @@ class SplashController extends GetxController {
 
   Future<void> fetchSplashImage() async {
     try {
-      final response = await http.get(Uri.parse('${Api.ApiUrl}/splash-screens'));
+      final response =
+          await http.get(Uri.parse('${Api.ApiUrl}/splash-screens'));
       if (response.statusCode == 200) {
         print(response.request);
         print(response.body);

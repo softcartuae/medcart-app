@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/Users/kayla_4/documents/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/kayla_4/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/kayla_4/Desktop/pr/grocery-app/android/app/.cxx/Debug/2f3g4v5v/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/kayla_4/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/kayla_4/Desktop/pr/grocery-app/android/app/.cxx/Debug/2f3g4v5v/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

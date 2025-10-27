@@ -22,11 +22,7 @@ class StoreController extends GetxController {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
         if (responseData['success']) {
-          shops.value = Map<String, Shop>.fromIterable(
-            responseData['data'],
-            key: (item) => item['id'].toString(),
-            value: (item) => Shop.fromJson(item),
-          );
+          shops.value = { for (var item in responseData['data']) item['id'].toString() : Shop.fromJson(item) };
           print(selectedStoreId);
           if (shops.length == 1) {
             final singleShopId = shops.keys.first;

@@ -18,12 +18,14 @@ class SplashPage extends StatelessWidget {
         builder: (context, snapshot) {
           if (splashController.splashData != null) {
             return CachedNetworkImage(
-              imageUrl: '${Api.ImageUrl}/screen_images/${splashController.splashData!.screenImage}',
+              imageUrl:
+                  '${Api.ImageUrl}/screen_images/${splashController.splashData!.screenImage}',
               width: double.infinity,
               height: double.infinity,
               fit: BoxFit.fill,
               placeholder: (context, url) => const SizedBox(), // No loader
-              errorWidget: (context, url, error) => const SizedBox(), // No error message
+              errorWidget: (context, url, error) =>
+                  const SizedBox(), // No error message
             );
           } else {
             return const SizedBox(); // Return empty widget

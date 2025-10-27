@@ -1,0 +1,2 @@
+/Users/kayla_4/Desktop/pr/grocery-app/android/app/.cxx/Debug/2f3g4v5v/x86/CMakeFiles/edit_cache.dir
+/Users/kayla_4/Desktop/pr/grocery-app/android/app/.cxx/Debug/2f3g4v5v/x86/CMakeFiles/rebuild_cache.dir
