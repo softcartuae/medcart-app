@@ -21,7 +21,7 @@ class SeeAllPage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: AppColors.primary,
+        backgroundColor: Colors.white,
         appBar: AppBar(
           leading: IconButton(
             icon: Container(
@@ -41,7 +41,7 @@ class SeeAllPage extends StatelessWidget {
             },
           ),
           backgroundColor: AppColors.primary,
-          iconTheme: IconThemeData(color: Colors.white),
+          iconTheme: const IconThemeData(color: Colors.white),
           title: Text(
             languagecontroller.seeallText,
             style: TextStyle(
@@ -52,12 +52,12 @@ class SeeAllPage extends StatelessWidget {
         ),
         body: Obx(() {
           if (categoryController.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (categoryController.categories.isEmpty) {
-            return Center(child: Text("No categories found."));
+            return const Center(child: Text("No categories found."));
           } else {
             return GridView.builder(
-              padding: EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 4.0,
@@ -113,7 +113,7 @@ class SeeAllPage extends StatelessWidget {
                                       ),
                               ),
                             ),
-                            Spacer(),
+                            const Spacer(),
                             Container(
                               height: 26.h,
                               decoration: BoxDecoration(
