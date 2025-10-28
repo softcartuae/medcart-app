@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../Language Selection/language_controller.dart';
@@ -13,7 +14,8 @@ class ChangePassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // GetX controller instance
-    final ChangePasswordController controller = Get.put(ChangePasswordController());
+    final ChangePasswordController controller =
+        Get.put(ChangePasswordController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -29,16 +31,16 @@ class ChangePassword extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(
-                      Icons.arrow_back_ios_rounded,
-                      color: Color(0xFFEB1C23),
-                      size: 20.sp,
-                    ))),
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primary,
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
           ),
           iconTheme: IconThemeData(color: Colors.white),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             languagecontroller.changePasswordText,
             style: TextStyle(color: Colors.white),
@@ -53,8 +55,7 @@ class ChangePassword extends StatelessWidget {
                 languagecontroller.createnewpasswordText,
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 22.sp),
               ),
-              Text(
-                  languagecontroller.yournewpasswordText),
+              Text(languagecontroller.yournewpasswordText),
               SizedBox(
                 height: 10.h,
               ),
@@ -70,7 +71,8 @@ class ChangePassword extends StatelessWidget {
                 bdrds: 10.r,
                 fillclr: Colors.grey.shade100,
                 obsecuretext: false,
-                validator: (value)=>controller.validateCurrentPassword(value!),
+                validator: (value) =>
+                    controller.validateCurrentPassword(value!),
               ),
               SizedBox(
                 height: 10.h,
@@ -87,7 +89,7 @@ class ChangePassword extends StatelessWidget {
                 bdrds: 10.r,
                 fillclr: Colors.grey.shade100,
                 obsecuretext: false,
-                validator: (value)=>controller.validateNewPassword(value!),
+                validator: (value) => controller.validateNewPassword(value!),
               ),
               Text(
                 'Must be at least 8 characters',
@@ -108,7 +110,8 @@ class ChangePassword extends StatelessWidget {
                 bdrds: 10.r,
                 fillclr: Colors.grey.shade100,
                 obsecuretext: false,
-                validator:(value)=>controller.validateConfirmPassword(value!),
+                validator: (value) =>
+                    controller.validateConfirmPassword(value!),
               ),
               Text(
                 'Both passwords must match',
@@ -123,8 +126,9 @@ class ChangePassword extends StatelessWidget {
                 }
 
                 return Button(
-                  text: Text(languagecontroller.resetpassword, style: TextStyle(color: Colors.white)),
-                  color: Color(0xFFEB1C23),
+                  text: Text(languagecontroller.resetpassword,
+                      style: TextStyle(color: Colors.white)),
+                  color: AppColors.primary,
                   size: Size(340.w, 42.h),
                   ontap: controller.changePassword,
                 );

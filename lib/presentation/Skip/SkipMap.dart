@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -17,7 +18,8 @@ class Skipmap extends StatelessWidget {
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await controller.getCurrentLocation();
-      mapController.move(controller.currentLocation.value, 15.0); // Move map to current location
+      mapController.move(controller.currentLocation.value,
+          15.0); // Move map to current location
     });
     return SizedBox(
       height: 350.h,
@@ -25,7 +27,8 @@ class Skipmap extends StatelessWidget {
         return FlutterMap(
           mapController: mapController,
           options: MapOptions(
-            initialCenter: controller.currentLocation.value, // Use initialCenter
+            initialCenter:
+                controller.currentLocation.value, // Use initialCenter
             initialZoom: 15.0, // Use initialZoom
             onTap: (tapPosition, point) async {
               controller.currentLocation.value = point;
@@ -34,7 +37,8 @@ class Skipmap extends StatelessWidget {
           ),
           children: [
             TileLayer(
-              urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+              urlTemplate:
+                  'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
               subdomains: ['0', '1', '2', '3'],
             ),
             CurrentLocationLayer(),
@@ -44,10 +48,10 @@ class Skipmap extends StatelessWidget {
                   point: controller.currentLocation.value,
                   width: 40.w,
                   height: 40.h,
-                  child:  Icon(
+                  child: Icon(
                     Icons.location_pin,
                     size: 40,
-                    color: Colors.red,
+                    color: AppColors.primary,
                   ),
                 ),
               ],

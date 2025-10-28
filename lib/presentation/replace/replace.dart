@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -16,12 +17,13 @@ class MissingItemPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MissingItemController controller = Get.put(MissingItemController(itemId));
+    final MissingItemController controller =
+        Get.put(MissingItemController(itemId));
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         title: Text(
           'Missing Item',
           style: TextStyle(color: Colors.white),
@@ -59,18 +61,22 @@ class MissingItemPage extends StatelessWidget {
                       SizedBox(height: 8.h),
                       Text(
                         order.product.name,
-                        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18.sp, fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                       ),
                       Text(
                         'AED ${order.product.price}',
-                        style: TextStyle(fontSize: 16.sp, color: Colors.grey[800]),
+                        style:
+                            TextStyle(fontSize: 16.sp, color: Colors.grey[800]),
                       ),
                       Padding(
-                        padding:  EdgeInsets.symmetric(vertical: 8.h),
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
                         child: Text(
                           'No quantity available out of ${order.quantity} ordered',
-                          style: TextStyle(color: Colors.orange, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                              color: Colors.orange,
+                              fontWeight: FontWeight.w500),
                         ),
                       ),
                     ],
@@ -82,7 +88,8 @@ class MissingItemPage extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Select a substitute',
-                      style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                          fontSize: 16.sp, fontWeight: FontWeight.w600),
                     ),
                   ),
                   SizedBox(height: 10.h),
@@ -92,17 +99,26 @@ class MissingItemPage extends StatelessWidget {
                       scrollDirection: Axis.vertical,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          crossAxisSpacing: GetStorage().read('selectedButton') == 'laundry' ? 18 : 18,
-                          mainAxisSpacing: GetStorage().read('selectedButton') == 'laundry' ? 20 : 20,
+                          crossAxisSpacing:
+                              GetStorage().read('selectedButton') == 'laundry'
+                                  ? 18
+                                  : 18,
+                          mainAxisSpacing:
+                              GetStorage().read('selectedButton') == 'laundry'
+                                  ? 20
+                                  : 20,
                           //crossAxisSpacing: 10.w,
                           mainAxisExtent: ScreenUtil().screenHeight < 1024
                               ? GetStorage().read('selectedButton') == 'laundry'
-                              ? 290
-                              : 254
+                                  ? 290
+                                  : 254
                               : GetStorage().read('selectedButton') == 'grocery'
-                              ? ScreenUtil().screenWidth > 1024?266:500
-                              : ScreenUtil().screenWidth > 1024?300:600
-                      ),
+                                  ? ScreenUtil().screenWidth > 1024
+                                      ? 266
+                                      : 500
+                                  : ScreenUtil().screenWidth > 1024
+                                      ? 300
+                                      : 600),
                       itemCount: order.replaceItems.length,
                       itemBuilder: (context, index) {
                         final replacementItem = order.replaceItems[index];
@@ -113,8 +129,11 @@ class MissingItemPage extends StatelessWidget {
                                 id: order.id,
                                 itemId: replacementItem.product.id,
                                 itemName: replacementItem.product.name,
-                                itemImage: '${Api.ImageUrl}/products/${replacementItem.product.image}',
-                                itemPrice: double.tryParse(replacementItem.product.price) ?? 0.0, // Convert to double safely
+                                itemImage:
+                                    '${Api.ImageUrl}/products/${replacementItem.product.image}',
+                                itemPrice: double.tryParse(
+                                        replacementItem.product.price) ??
+                                    0.0, // Convert to double safely
                                 orderProductName: order.product.name,
                               ),
                             );
@@ -126,7 +145,7 @@ class MissingItemPage extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(8.r),
                               ),
                               child: Padding(
-                                padding:  EdgeInsets.symmetric(horizontal: 8.w),
+                                padding: EdgeInsets.symmetric(horizontal: 8.w),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -140,23 +159,32 @@ class MissingItemPage extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-
                                     Text(
                                       replacementItem.product.name,
                                       textAlign: TextAlign.start,
-                                      style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w500),
+                                      style: TextStyle(
+                                          fontSize: 10.sp,
+                                          fontWeight: FontWeight.w500),
                                     ),
                                     Text(
                                       replacementItem.product.packaging,
                                       textAlign: TextAlign.start,
-                                      style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w500,color: Colors.grey),
+                                      style: TextStyle(
+                                          fontSize: 10.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.grey),
                                     ),
                                     SizedBox(height: 8.h),
                                     Text(
                                       'AED ${replacementItem.product.price}',
-                                      style: TextStyle(fontSize: 14.sp, color: Colors.black,fontWeight: FontWeight.w500),
+                                      style: TextStyle(
+                                          fontSize: 14.sp,
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.w500),
                                     ),
-                                    SizedBox(height: 10.h,)
+                                    SizedBox(
+                                      height: 10.h,
+                                    )
                                   ],
                                 ),
                               ),

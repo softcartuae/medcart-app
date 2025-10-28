@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:http/http.dart'as http;
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,7 +11,8 @@ import 'package:armaan_mini_market/presentation/DiscountProducts/Inner/DiscountI
 import 'model/Model.dart';
 
 class DiscountImageSlider extends StatelessWidget {
-  final DiscountProductController controller = Get.put(DiscountProductController());
+  final DiscountProductController controller =
+      Get.put(DiscountProductController());
 
   @override
   Widget build(BuildContext context) {
@@ -21,63 +22,76 @@ class DiscountImageSlider extends StatelessWidget {
       }
 
       final products = controller.products
-          .where((product) => product.image != null && product.image!.isNotEmpty)
+          .where(
+              (product) => product.image != null && product.image!.isNotEmpty)
           .toList();
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            decoration: BoxDecoration(color: Colors.grey.shade300),
+            decoration: BoxDecoration(color: Colors.white),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 10.h,),
+                SizedBox(
+                  height: 10.h,
+                ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
                   child: Text(
                     "Top Discount Products",
-                    style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                    style:
+                        TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                   ),
                 ),
-                SizedBox(height: 5.h,),
+                SizedBox(
+                  height: 5.h,
+                ),
                 SizedBox(
                   height: 170.h,
-                  child: ListView.builder(
-                    controller: controller.scrollController,
-                    scrollDirection: Axis.horizontal,
-                    physics: BouncingScrollPhysics(),
-                    itemCount: products.length,
-                    itemBuilder: (context, index) {
-                      final product = products[index];
-                      final imageUrl = "${Api.ImageUrl}/discount_products/${product.image}";
-                      return GestureDetector(
-                        onTap: () {
-                          Get.to(() => DiscountInnerPage(productId: product.id));
-                        },
-                        child: Container(
-                          width: 140.w,
-                          margin: EdgeInsets.symmetric(horizontal: 8.w),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black26,
-                                blurRadius: 4,
-                                offset: Offset(2, 2),
-                              )
-                            ],
-                            image: DecorationImage(
-                              image: NetworkImage(imageUrl),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                  child: products.isEmpty
+                      ? const Center(child: Text('No products found'))
+                      : ListView.builder(
+                          controller: controller.scrollController,
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: products.length,
+                          itemBuilder: (context, index) {
+                            final product = products[index];
+                            final imageUrl =
+                                "${Api.ImageUrl}/discount_products/${product.image}";
+                            return GestureDetector(
+                              onTap: () {
+                                Get.to(() =>
+                                    DiscountInnerPage(productId: product.id));
+                              },
+                              child: Container(
+                                width: 140.w,
+                                margin: EdgeInsets.symmetric(horizontal: 8.w),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black26,
+                                      blurRadius: 4,
+                                      offset: Offset(2, 2),
+                                    )
+                                  ],
+                                  image: DecorationImage(
+                                    image: NetworkImage(imageUrl),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
-                      );
-                    },
-                  ),
                 ),
-                SizedBox(height: 10.h,),
+                SizedBox(
+                  height: 10.h,
+                ),
               ],
             ),
           ),
@@ -86,8 +100,6 @@ class DiscountImageSlider extends StatelessWidget {
     });
   }
 }
-
-
 
 class DiscountProductController extends GetxController {
   var isLoading = true.obs;
@@ -110,6 +122,7 @@ class DiscountProductController extends GetxController {
     scrollController.dispose();
     super.onClose();
   }
+
   void _startAutoScroll() {
     _autoScrollTimer = Timer.periodic(Duration(seconds: 3), (timer) {
       if (scrollController.hasClients && products.isNotEmpty) {
@@ -130,13 +143,13 @@ class DiscountProductController extends GetxController {
     });
   }
 
-
   Future<void> fetchDiscountProducts() async {
     try {
       isLoading(true);
       final String shopId = GetStorage().read('selected_shop_id');
       final response = await http.get(
-        Uri.parse('https://app.armaanmarket.ae/api/discount-products?shop_id=$shopId'),
+        Uri.parse(
+            '${Api.BaseUrl}/api/discount-products?shop_id=$shopId'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -146,7 +159,8 @@ class DiscountProductController extends GetxController {
       if (response.statusCode == 200) {
         print(response.request);
         print(token);
-        final data = DiscountProductsResponse.fromJson(json.decode(response.body));
+        final data =
+            DiscountProductsResponse.fromJson(json.decode(response.body));
         products.assignAll(data.data);
       } else {
         Get.snackbar('Error', 'Failed to load discount products');

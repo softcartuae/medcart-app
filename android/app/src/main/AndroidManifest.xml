@@ -30,7 +30,7 @@
     </queries>
 
     <application
-        android:label="Armaan Market"
+        android:label="Soft Cart"
         android:name="${applicationName}"
         tools:replace="android:name, android:label"
         android:icon="@mipmap/ic_launcher">

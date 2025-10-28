@@ -91,7 +91,7 @@
 //                               shape: BoxShape.circle,
 //                               color: Colors.yellow.shade800,
 //                               border: Border.all(
-//                                 color: Color(0xFFEB1C23),
+//                                 color: AppColors.primary,
 //                                 width: 2.w,
 //                               ),
 //                             ),
@@ -103,7 +103,7 @@
 //                               child: Text(
 //                                 '$cartItemCount',
 //                                 style: TextStyle(
-//                                   color: Color(0xFFEB1C23),
+//                                   color: AppColors.primary,
 //                                   fontWeight: FontWeight.bold,
 //                                   fontSize: 10.h,
 //                                 ),
@@ -148,7 +148,7 @@
 //       width: 40.w,
 //       padding: EdgeInsets.all(8.0),
 //       decoration: BoxDecoration(
-//         color: isSelected ? Color(0xFFEB1C23) : Colors.transparent,
+//         color: isSelected ? AppColors.primary : Colors.transparent,
 //         borderRadius: BorderRadius.circular(20.r),
 //       ),
 //       child: Center(

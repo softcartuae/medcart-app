@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -26,7 +27,8 @@ class ProductDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ProductController productController = Get.put(ProductController(itemId,id));
+    final ProductController productController =
+        Get.put(ProductController(itemId, id));
 
     // Set the item price here
     productController.setItemPrice(itemPrice);
@@ -44,7 +46,7 @@ class ProductDetailPage extends StatelessWidget {
         //     onPressed: () {},
         //   ),
         // ],
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -62,7 +64,7 @@ class ProductDetailPage extends StatelessWidget {
             SizedBox(height: 14.h),
             Text(
               'AED ${itemPrice}',
-              style: TextStyle(fontSize:  17.sp, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 14.h),
             Row(
@@ -73,37 +75,36 @@ class ProductDetailPage extends StatelessWidget {
                       width: 28.w,
                       height: 24.h,
                       decoration: BoxDecoration(
-                          color: Color(0xFFEB1C23),
-                          borderRadius: BorderRadius.circular(30)
-                      ),
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(30)),
                       child: Icon(Icons.remove, color: Colors.white)),
                   onPressed: productController.decrementQuantity,
                 ),
                 SizedBox(width: 4.w),
                 Obx(() => Container(
-                  width: 50.w,
-                  height: 38.h,
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '${productController.quantity.value}',
-                      style: TextStyle(fontSize: 16.sp),
-                    ),
-                  ),
-                )),
+                      width: 50.w,
+                      height: 38.h,
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Center(
+                        child: Text(
+                          '${productController.quantity.value}',
+                          style: TextStyle(fontSize: 16.sp),
+                        ),
+                      ),
+                    )),
                 SizedBox(width: 4.w),
                 IconButton(
                   icon: Container(
                       width: 28.w,
                       height: 24.h,
                       decoration: BoxDecoration(
-                          color: Color(0xFFEB1C23),
-                          borderRadius: BorderRadius.circular(28.r)
-                      ),
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(28.r)),
                       child: Icon(Icons.add, color: Colors.white)),
                   onPressed: productController.incrementQuantity,
                 ),
@@ -123,30 +124,31 @@ class ProductDetailPage extends StatelessWidget {
             // )),
             Spacer(),
             Obx(() => ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFFEB1C23),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(27.r),
-                ),
-                padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
-              ),
-              onPressed: () {
-                productController.postReplacementOrder();
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Add to basket',
-                    style: TextStyle(fontSize: 14.sp, color: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(27.r),
+                    ),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
                   ),
-                  Text(
-                    'AED ${productController.totalPrice.toStringAsFixed(2)}', // Display total price
-                    style: TextStyle(fontSize: 15.sp, color: Colors.white),
+                  onPressed: () {
+                    productController.postReplacementOrder();
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Add to basket',
+                        style: TextStyle(fontSize: 14.sp, color: Colors.white),
+                      ),
+                      Text(
+                        'AED ${productController.totalPrice.toStringAsFixed(2)}', // Display total price
+                        style: TextStyle(fontSize: 15.sp, color: Colors.white),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            )),
+                )),
           ],
         ),
       ),

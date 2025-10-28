@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,15 +38,12 @@ class LaundryCategories extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14.sp,
-                    color: Color(0xFFEB1C23),
+                    color: AppColors.primary,
                   ),
                 ),
                 onTap: () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(
-                          builder: (_) => SeeAllPage()
-                      )
-                  );
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => SeeAllPage()));
                 },
               ),
             ],
@@ -95,9 +93,11 @@ class LaundryCategories extends StatelessWidget {
               );
             } else if (snapshot.hasError) {
               return Center(child: Text("Error loading categories."));
-            } else if (categoryController.categories.isEmpty || categoryController.categories.every((category) => category.type != 'laundry')) {
+            } else if (categoryController.categories.isEmpty ||
+                categoryController.categories
+                    .every((category) => category.type != 'laundry')) {
               return Center(child: Text("No laundry items found"));
-            }  else {
+            } else {
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
@@ -136,7 +136,8 @@ class LaundryCategories extends StatelessWidget {
                             //   fit: BoxFit.contain,
                             // ),
                           ),
-                          child:Image.network( '${Api.ImageUrl}/categories/thumbs/${category.image}',
+                          child: Image.network(
+                            '${Api.ImageUrl}/categories/thumbs/${category.image}',
                             errorBuilder: (context, error, stackTrace) {
                               return Icon(
                                 Icons.image_not_supported_outlined,

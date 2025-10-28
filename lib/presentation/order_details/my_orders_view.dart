@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -33,7 +34,7 @@ class OrderViewPage extends StatelessWidget {
             child: Center(
               child: Icon(
                 Icons.arrow_back_ios_rounded,
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 size: 20.sp,
               ),
             ),
@@ -42,41 +43,41 @@ class OrderViewPage extends StatelessWidget {
             Get.back();
           },
         ),
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           languagecontroller.orderText,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
       ),
       body: FutureBuilder<Orderview>(
         future: myordercontroller.fetchOrderview(orderId),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (snapshot.hasError) {
-            return Center(child: Text('No orders found.'));
+            return const Center(child: Text('No orders found.'));
           } else if (snapshot.hasData) {
             final order = snapshot.data!.data;
 
             return SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.all(16.0),
+                padding: const EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text("Order ID: ${order.orderId}",
-                        style: TextStyle(fontSize: 18)),
+                        style: const TextStyle(fontSize: 18)),
                     Text("Total Amount: ${order.totalAmount}"),
                     Text("Delivery Date: ${order.deliveryDate ?? 'N/A'}"),
                     Text("Payment Method: ${order.paymentMethod}"),
                     Text("Payment Change: ${order.paymentChange ?? 'N/A'}"),
-                    SizedBox(height: 16),
-                    Text("Items:", style: TextStyle(fontSize: 18)),
+                    const SizedBox(height: 16),
+                    const Text("Items:", style: TextStyle(fontSize: 18)),
                     ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: order.items.length,
                       itemBuilder: (context, index) {
                         final item = order.items[index];
@@ -99,32 +100,53 @@ class OrderViewPage extends StatelessWidget {
                                     );
                                   },
                                 ),
-                                title: Text(item.product.name,style: TextStyle(fontSize: 12.sp),),
+                                title: Text(
+                                  item.product.name,
+                                  style: TextStyle(fontSize: 12.sp),
+                                ),
                                 subtitle: order.type == "laundry"
                                     ? Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    ...item.services.map((service) {
-                                      return Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text("${service.service.name} ",style: TextStyle(fontSize: 10.sp,fontWeight: FontWeight.w500)),
-                                          Text(" \AED ${service.price}",style: TextStyle(fontSize: 10.sp,fontWeight: FontWeight.w500)),
+                                          ...item.services.map((service) {
+                                            return Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text("${service.service.name} ",
+                                                    style: TextStyle(
+                                                        fontSize: 10.sp,
+                                                        fontWeight:
+                                                            FontWeight.w500)),
+                                                Text(" \AED ${service.price}",
+                                                    style: TextStyle(
+                                                        fontSize: 10.sp,
+                                                        fontWeight:
+                                                            FontWeight.w500)),
+                                              ],
+                                            );
+                                          }).toList(),
                                         ],
-                                      );
-                                    }).toList(),
-                                  ],
-                                )
-                                    : Text("Price: \AED ${item.product.price}",style: TextStyle(fontSize: 12.sp,fontWeight: FontWeight.w500),),
+                                      )
+                                    : Text(
+                                        "Price: \AED ${item.product.price}",
+                                        style: TextStyle(
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.w500),
+                                      ),
                                 trailing: order.type != "laundry"
                                     ? Text(
-                                  "Qty: ${item.quantity}",
-                                  style: TextStyle(color: Color(0xFFEB1C23)),
-                                )
-                                    : Text(''),
+                                        "Qty: ${item.quantity}",
+                                        style:
+                                            const TextStyle(color: AppColors.primary),
+                                      )
+                                    : const Text(''),
                               ),
                               // Show "View Replacements" button only if not laundry
-                              if (order.type != "laundry" && item.replaceItems.isNotEmpty)
+                              if (order.type != "laundry" &&
+                                  item.replaceItems.isNotEmpty)
                                 TextButton(
                                   onPressed: () {
                                     Get.off(
@@ -133,9 +155,9 @@ class OrderViewPage extends StatelessWidget {
                                       ),
                                     );
                                   },
-                                  child: Text(
+                                  child: const Text(
                                     "View Replacements",
-                                    style: TextStyle(color: Color(0xFFEB1C23)),
+                                    style: TextStyle(color: AppColors.primary),
                                   ),
                                 ),
                             ],
@@ -148,7 +170,7 @@ class OrderViewPage extends StatelessWidget {
               ),
             );
           } else {
-            return Center(child: Text('No data found'));
+            return const Center(child: Text('No data found'));
           }
         },
       ),

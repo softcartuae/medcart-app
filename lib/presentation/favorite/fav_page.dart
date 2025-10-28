@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,7 @@ class FavoritesPage extends StatelessWidget {
             color: Colors.white,
           ),
         ),
-        backgroundColor: Colors.red,
+        backgroundColor: AppColors.primary,
       ),
       body: Obx(() {
         if (favoriteController.favoriteItems.isEmpty) {
@@ -70,7 +71,7 @@ class FavoritesPage extends StatelessWidget {
                   trailing: IconButton(
                     icon: Icon(
                       Icons.remove_circle_outline_rounded,
-                      color: Colors.red,
+                      color: AppColors.primary,
                     ),
                     onPressed: () {
                       favoriteController.toggleFavorite(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
@@ -12,7 +13,8 @@ class ForgotPasswordOtp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ForgotPasswordOtpController forgotController = Get.put(ForgotPasswordOtpController());
+    final ForgotPasswordOtpController forgotController =
+        Get.put(ForgotPasswordOtpController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -28,16 +30,16 @@ class ForgotPasswordOtp extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(
-                      Icons.arrow_back_ios_rounded,
-                      color: Color(0xFFEB1C23),
-                      size: 20.sp,
-                    ))),
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primary,
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
           ),
           iconTheme: IconThemeData(color: Colors.white),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             languagecontroller.forgotpasswordText,
             style: TextStyle(color: Colors.white),
@@ -67,7 +69,8 @@ class ForgotPasswordOtp extends StatelessWidget {
               IntlPhoneField(
                 controller: forgotController.mobileNoController,
                 decoration: InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
                   fillColor: Colors.grey.shade200,
                   filled: true,
                   border: OutlineInputBorder(
@@ -77,7 +80,8 @@ class ForgotPasswordOtp extends StatelessWidget {
                 ),
                 initialCountryCode: 'IN',
                 onChanged: (phone) {
-                  forgotController.selectedCountryCode.value = phone.countryCode;
+                  forgotController.selectedCountryCode.value =
+                      phone.countryCode;
                 },
               ),
               // CustomTextfield(
@@ -90,7 +94,7 @@ class ForgotPasswordOtp extends StatelessWidget {
               //       mainAxisSize: MainAxisSize.min,
               //       children: [
               //         //Image.asset('assets/uae.png',width: 20.w,),
-              //         Icon(Icons.phone, color: Color(0xFFEB1C23)),
+              //         Icon(Icons.phone, color: AppColors.primary),
               //         Text(
               //           '+971 ',  // Static UAE country code
               //           style: TextStyle(color: Colors.black),
@@ -110,25 +114,29 @@ class ForgotPasswordOtp extends StatelessWidget {
                 width: double.infinity,
                 child: Button(
                   size: Size(double.infinity, 40.h),
-                  text: Text(languagecontroller.sendotpText, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
-                  color: Color(0xFFEB1C23),
+                  text: Text(languagecontroller.sendotpText,
+                      style: TextStyle(color: Colors.white, fontSize: 16.sp)),
+                  color: AppColors.primary,
                   ontap: forgotController.isLoading.value
                       ? null
                       : () async {
-                    // Print message for debugging
-                    print("Register button clicked, validating mobile number.");
+                          // Print message for debugging
+                          print(
+                              "Register button clicked, validating mobile number.");
 
-                    // Validate the mobile number
-                    await forgotController.validateMobile();
+                          // Validate the mobile number
+                          await forgotController.validateMobile();
 
-                    // Check if validation succeeded
-                    if (forgotController.isOtpVisible.value) {
-                      print("Mobile number validated. Proceeding to OTP verification.");
-                      forgotController.startOtpVerification();
-                    } else {
-                      print("Mobile number validation failed. Staying on the current page.");
-                    }
-                  },
+                          // Check if validation succeeded
+                          if (forgotController.isOtpVisible.value) {
+                            print(
+                                "Mobile number validated. Proceeding to OTP verification.");
+                            forgotController.startOtpVerification();
+                          } else {
+                            print(
+                                "Mobile number validation failed. Staying on the current page.");
+                          }
+                        },
                 ),
               ),
               SizedBox(height: 20.h),
@@ -152,7 +160,8 @@ class ForgotPasswordOtp extends StatelessWidget {
                       TextField(
                         controller: forgotController.otpController,
                         decoration: InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 10.w, vertical: 15.h),
                           fillColor: Colors.grey.shade200,
                           filled: true,
                           border: OutlineInputBorder(
@@ -169,8 +178,10 @@ class ForgotPasswordOtp extends StatelessWidget {
                         width: double.infinity,
                         child: Button(
                           size: Size(double.infinity, 40.h),
-                          text: Text(languagecontroller.verifyotpText, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
-                          color: Color(0xFFEB1C23),
+                          text: Text(languagecontroller.verifyotpText,
+                              style: TextStyle(
+                                  color: Colors.white, fontSize: 16.sp)),
+                          color: AppColors.primary,
                           ontap: () {
                             forgotController.verifyOtpAndResetPassword();
                           },

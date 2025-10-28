@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../order_details/my_orders_view.dart';
@@ -13,7 +14,7 @@ class NotificationPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         leading: IconButton(
           icon: Container(
             height: 22.h,
@@ -25,7 +26,7 @@ class NotificationPage extends StatelessWidget {
             child: Center(
               child: Icon(
                 Icons.arrow_back_ios_rounded,
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 size: 20.sp,
               ),
             ),
@@ -48,7 +49,9 @@ class NotificationPage extends StatelessWidget {
               return IconButton(
                 onPressed: () async {
                   Get.dialog(
-                    Center(child: CircularProgressIndicator(color: Colors.red)),
+                    Center(
+                        child: CircularProgressIndicator(
+                            color: AppColors.primary)),
                     barrierDismissible: false,
                     barrierColor: Colors.black.withOpacity(0.2),
                   );
@@ -121,7 +124,7 @@ class NotificationPage extends StatelessWidget {
                         CircleAvatar(
                           backgroundColor: notification.isRead
                               ? Colors.grey.shade400
-                              : Color(0xFFEB1C23),
+                              : AppColors.primary,
                           radius: 25.r,
                           child: Icon(
                             Icons.notifications_active_outlined,

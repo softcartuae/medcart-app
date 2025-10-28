@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -77,7 +78,7 @@ class _CartPageState extends State<CartPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           'Cart',
           style: TextStyle(
@@ -85,7 +86,7 @@ class _CartPageState extends State<CartPage> {
               fontWeight: FontWeight.w600,
               color: Colors.white),
         ),
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
       ),
       body: FutureBuilder<void>(
         future: cartController.fetchCartItems(), // Fetch the cart items
@@ -105,7 +106,8 @@ class _CartPageState extends State<CartPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Center(
-                      child: Lottie.asset('assets/Animation - 1724233631425.json'),
+                      child:
+                          Lottie.asset('assets/Animation - 1724233631425.json'),
                     ),
                     SizedBox(height: 20.h),
                     Text(
@@ -116,7 +118,7 @@ class _CartPageState extends State<CartPage> {
                     SizedBox(height: 20.h),
                     Button(
                       size: Size(160.w, 50.h),
-                      color: Color(0xFFEB1C23),
+                      color: AppColors.primary,
                       text: Text(
                         languagecontroller.startText,
                         style: TextStyle(
@@ -132,16 +134,15 @@ class _CartPageState extends State<CartPage> {
                   ],
                 );
               }
-              List<Map<String, dynamic>> itemsToDisplay =
-              token != null
+              List<Map<String, dynamic>> itemsToDisplay = token != null
                   ? cartController.fetchedcartItems
                   : cartController.getCartItems().where((item) {
-                String itemType = item['type'] ?? 'grocery';
-                if (selectedType == 'promotion') {
-                  return itemType == 'grocery';
-                }
-                return itemType == selectedType;
-              }).toList(); // Debug print
+                      String itemType = item['type'] ?? 'grocery';
+                      if (selectedType == 'promotion') {
+                        return itemType == 'grocery';
+                      }
+                      return itemType == selectedType;
+                    }).toList(); // Debug print
 
 // Check if there are filtered items to display
               if (itemsToDisplay.isNotEmpty) {
@@ -155,11 +156,13 @@ class _CartPageState extends State<CartPage> {
                         scrollDirection: Axis.vertical,
                         itemCount: itemsToDisplay.length,
                         itemBuilder: (context, index) {
-                          final item = itemsToDisplay[index]; // Use filtered items
+                          final item =
+                              itemsToDisplay[index]; // Use filtered items
                           final int productId = item['product_id'];
                           return IntrinsicHeight(
                             child: Container(
-                              margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 8.h, horizontal: 10.w),
                               padding: EdgeInsets.all(12.w),
                               decoration: BoxDecoration(
                                 color: Colors.grey.shade200,
@@ -221,7 +224,7 @@ class _CartPageState extends State<CartPage> {
                                               'assets/dlt.png',
                                               width: 20.w,
                                               height: 20.h,
-                                              color: Color(0xFFEB1C23),
+                                              color: AppColors.primary,
                                             ),
                                             onPressed: () {
                                               final productId =
@@ -428,8 +431,8 @@ class _CartPageState extends State<CartPage> {
                                                                 (item['quantity'] ??
                                                                             0) >
                                                                         1
-                                                                    ? Colors.red
-                                                                        .shade600
+                                                                    ? AppColors
+                                                                        .primary
                                                                     : Colors
                                                                         .grey,
                                                           ),
@@ -605,7 +608,7 @@ class _CartPageState extends State<CartPage> {
                       // Show the Continue button if there are items in the cart
                       if (cartController.getCartItems().isNotEmpty) ...[
                         Button(
-                          color: Color(0xFFEB1C23),
+                          color: AppColors.primary,
                           size: Size(340.w, 45.h),
                           text: Text(
                             languagecontroller.continueText,
@@ -630,7 +633,8 @@ class _CartPageState extends State<CartPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Center(
-                      child: Lottie.asset('assets/Animation - 1724233631425.json'),
+                      child:
+                          Lottie.asset('assets/Animation - 1724233631425.json'),
                     ),
                     SizedBox(height: 20.h),
                     Text(
@@ -641,14 +645,13 @@ class _CartPageState extends State<CartPage> {
                     SizedBox(height: 20.h),
                     Button(
                       size: Size(160.w, 50.h),
-                      color: Color(0xFFEB1C23),
+                      color: AppColors.primary,
                       text: Text(
                         languagecontroller.startText,
                         style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white
-                        ),
+                            color: Colors.white),
                       ),
                       ontap: () {
                         bottomNavController.updateIndex(0);

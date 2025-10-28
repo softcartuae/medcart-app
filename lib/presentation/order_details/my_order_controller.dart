@@ -22,7 +22,7 @@ class MyOrderController extends GetxController {
 
   Future<List<myOrder>> fetchOrder() async {
     final String? token = box.read('access_token');
-    String? type = box.read('selectedButton')??'grocery';
+    String? type = box.read('selectedButton') ?? 'grocery';
     final String? selectedShopId = GetStorage().read('selected_shop_id');
     if (type == 'promotion') {
       type = 'grocery';
@@ -50,6 +50,7 @@ class MyOrderController extends GetxController {
       throw Exception('Failed to fetch data: ${response.statusCode}');
     }
   }
+
   Future<Orderview> fetchOrderview(String orderId) async {
     final String? token = box.read('access_token');
     final response = await http.get(
@@ -70,6 +71,7 @@ class MyOrderController extends GetxController {
       throw Exception('Failed to fetch data: ${response.statusCode}');
     }
   }
+
   Future<void> cancelOrder(String orderId) async {
     final String? token = box.read('access_token');
     final response = await http.post(
@@ -97,7 +99,7 @@ class MyOrderController extends GetxController {
         //   'Error',
         //   jsonResponse['message'] ?? 'Failed to cancel order',
         //   snackPosition: SnackPosition.BOTTOM,
-        //   backgroundColor: Colors.red,
+        //   backgroundColor: AppColors.primary,
         //   colorText: Colors.white,
         // );
       }
@@ -106,7 +108,7 @@ class MyOrderController extends GetxController {
       //   'Error',
       //   'Failed to cancel order: ${response.statusCode}',
       //   snackPosition: SnackPosition.BOTTOM,
-      //   backgroundColor: Colors.red,
+      //   backgroundColor: AppColors.primary,
       //   colorText: Colors.white,
       // );
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -28,7 +29,7 @@ class DiscountInnerController extends GetxController {
     try {
       final String? token = GetStorage().read('access_token');
       final response = await http.get(
-        Uri.parse("https://app.armaanmarket.ae/api/discount-products/$productId"),
+        Uri.parse("${Api.BaseUrl}/api/discount-products/$productId"),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -49,6 +50,7 @@ class DiscountInnerController extends GetxController {
       isLoading.value = false;
     }
   }
+
   Future<void> toggleWishlist(int productId, bool isAlreadyWishlisted) async {
     final String type = GetStorage().read('selectedButton') ?? 'grocery';
     final String? selectedShopId = GetStorage().read('selected_shop_id');
@@ -91,11 +93,11 @@ class DiscountInnerController extends GetxController {
   }
 }
 
-
 class DiscountInnerPage extends StatelessWidget {
   final int productId;
 
-  const DiscountInnerPage({Key? key, required this.productId}) : super(key: key);
+  const DiscountInnerPage({Key? key, required this.productId})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +121,7 @@ class DiscountInnerPage extends StatelessWidget {
             child: Center(
               child: Icon(
                 Icons.arrow_back_ios_rounded,
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 size: 20.sp,
               ),
             ),
@@ -129,7 +131,7 @@ class DiscountInnerPage extends StatelessWidget {
           },
         ),
         iconTheme: IconThemeData(color: Colors.white),
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         title: Text(
           'Products',
           style: TextStyle(color: Colors.white),
@@ -182,7 +184,8 @@ class DiscountInnerPage extends StatelessWidget {
               child: Stack(
                 children: [
                   Container(
-                    margin: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                    margin:
+                        EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       boxShadow: [BoxShadow(color: Colors.grey.shade400)],
@@ -201,24 +204,35 @@ class DiscountInnerPage extends StatelessWidget {
                                 onTap: () {
                                   Navigator.of(context).push(
                                     MaterialPageRoute(
-                                      builder: (_) => ProductDetail(productId: item.productId),
+                                      builder: (_) => ProductDetail(
+                                          productId: item.productId),
                                     ),
                                   );
                                 },
-                                child: Icon(Icons.info_outline, color: Colors.green.shade800, size: 18.sp),
+                                child: Icon(Icons.info_outline,
+                                    color: Colors.green.shade800, size: 18.sp),
                               ),
                               if (GetStorage().read('access_token') != null)
                                 GestureDetector(
                                   onTap: () {
-                                    bool isAlreadyWishlisted = controller.wishlist.contains(item.productId);
-                                    controller.toggleWishlist(item.productId, isAlreadyWishlisted);
+                                    bool isAlreadyWishlisted = controller
+                                        .wishlist
+                                        .contains(item.productId);
+                                    controller.toggleWishlist(
+                                        item.productId, isAlreadyWishlisted);
                                   },
                                   child: Obx(() {
-                                    bool isWishlisted = controller.wishlist.contains(item.productId);
-                                    bool hasWishlistItem = item.product.wishlistItem != null;
+                                    bool isWishlisted = controller.wishlist
+                                        .contains(item.productId);
+                                    bool hasWishlistItem =
+                                        item.product.wishlistItem != null;
                                     return Icon(
-                                      isWishlisted || hasWishlistItem ? Icons.favorite : Icons.favorite_border,
-                                      color: isWishlisted || hasWishlistItem ? Colors.red : Colors.black,
+                                      isWishlisted || hasWishlistItem
+                                          ? Icons.favorite
+                                          : Icons.favorite_border,
+                                      color: isWishlisted || hasWishlistItem
+                                          ? AppColors.primary
+                                          : Colors.black,
                                       size: 18.sp,
                                     );
                                   }),
@@ -230,19 +244,24 @@ class DiscountInnerPage extends StatelessWidget {
                             child: Image.network(
                               '${Api.ImageUrl}/products/${product.image}',
                               fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Icon(Icons.image_not_supported),
+                              errorBuilder: (_, __, ___) =>
+                                  Icon(Icons.image_not_supported),
                             ),
                           ),
                           SizedBox(height: 6.h),
                           Text(
                             product.name ?? "No Name",
-                            style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w700),
+                            style: TextStyle(
+                                fontSize: 9.sp, fontWeight: FontWeight.w700),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                           ),
                           Text(
                             product.packaging ?? '',
-                            style: TextStyle(fontSize: 8.sp, color: Colors.grey.shade600, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                                fontSize: 8.sp,
+                                color: Colors.grey.shade600,
+                                fontWeight: FontWeight.w600),
                             overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(height: 4.h),
@@ -258,29 +277,39 @@ class DiscountInnerPage extends StatelessWidget {
                                 ),
                               ),
                               Obx(() {
-                                final isInLocalCart = cartController.isInCart(product.id);
-                                final isInServerCart = cartController.fetchedcartItems
-                                    .any((fetchedItem) => fetchedItem['product_id'] == product.id);
-                                final isInCart = isInLocalCart || isInServerCart;
+                                final isInLocalCart =
+                                    cartController.isInCart(product.id);
+                                final isInServerCart = cartController
+                                    .fetchedcartItems
+                                    .any((fetchedItem) =>
+                                        fetchedItem['product_id'] ==
+                                        product.id);
+                                final isInCart =
+                                    isInLocalCart || isInServerCart;
 
                                 return GestureDetector(
                                   onTap: isInCart
                                       ? null
                                       : () {
-                                    String priceToPost = product.price.toString();
-                                    cartController.toggleCart(
-                                      null,
-                                      {}.toString(),
-                                      product.id,
-                                      product.name.toString(),
-                                      priceToPost,
-                                      product.image.toString(),
-                                      {},
-                                    );
-                                  },
+                                          String priceToPost =
+                                              product.price.toString();
+                                          cartController.toggleCart(
+                                            null,
+                                            {}.toString(),
+                                            product.id,
+                                            product.name.toString(),
+                                            priceToPost,
+                                            product.image.toString(),
+                                            {},
+                                          );
+                                        },
                                   child: Icon(
-                                    isInCart ? Icons.shopping_cart : Icons.shopping_cart_outlined,
-                                    color: isInCart ? Color(0xFFEB1C23) : Colors.grey,
+                                    isInCart
+                                        ? Icons.shopping_cart
+                                        : Icons.shopping_cart_outlined,
+                                    color: isInCart
+                                        ? AppColors.primary
+                                        : Colors.grey,
                                     size: 16.sp,
                                   ),
                                 );
@@ -297,62 +326,72 @@ class DiscountInnerPage extends StatelessWidget {
                     final quantity = quantityMap[product.id]!.value;
                     return isSelected.value
                         ? Positioned.fill(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.4),
-                          borderRadius: BorderRadius.circular(13.r),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Container(
+                            child: Container(
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14.r),
-                                color: Colors.white,
+                                color: Colors.black.withOpacity(0.4),
+                                borderRadius: BorderRadius.circular(13.r),
                               ),
-                              child: IconButton(
-                                icon: Icon(Icons.remove),
-                                onPressed: () {
-                                  if (quantity > 1) {
-                                    cartController.updateQuantity(product.id, -1);
-                                    quantityMap[product.id]!.value = quantity - 1;
-                                  } else {
-                                    if (token != null) {
-                                      cartController.removeItemFromCart(product.id);
-                                    } else {
-                                      cartController.removeFromCart(
-                                        product.name.toString(),
-                                        (product.price ?? 0).toString(),
-                                        product.image.toString(),
-                                        product.type.toString(),
-                                      );
-                                    }
-                                    isSelected.value = false;
-                                  }
-                                },
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14.r),
+                                      color: Colors.white,
+                                    ),
+                                    child: IconButton(
+                                      icon: Icon(Icons.remove),
+                                      onPressed: () {
+                                        if (quantity > 1) {
+                                          cartController.updateQuantity(
+                                              product.id, -1);
+                                          quantityMap[product.id]!.value =
+                                              quantity - 1;
+                                        } else {
+                                          if (token != null) {
+                                            cartController
+                                                .removeItemFromCart(product.id);
+                                          } else {
+                                            cartController.removeFromCart(
+                                              product.name.toString(),
+                                              (product.price ?? 0).toString(),
+                                              product.image.toString(),
+                                              product.type.toString(),
+                                            );
+                                          }
+                                          isSelected.value = false;
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                  Text(
+                                    '$quantity',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        fontSize: 14.sp),
+                                  ),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14.r),
+                                      color: Colors.white,
+                                    ),
+                                    child: IconButton(
+                                      icon: Icon(Icons.add,
+                                          color: Colors.green.shade800),
+                                      onPressed: () {
+                                        cartController.updateQuantity(
+                                            product.id, 1);
+                                        quantityMap[product.id]!.value =
+                                            quantity + 1;
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            Text(
-                              '$quantity',
-                              style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white, fontSize: 14.sp),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14.r),
-                                color: Colors.white,
-                              ),
-                              child: IconButton(
-                                icon: Icon(Icons.add, color: Colors.green.shade800),
-                                onPressed: () {
-                                  cartController.updateQuantity(product.id, 1);
-                                  quantityMap[product.id]!.value = quantity + 1;
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
+                          )
                         : SizedBox.shrink();
                   }),
                 ],
@@ -360,8 +399,6 @@ class DiscountInnerPage extends StatelessWidget {
             );
           },
         );
-
-
       }),
     );
   }

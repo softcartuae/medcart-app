@@ -433,7 +433,7 @@ class CartController extends GetxController {
 
   Future<void> fetchCartItems() async {
     GetStorage Box = GetStorage();
-    final String token = box.read('access_token');
+    final String token = box.read('access_token') ;
     final String? selectedShopId = GetStorage().read('selected_shop_id');
     String Type = Box.read('selectedButton') ?? 'grocery';
 

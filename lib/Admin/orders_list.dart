@@ -56,10 +56,10 @@
 //                     ),
 //                   ),
 //                 ],
-//                 backgroundColor: Color(0xFFEB1C23),
+//                 backgroundColor: AppColors.primary,
 //               ),
 //               TabBar(
-//                 labelColor: Color(0xFFEB1C23),
+//                 labelColor: AppColors.primary,
 //                 unselectedLabelColor: Colors.grey,dividerColor: Colors.transparent,
 //                 indicatorColor: Colors.transparent,
 //                 tabs: [

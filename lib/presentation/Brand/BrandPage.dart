@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -15,7 +16,7 @@ class BrandGridSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value) {
-        return Center(child: CircularProgressIndicator());
+        return const Center(child: CircularProgressIndicator());
       }
 
       final products = controller.products
@@ -23,8 +24,8 @@ class BrandGridSection extends StatelessWidget {
           .toList();
 
       return Container(
-        decoration: BoxDecoration(
-          color: Colors.red
+        decoration: const BoxDecoration(
+          color: AppColors.primary
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +43,7 @@ class BrandGridSection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 8.w),
               child: GridView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemCount: products.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
@@ -63,7 +64,7 @@ class BrandGridSection extends StatelessWidget {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10.r),
                         boxShadow: [
-                          BoxShadow(
+                          const BoxShadow(
                             color: Colors.black12,
                             blurRadius: 4,
                             offset: Offset(2, 2),
@@ -74,7 +75,7 @@ class BrandGridSection extends StatelessWidget {
                       child: Image.network(
                         imageUrl,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Icon(Icons.image_not_supported),
+                        errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported),
                       ),
                     ),
                   );
@@ -111,7 +112,7 @@ class BrandProductController extends GetxController {
       isLoading(true);
       final String shopid = GetStorage().read('selected_shop_id');
       final response = await http.get(
-        Uri.parse('https://app.armaanmarket.ae/api/brand-products?shop_id=$shopid'),
+        Uri.parse('${Api.BaseUrl}/api/brand-products?shop_id=$shopid'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',

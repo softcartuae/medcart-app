@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -26,16 +27,16 @@ class ChangeNumber extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30.r)),
               child: Center(
                   child: Icon(
-                    Icons.arrow_back_ios_rounded,
-                    color: Color(0xFFEB1C23),
-                    size: 20.sp,
-                  ))),
+                Icons.arrow_back_ios_rounded,
+                color: AppColors.primary,
+                size: 20.sp,
+              ))),
           onPressed: () {
             Get.back();
           },
         ),
         iconTheme: IconThemeData(color: Colors.white),
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         title: Text(
           'Reset Password',
           style: TextStyle(color: Colors.white),
@@ -56,15 +57,16 @@ class ChangeNumber extends StatelessWidget {
             Obx(() => controller.isLoading.value
                 ? CircularProgressIndicator()
                 : Button(
-              color:Color(0xFFEB1C23),
-              size: Size(double.infinity, 40.h),
-              text: Text("Reset Number",style: TextStyle(color: Colors.white,fontSize: 16.sp),),
-              ontap:  () {
-                controller.changeNumber(
-                );
-              },
-            )
-            ),
+                    color: AppColors.primary,
+                    size: Size(double.infinity, 40.h),
+                    text: Text(
+                      "Reset Number",
+                      style: TextStyle(color: Colors.white, fontSize: 16.sp),
+                    ),
+                    ontap: () {
+                      controller.changeNumber();
+                    },
+                  )),
           ],
         ),
       ),

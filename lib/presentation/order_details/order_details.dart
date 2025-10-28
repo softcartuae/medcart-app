@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,7 +41,7 @@ class OrderDetails extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           leading: IconButton(
             icon: Container(
                 height: 22.h,
@@ -51,7 +52,7 @@ class OrderDetails extends StatelessWidget {
                 child: Center(
                     child: Icon(
                   Icons.arrow_back_ios_rounded,
-                  color: Color(0xFFEB1C23),
+                  color: AppColors.primary,
                   size: 20.sp,
                 ))),
             onPressed: () {
@@ -78,7 +79,7 @@ class OrderDetails extends StatelessWidget {
                   // height: 140.h,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Color(0xFFEB1C23),
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.only(
                       bottomLeft: Radius.circular(20.r),
                       bottomRight: Radius.circular(20.r),
@@ -146,7 +147,8 @@ class OrderDetails extends StatelessWidget {
                                                     .isNotEmpty) ...[
                                               Obx(() {
                                                 return Container(
-                                                  decoration: const BoxDecoration(
+                                                  decoration:
+                                                      const BoxDecoration(
                                                     color: Colors.green,
                                                     // borderRadius: BorderRadius.circular(5.r),
                                                   ),
@@ -243,7 +245,7 @@ class OrderDetails extends StatelessWidget {
                                         width: 40.w,
                                         height: 40.h,
                                         child: Icon(Icons.location_pin,
-                                            size: 40, color: Colors.red),
+                                            size: 40, color: AppColors.primary),
                                       ),
                                     ],
                                   ),
@@ -271,8 +273,7 @@ class OrderDetails extends StatelessWidget {
                               final user = cartController.userData.value!;
                               return Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
-                              
-                               children: [
+                                children: [
                                   Icon(Icons.location_on,
                                       size: 20.sp, color: Colors.black),
                                   SizedBox(width: 8.w),
@@ -308,7 +309,7 @@ class OrderDetails extends StatelessWidget {
                                     child: Text(
                                       'Change',
                                       style: TextStyle(
-                                        color: Colors.red,
+                                        color: AppColors.primary,
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -631,7 +632,7 @@ class OrderDetails extends StatelessWidget {
                       children: [
                         Button(
                           size: Size(80.w, 44.h),
-                          color: Color(0xFFEB1C23),
+                          color: AppColors.primary,
                           text: Text(
                             languagecontroller.prevText,
                             style: TextStyle(color: Colors.white),
@@ -645,7 +646,7 @@ class OrderDetails extends StatelessWidget {
                         ),
                         Button(
                           size: Size(80.w, 44.h),
-                          color: Color(0xFFEB1C23),
+                          color: AppColors.primary,
                           text: Text(languagecontroller.nextText,
                               style: TextStyle(color: Colors.white)),
                           ontap: () {
@@ -657,7 +658,7 @@ class OrderDetails extends StatelessWidget {
                                 'Address Required',
                                 'Please add an address before proceeding.',
                                 snackPosition: SnackPosition.BOTTOM,
-                                backgroundColor: Colors.red,
+                                backgroundColor: AppColors.primary,
                                 colorText: Colors.white,
                               );
                             } else {

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -42,12 +43,12 @@ class DeliveryTimeSlots extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(Icons.arrow_back_ios_rounded,
-                        color: Color(0xFFEB1C23), size: 20.sp))),
+                        color: AppColors.primary, size: 20.sp))),
             onPressed: () {
               Get.back();
             },
           ),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             languagecontroller.timeslotText,
             style: TextStyle(color: Colors.white),
@@ -65,10 +66,12 @@ class DeliveryTimeSlots extends StatelessWidget {
                       selectedTimeSlot:
                           deliveryTimeController.selectedTimeSlot.value,
                     );
-                  } else if (collectionTimeController.showDeliverySection.value) {
+                  } else if (collectionTimeController
+                      .showDeliverySection.value) {
                     return DeliveryTimeSection(
                       cartItems: cartItems,
-                      collectionDay: collectionTimeController.collectionDay.value,
+                      collectionDay:
+                          collectionTimeController.collectionDay.value,
                       collectionTimeSlot:
                           collectionTimeController.collectionTimeSlot.value,
                     );
@@ -89,7 +92,8 @@ class DeliveryTimeSlots extends StatelessWidget {
                   } else {
                     return DeliveryTimeSection(
                       cartItems: cartItems,
-                      collectionDay: collectionTimeController.collectionDay.value,
+                      collectionDay:
+                          collectionTimeController.collectionDay.value,
                       collectionTimeSlot:
                           collectionTimeController.collectionTimeSlot.value,
                     ); // Otherwise, show DeliveryTimeSection

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -27,16 +28,16 @@ class ResetPasswordPage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(
-                      Icons.arrow_back_ios_rounded,
-                      color: Color(0xFFEB1C23),
-                      size: 20.sp,
-                    ))),
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primary,
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
           ),
           iconTheme: IconThemeData(color: Colors.white),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             languagecontroller.resetpassword,
             style: TextStyle(color: Colors.white),
@@ -55,7 +56,7 @@ class ResetPasswordPage extends StatelessWidget {
                 height: 8.h,
               ),
               CustomTextfield(
-                  bdrds: 10.r,
+                bdrds: 10.r,
                 // keytype: TextInputType.numberWithOptions(),
                 fillclr: Colors.grey.shade200,
                 hint: languagecontroller.newpasswordText,
@@ -67,7 +68,9 @@ class ResetPasswordPage extends StatelessWidget {
               //   obscureText: true,
               //
               // ),
-              SizedBox(height: 20.h,),
+              SizedBox(
+                height: 20.h,
+              ),
               Text(
                 languagecontroller.confirmpassword,
                 style: TextStyle(fontWeight: FontWeight.w600),
@@ -92,15 +95,17 @@ class ResetPasswordPage extends StatelessWidget {
                 child: Obx(() => controller.isLoading.value
                     ? CircularProgressIndicator()
                     : Button(
-                  color:Color(0xFFEB1C23),
-                    size: Size(double.infinity, 40.h),
-                    text: Text(languagecontroller.resetpassword,style: TextStyle(color: Colors.white,fontSize: 16.sp),),
-                    ontap:  () {
-                      controller.resetPassword(
-                      );
-                    },
-                )
-                ),
+                        color: AppColors.primary,
+                        size: Size(double.infinity, 40.h),
+                        text: Text(
+                          languagecontroller.resetpassword,
+                          style:
+                              TextStyle(color: Colors.white, fontSize: 16.sp),
+                        ),
+                        ontap: () {
+                          controller.resetPassword();
+                        },
+                      )),
               ),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -19,8 +20,8 @@ class DealsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
-        title: Text(
+        backgroundColor: AppColors.primary,
+        title: const Text(
           'Deals',
           style: TextStyle(color: Colors.white),
         ),
@@ -29,30 +30,43 @@ class DealsPage extends StatelessWidget {
         future: dealController.fetchDeals(), // Fetch deals data
         builder: (context, AsyncSnapshot<void> snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(child: Text('Failed to load deals.'));
+            return const Center(child: Text('Failed to load deals.'));
+          }
+
+          if(snapshot.hasData == false){
+                return const Center(child: Text('Deals Not Available For Now'));
           }
 
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: GridView.builder(
-              padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 14.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
               itemCount: dealController.deals.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                  crossAxisSpacing: GetStorage().read('selectedButton') == 'laundry' ? 18 : 18,
-                  mainAxisSpacing: GetStorage().read('selectedButton') == 'laundry' ? 20 : 20,
-                //crossAxisSpacing: 10.w,
+                  crossAxisCount: 2,
+                  crossAxisSpacing:
+                      GetStorage().read('selectedButton') == 'laundry'
+                          ? 18
+                          : 18,
+                  mainAxisSpacing:
+                      GetStorage().read('selectedButton') == 'laundry'
+                          ? 20
+                          : 20,
+                  //crossAxisSpacing: 10.w,
                   mainAxisExtent: ScreenUtil().screenHeight < 1024
                       ? Box.read('selectedButton') == 'laundry'
-                      ? 290
-                      : 254
+                          ? 290
+                          : 254
                       : Box.read('selectedButton') == 'grocery'
-                      ? ScreenUtil().screenWidth > 1024?266:500
-                      : ScreenUtil().screenWidth > 1024?300:600
-              ),
+                          ? ScreenUtil().screenWidth > 1024
+                              ? 266
+                              : 500
+                          : ScreenUtil().screenWidth > 1024
+                              ? 300
+                              : 600),
               itemBuilder: (context, index) {
                 final deal = dealController.deals[index];
                 quantityMap.putIfAbsent(deal.product!.id, () => 1.obs);
@@ -63,7 +77,8 @@ class DealsPage extends StatelessWidget {
                     if (isSelected.value) {
                       String priceToPost = deal.price.toString();
                       if (deal.promotionPrice != null) {
-                        priceToPost = deal.promotionPrice.toString(); // Use promotionPrice if it's not null
+                        priceToPost = deal.promotionPrice
+                            .toString(); // Use promotionPrice if it's not null
                       }
                       cartController.toggleCart(
                         null,
@@ -74,7 +89,7 @@ class DealsPage extends StatelessWidget {
                         deal.product!.image,
                         {},
                       );
-                    }// Toggle the selected state
+                    } // Toggle the selected state
                   },
                   child: IntrinsicHeight(
                     child: Container(
@@ -83,21 +98,22 @@ class DealsPage extends StatelessWidget {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(15.r),
                         boxShadow: [
-                          BoxShadow(
+                          const BoxShadow(
                             color: Colors.black26,
                             blurRadius: 4.0,
                             offset: Offset(0, 2),
                           ),
                         ],
                       ),
-                      child: Stack(
-                        children: [Padding(
+                      child: Stack(children: [
+                        Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   // Icon(Icons.favorite_border,size: 16.sp,),
                                   GestureDetector(
@@ -105,8 +121,9 @@ class DealsPage extends StatelessWidget {
                                       // Pass the dynamic productId when navigating to the ProductPage
                                       Navigator.of(context).push(
                                           MaterialPageRoute(
-                                              builder: (_) => ProductDetail(productId: deal.product!.id)
-                                          ));
+                                              builder: (_) => ProductDetail(
+                                                  productId:
+                                                      deal.product!.id)));
                                     },
                                     child: Icon(
                                       Icons.info_outline,
@@ -116,7 +133,9 @@ class DealsPage extends StatelessWidget {
                                   )
                                 ],
                               ),
-                              SizedBox(height: 8.h,),
+                              SizedBox(
+                                height: 8.h,
+                              ),
                               Expanded(
                                 child: Center(
                                   child: Image.network(
@@ -141,79 +160,93 @@ class DealsPage extends StatelessWidget {
                               Text(
                                 deal.product!.packaging,
                                 style: TextStyle(
-                                  fontSize: 8.sp,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.grey.shade600
-                                ),
+                                    fontSize: 8.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.grey.shade600),
                                 textAlign: TextAlign.start,
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 4,
                               ),
                               // Spacer(),
                               Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 6.w,),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 6.w,
+                                ),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     (deal.promotionPrice == null
-                                    // Display the regular price if no promotion price
+                                        // Display the regular price if no promotion price
                                         ? Text(
-                                      '\AED ${deal.price}',
-                                      style: TextStyle(
-                                        fontSize: 8.sp,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    )
-                                    // If promotion price is not null, show both prices
+                                            '\AED ${deal.price}',
+                                            style: TextStyle(
+                                              fontSize: 8.sp,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          )
+                                        // If promotion price is not null, show both prices
                                         : Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          '\AED ${deal.price}',
-                                          style: TextStyle(
-                                            fontSize: 8.sp,
-                                            fontWeight: FontWeight.w700,
-                                            decoration: TextDecoration.lineThrough,
-                                          ),
-                                        ),
-                                        Text(
-                                          '\AED ${deal.promotionPrice}',
-                                          style: TextStyle(
-                                            fontSize: 8.sp,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    )),
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                '\AED ${deal.price}',
+                                                style: TextStyle(
+                                                  fontSize: 8.sp,
+                                                  fontWeight: FontWeight.w700,
+                                                  decoration: TextDecoration
+                                                      .lineThrough,
+                                                ),
+                                              ),
+                                              Text(
+                                                '\AED ${deal.promotionPrice}',
+                                                style: TextStyle(
+                                                  fontSize: 8.sp,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ],
+                                          )),
                                     Obx(() {
-                                      final isInLocalCart = cartController.isInCart(deal.product!.id);
-                                      final isInServerCart = cartController.fetchedcartItems
-                                          .any((fetchedItem) => fetchedItem['product_id'] == deal.product!.id);
+                                      final isInLocalCart = cartController
+                                          .isInCart(deal.product!.id);
+                                      final isInServerCart = cartController
+                                          .fetchedcartItems
+                                          .any((fetchedItem) =>
+                                              fetchedItem['product_id'] ==
+                                              deal.product!.id);
 
-                                      final isInCart = isInLocalCart || isInServerCart;
-                                      String priceToPost = deal.price.toString();
+                                      final isInCart =
+                                          isInLocalCart || isInServerCart;
+                                      String priceToPost =
+                                          deal.price.toString();
                                       if (deal.promotionPrice != null) {
-                                        priceToPost = deal.promotionPrice.toString(); // Use promotionPrice if it's not null
+                                        priceToPost = deal.promotionPrice
+                                            .toString(); // Use promotionPrice if it's not null
                                       }
                                       return GestureDetector(
                                         onTap: isInCart
                                             ? null
                                             : () {
-                                          cartController.toggleCart(
-                                            null,
-                                            {}.toString(),
-                                            deal.product!.id,
-                                            deal.product!.name,
-                                            priceToPost,
-                                            deal.product!.image,
-                                            {},
-                                          );
-                                        },
+                                                cartController.toggleCart(
+                                                  null,
+                                                  {}.toString(),
+                                                  deal.product!.id,
+                                                  deal.product!.name,
+                                                  priceToPost,
+                                                  deal.product!.image,
+                                                  {},
+                                                );
+                                              },
                                         child: Icon(
                                           isInCart
                                               ? Icons.shopping_cart
                                               : Icons.shopping_cart_outlined,
-                                          color: isInCart ? Color(0xFFEB1C23) : Colors.grey,size: 16.sp,
+                                          color: isInCart
+                                              ? AppColors.primary
+                                              : Colors.grey,
+                                          size: 16.sp,
                                         ),
                                       );
                                     }),
@@ -223,83 +256,101 @@ class DealsPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                          Obx(() {
-                            final quantity = quantityMap[deal.product!.id]!.value; // Use .value for RxInt
-                            return isSelected.value
-                                ? Positioned.fill(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.4),
-                                  borderRadius: BorderRadius.circular(13.r),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14.r),
-                                        color: Colors.white,
-                                      ),
-                                      child: IconButton(
-                                        icon: Icon(
-                                          Icons.remove,
-                                          color: (quantity) > 1 ? Colors.red.shade600 : Colors.grey,
+                        Obx(() {
+                          final quantity = quantityMap[deal.product!.id]!
+                              .value; // Use .value for RxInt
+                          return isSelected.value
+                              ? Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.4),
+                                      borderRadius: BorderRadius.circular(13.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(14.r),
+                                            color: Colors.white,
+                                          ),
+                                          child: IconButton(
+                                            icon: Icon(
+                                              Icons.remove,
+                                              color: (quantity) > 1
+                                                  ? AppColors.primary
+                                                  : Colors.grey,
+                                            ),
+                                            onPressed: () {
+                                              if (quantity > 1) {
+                                                // Reduce the quantity by 1
+                                                cartController.updateQuantity(
+                                                    deal.product!.id, -1);
+                                                quantityMap[deal.product!.id]!
+                                                        .value =
+                                                    quantity -
+                                                        1; // Update using .value
+                                              } else {
+                                                // If quantity is 1, remove the item from the cart
+                                                final productId =
+                                                    deal.product!.id;
+                                                if (token != null) {
+                                                  cartController
+                                                      .removeItemFromCart(
+                                                          productId);
+                                                  isSelected.value = false;
+                                                } else {
+                                                  cartController.removeFromCart(
+                                                    deal.product!.name,
+                                                    (deal.product!.price ?? 0)
+                                                        .toString(),
+                                                    deal.product!.image,
+                                                    deal.product!.id.toString(),
+                                                  );
+                                                  isSelected.value = false;
+                                                }
+                                              }
+                                            },
+                                          ),
                                         ),
-                                        onPressed: () {
-                                          if (quantity > 1) {
-                                            // Reduce the quantity by 1
-                                            cartController.updateQuantity(deal.product!.id, -1);
-                                            quantityMap[deal.product!.id]!.value = quantity - 1; // Update using .value
-                                          } else {
-                                            // If quantity is 1, remove the item from the cart
-                                            final productId = deal.product!.id;
-                                            if (token != null) {
-                                              cartController.removeItemFromCart(productId);
-                                              isSelected.value = false;
-                                            } else {
-                                              cartController.removeFromCart(
-                                                deal.product!.name,
-                                                (deal.product!.price ?? 0).toString(),
-                                                deal.product!.image,
-                                                deal.product!.id.toString(),
-                                              );
-                                              isSelected.value = false;
-                                            }
-                                          }
-                                        },
-                                      ),
+                                        Text(
+                                          '$quantity',
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                            color: Colors.white,
+                                            fontSize: 14.sp,
+                                          ),
+                                        ),
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(14.r),
+                                            color: Colors.white,
+                                          ),
+                                          child: IconButton(
+                                            icon: Icon(
+                                              Icons.add,
+                                              color: Colors.green.shade800,
+                                            ),
+                                            onPressed: () {
+                                              cartController.updateQuantity(
+                                                  deal.product!.id, 1);
+                                              quantityMap[deal.product!.id]!
+                                                      .value =
+                                                  quantity +
+                                                      1; // Update using .value
+                                            },
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    Text(
-                                      '$quantity',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        color:
-                                        Colors.white,
-                                        fontSize: 14.sp,
-                                      ),
-                                    ),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14.r),
-                                        color: Colors.white,
-                                      ),
-                                      child: IconButton(
-                                        icon: Icon (Icons.add,
-                                          color: Colors.green.shade800,),
-                                        onPressed: () {
-                                          cartController.updateQuantity(deal.product!.id, 1);
-                                          quantityMap[deal.product!.id]!.value = quantity + 1; // Update using .value
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
-                                : SizedBox.shrink();
-                          }),
-                    ]
-                      ),
+                                  ),
+                                )
+                              : const SizedBox.shrink();
+                        }),
+                      ]),
                     ),
                   ),
                 );

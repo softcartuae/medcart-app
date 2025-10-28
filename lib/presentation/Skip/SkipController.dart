@@ -1,7 +1,8 @@
 import 'dart:convert';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/routes/app_routes.dart';
-import 'package:http/http.dart'as http;
+import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -11,13 +12,12 @@ import 'package:latlong2/latlong.dart';
 import '../../data/apiClient/api.dart';
 import '../Cart/cart_controller.dart';
 
-class SkipController extends GetxController{
+class SkipController extends GetxController {
   var isLoading = false.obs;
   var responseMessage = ''.obs;
   final TextEditingController addressController = TextEditingController();
   final TextEditingController numberController = TextEditingController();
-  final CartController cartController =
-  Get.find<CartController>();
+  final CartController cartController = Get.find<CartController>();
   // var currentLocation = LatLng(0, 0).obs;
   var currentLocation = Rx<LatLng>(LatLng(24.4971, 54.4060));
   Future<void> fetchCoordinates(String address) async {
@@ -26,7 +26,8 @@ class SkipController extends GetxController{
       isLoading.value = true;
       List<Location> locations = await locationFromAddress(address);
       if (locations.isNotEmpty) {
-        currentLocation.value = LatLng(locations[0].latitude, locations[0].longitude);
+        currentLocation.value =
+            LatLng(locations[0].latitude, locations[0].longitude);
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to fetch location: $e');
@@ -34,10 +35,12 @@ class SkipController extends GetxController{
       isLoading.value = false;
     }
   }
+
   Future<void> getCurrentLocation() async {
     isLoading.value = true;
     try {
-      Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
       currentLocation.value = LatLng(position.latitude, position.longitude);
     } catch (e) {
       // Handle error (e.g., permission denied)
@@ -46,14 +49,15 @@ class SkipController extends GetxController{
       isLoading.value = false;
     }
   }
+
   Future<void> reverseGeocode(LatLng coordinates) async {
     try {
       isLoading.value = true;
-      List<Placemark> placemarks =
-      await placemarkFromCoordinates(coordinates.latitude, coordinates.longitude);
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+          coordinates.latitude, coordinates.longitude);
       if (placemarks.isNotEmpty) {
         addressController.text =
-        '${placemarks[0].name}, ${placemarks[0].locality}, ${placemarks[0].country}';
+            '${placemarks[0].name}, ${placemarks[0].locality}, ${placemarks[0].country}';
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to fetch address: $e');
@@ -158,7 +162,8 @@ class SkipController extends GetxController{
                   backgroundColor: Colors.white,
                   title: Text(
                     "Delivery Unavailable",
-                    style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: AppColors.primary, fontWeight: FontWeight.bold),
                   ),
                   content: Text(
                     "Sorry, Your location is outside of Al Reem area. So delivery not available in your location.",

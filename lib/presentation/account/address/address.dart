@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,7 @@ class AddressPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         leading: IconButton(
           icon: Container(
               height: 22.h,
@@ -35,7 +36,7 @@ class AddressPage extends StatelessWidget {
               child: Center(
                   child: Icon(
                 Icons.arrow_back_ios_rounded,
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 size: 20.sp,
               ))),
           onPressed: () {
@@ -62,14 +63,14 @@ class AddressPage extends StatelessWidget {
                   maxLines: 3,
                   decoration: InputDecoration(
                     prefixIcon:
-                        const Icon(Icons.location_on, color: Color(0xFFEB1C23)),
+                        const Icon(Icons.location_on, color: AppColors.primary),
                     labelText: 'Address',
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
                       borderSide:
-                          const BorderSide(color: Color(0xFFEB1C23), width: 2),
+                          const BorderSide(color: AppColors.primary, width: 2),
                     ),
                     hintText: 'Enter your full address here',
                   ),
@@ -78,9 +79,9 @@ class AddressPage extends StatelessWidget {
               Obx(() => controller.isLoading.value
                   ? const Center(
                       child:
-                          CircularProgressIndicator(color: Color(0xFFEB1C23)))
+                          CircularProgressIndicator(color: AppColors.primary))
                   : Button(
-                      color: Color(0xFFEB1C23),
+                      color: AppColors.primary,
                       ontap: () async {
                         await controller.fetchCoordinates(
                             controller.addressController.text);
@@ -122,7 +123,7 @@ class AddressPage extends StatelessWidget {
                                 child: Icon(
                                   Icons.location_pin,
                                   size: 40,
-                                  color: Colors.red,
+                                  color: AppColors.primary,
                                 ),
                               ),
                             ],
@@ -149,7 +150,7 @@ class AddressPage extends StatelessWidget {
                         backgroundColor: Colors.white,
                         child: Icon(
                           Icons.my_location,
-                          color: Colors.red,
+                          color: AppColors.primary,
                         ),
                         mini: true,
                       ),
@@ -169,7 +170,7 @@ class AddressPage extends StatelessWidget {
                 height: 10.h,
               ),
               Button(
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 ontap: () async {
                   await controller.postAddress(changeaddress: changeaddress);
                 },

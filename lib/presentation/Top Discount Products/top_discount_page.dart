@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -22,7 +23,8 @@ class TopDiscountPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<void>(
-      future: homeController.fetchDiscountProducts(), // Call the fetchDiscountProducts method
+      future: homeController
+          .fetchDiscountProducts(), // Call the fetchDiscountProducts method
       builder: (context, snapshot) {
         // Show a loading indicator while the future is being executed
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -41,7 +43,8 @@ class TopDiscountPage extends StatelessWidget {
             return Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 10.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 11.w, vertical: 10.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -49,7 +52,8 @@ class TopDiscountPage extends StatelessWidget {
                         languagecontroller.topText,
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
-                          fontSize: ScreenUtil().screenWidth >600?16.sp:18.sp,
+                          fontSize:
+                              ScreenUtil().screenWidth > 600 ? 16.sp : 18.sp,
                         ),
                       ),
                       GestureDetector(
@@ -64,7 +68,7 @@ class TopDiscountPage extends StatelessWidget {
                           //         height: 50.w,
                           //         child: CircularProgressIndicator(
                           //           strokeWidth: 2.w,
-                          //           color: Color(0xFFEB1C23),
+                          //           color: AppColors.primary,
                           //         ),
                           //       ),
                           //     );
@@ -76,17 +80,15 @@ class TopDiscountPage extends StatelessWidget {
                           //   Get.to(TopDiscountView());
                           // }
                           // );
-                          Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (_) => TopDiscountView()
-                              ));
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) => TopDiscountView()));
                         },
                         child: Text(
                           languagecontroller.seeallText,
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 14.sp,
-                            color: Color(0xFFEB1C23),
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
@@ -122,7 +124,7 @@ class TopDiscountPage extends StatelessWidget {
                                         height: 50.w,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2.w,
-                                          color: Color(0xFFEB1C23),
+                                          color: AppColors.primary,
                                         ),
                                       ),
                                     );
@@ -130,17 +132,14 @@ class TopDiscountPage extends StatelessWidget {
                                 );
 
                                 Future.delayed(Duration(seconds: 2), () {
-                                  Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                          builder: (_) => TopDiscountView()
-                                      ));
-                                }
-                                );
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (_) => TopDiscountView()));
+                                });
                               },
                               child: Icon(
                                 size: 40.sp,
                                 Icons.arrow_forward,
-                                color: Color(0xFFEB1C23),
+                                color: AppColors.primary,
                               ),
                             ),
                           );
@@ -150,13 +149,13 @@ class TopDiscountPage extends StatelessWidget {
                         RxInt quantity = 1.obs;
                         quantityMap.putIfAbsent(item.product.id, () => 1.obs);
                         return GestureDetector(
-
-                          onTap:  () {
+                          onTap: () {
                             isSelected.value = !isSelected.value;
                             if (isSelected.value) {
                               String priceToPost = item.price.toString();
                               if (item.promotionPrice != null) {
-                                priceToPost = item.promotionPrice.toString(); // Use promotionPrice if it's not null
+                                priceToPost = item.promotionPrice
+                                    .toString(); // Use promotionPrice if it's not null
                               }
                               cartController.toggleCart(
                                 null,
@@ -167,14 +166,16 @@ class TopDiscountPage extends StatelessWidget {
                                 item.product.image,
                                 {},
                               );
-                            }// Toggle the selected state
+                            } // Toggle the selected state
                           },
                           child: Container(
                             width: 150.w,
                             margin: EdgeInsets.symmetric(horizontal: 8.w),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              boxShadow: [BoxShadow(color: Colors.grey.shade400)],
+                              boxShadow: [
+                                BoxShadow(color: Colors.grey.shade400)
+                              ],
                               borderRadius: BorderRadius.circular(15.r),
                               border: Border.all(color: Colors.grey.shade200),
                             ),
@@ -183,10 +184,12 @@ class TopDiscountPage extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           // Icon(
                                           //   Icons.favorite_border,
@@ -198,8 +201,10 @@ class TopDiscountPage extends StatelessWidget {
                                               // Pass the dynamic productId when navigating to the ProductPage
                                               Navigator.of(context).push(
                                                   MaterialPageRoute(
-                                                    builder: (_) => ProductDetail(productId: item.productId)
-                                                  ));
+                                                      builder: (_) =>
+                                                          ProductDetail(
+                                                              productId: item
+                                                                  .productId)));
                                             },
                                             child: Icon(
                                               Icons.info_outline,
@@ -207,26 +212,47 @@ class TopDiscountPage extends StatelessWidget {
                                               size: 20.sp,
                                             ),
                                           ),
-                                          if(GetStorage().read('access_token')!=null)
+                                          if (GetStorage()
+                                                  .read('access_token') !=
+                                              null)
                                             GestureDetector(
                                               onTap: () {
-                                                bool isAlreadyWishlisted = homeController.wishlist.contains(item.productId);
-                                                homeController.toggleWishlist(item.productId, isAlreadyWishlisted);
+                                                bool isAlreadyWishlisted =
+                                                    homeController.wishlist
+                                                        .contains(
+                                                            item.productId);
+                                                homeController.toggleWishlist(
+                                                    item.productId,
+                                                    isAlreadyWishlisted);
                                               },
                                               child: Obx(() {
                                                 // Check if the wishlist contains the item
-                                                bool isWishlisted = homeController.wishlist.contains(item.productId);
-                                                bool hasWishlistItem = item.wishlistItem != null;
+                                                bool isWishlisted =
+                                                    homeController
+                                                        .wishlist
+                                                        .contains(
+                                                            item.productId);
+                                                bool hasWishlistItem =
+                                                    item.wishlistItem != null;
                                                 return Icon(
-                                                  isWishlisted||hasWishlistItem ? Icons.favorite : Icons.favorite_border,
-                                                  color: isWishlisted||hasWishlistItem ? Colors.red : Colors.black,  // Black for border
+                                                  isWishlisted ||
+                                                          hasWishlistItem
+                                                      ? Icons.favorite
+                                                      : Icons.favorite_border,
+                                                  color: isWishlisted ||
+                                                          hasWishlistItem
+                                                      ? AppColors.primary
+                                                      : Colors
+                                                          .black, // Black for border
                                                   size: 20.sp,
                                                 );
                                               }),
                                             )
                                         ],
                                       ),
-                                      SizedBox(height: 8.h,),
+                                      SizedBox(
+                                        height: 8.h,
+                                      ),
                                       Expanded(
                                         child: Center(
                                           child: Image.network(
@@ -238,7 +264,8 @@ class TopDiscountPage extends StatelessWidget {
                                         ),
                                       ),
                                       Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 6.w),
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 6.w),
                                         child: Text(
                                           item.product.name,
                                           style: TextStyle(
@@ -251,11 +278,14 @@ class TopDiscountPage extends StatelessWidget {
                                         ),
                                       ),
                                       Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 6.w,),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 6.w,
+                                        ),
                                         child: Text(
                                           item.product.packaging,
                                           style: TextStyle(
-                                            fontSize: 8.sp,color: Colors.grey.shade600,
+                                            fontSize: 8.sp,
+                                            color: Colors.grey.shade600,
                                             fontWeight: FontWeight.w700,
                                           ),
                                           textAlign: TextAlign.start,
@@ -263,12 +293,16 @@ class TopDiscountPage extends StatelessWidget {
                                           maxLines: 4,
                                         ),
                                       ),
-                                      SizedBox(height: 6.h,),
-                                   // Spacer(),
+                                      SizedBox(
+                                        height: 6.h,
+                                      ),
+                                      // Spacer(),
                                       Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 8.w),
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.w),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             if (item.promotionPrice == null)
                                               Text(
@@ -280,53 +314,77 @@ class TopDiscountPage extends StatelessWidget {
                                               )
                                             else
                                               Row(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
                                                     '\AED${item.price}',
                                                     style: TextStyle(
                                                       fontSize: 8.sp,
-                                                      fontWeight: FontWeight.w700,
-                                                      decoration: TextDecoration.lineThrough,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      decoration: TextDecoration
+                                                          .lineThrough,
                                                     ),
                                                   ),
                                                   Text(
                                                     '\AED${item.promotionPrice}',
                                                     style: TextStyle(
                                                       fontSize: 8.sp,
-                                                      fontWeight: FontWeight.w700,
+                                                      fontWeight:
+                                                          FontWeight.w700,
                                                     ),
                                                   ),
                                                 ],
                                               ),
                                             Obx(() {
-                                              final isInLocalCart = cartController.isInCart(item.product.id);
-                                              final isInServerCart = cartController.fetchedcartItems
-                                                  .any((fetchedItem) => fetchedItem['product_id'] == item.product.id);
+                                              final isInLocalCart =
+                                                  cartController.isInCart(
+                                                      item.product.id);
+                                              final isInServerCart =
+                                                  cartController
+                                                      .fetchedcartItems
+                                                      .any((fetchedItem) =>
+                                                          fetchedItem[
+                                                              'product_id'] ==
+                                                          item.product.id);
 
-                                              final isInCart = isInLocalCart || isInServerCart;
+                                              final isInCart = isInLocalCart ||
+                                                  isInServerCart;
 
                                               return GestureDetector(
                                                 onTap: isInCart
                                                     ? null
                                                     : () {
-                                                  String priceToPost = item.price.toString();
-                                                  if (item.promotionPrice != null) {
-                                                    priceToPost = item.promotionPrice.toString(); // Use promotionPrice if it's not null
-                                                  }
-                                                  cartController.toggleCart(
-                                                    null,
-                                                    {}.toString(),
-                                                    item.product.id,
-                                                    item.product.name,
-                                                    priceToPost,
-                                                    item.product.image,
-                                                    {},
-                                                  );
-                                                },
+                                                        String priceToPost =
+                                                            item.price
+                                                                .toString();
+                                                        if (item.promotionPrice !=
+                                                            null) {
+                                                          priceToPost = item
+                                                              .promotionPrice
+                                                              .toString(); // Use promotionPrice if it's not null
+                                                        }
+                                                        cartController
+                                                            .toggleCart(
+                                                          null,
+                                                          {}.toString(),
+                                                          item.product.id,
+                                                          item.product.name,
+                                                          priceToPost,
+                                                          item.product.image,
+                                                          {},
+                                                        );
+                                                      },
                                                 child: Icon(
-                                                  isInCart ? Icons.shopping_cart : Icons.shopping_cart_outlined,
-                                                  color: isInCart ? Color(0xFFEB1C23) : Colors.grey,size: 16.sp,
+                                                  isInCart
+                                                      ? Icons.shopping_cart
+                                                      : Icons
+                                                          .shopping_cart_outlined,
+                                                  color: isInCart
+                                                      ? AppColors.primary
+                                                      : Colors.grey,
+                                                  size: 16.sp,
                                                 ),
                                               );
                                             }),
@@ -337,78 +395,109 @@ class TopDiscountPage extends StatelessWidget {
                                   ),
                                 ),
                                 Obx(() {
-                                  final quantity = quantityMap[item.product.id]!.value;
+                                  final quantity =
+                                      quantityMap[item.product.id]!.value;
                                   return isSelected.value
                                       ? Positioned.fill(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.4),
-                                        borderRadius: BorderRadius.circular(13.r),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                        children: [
-                                          Container(
+                                          child: Container(
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(14.r),
-                                              color: Colors.white,
+                                              color:
+                                                  Colors.black.withOpacity(0.4),
+                                              borderRadius:
+                                                  BorderRadius.circular(13.r),
                                             ),
-                                            child: IconButton(
-                                              icon: Icon(
-                                                Icons.remove,
-                                              ),
-                                              onPressed: () {
-                                                if (quantity > 1) {
-                                                  // Reduce the quantity by 1
-                                                  cartController.updateQuantity(item.product.id, -1);
-                                                  quantityMap[item.product.id]!.value = quantity - 1; // Update using .value
-                                                } else {
-                                                  // If quantity is 1, remove the item from the cart
-                                                  final productId = item.product.id;
-                                                  if (token != null) {
-                                                    cartController.removeItemFromCart(productId);
-                                                    isSelected.value = false;
-                                                  } else {
-                                                    cartController.removeFromCart(
-                                                      item.product.name,
-                                                      (item.product.price ?? 0).toString(),
-                                                      item.product.image,
-                                                      item.product.type,
-                                                    );
-                                                    isSelected.value = false;
-                                                  }
-                                                }
-                                              },
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                Container(
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            14.r),
+                                                    color: Colors.white,
+                                                  ),
+                                                  child: IconButton(
+                                                    icon: Icon(
+                                                      Icons.remove,
+                                                    ),
+                                                    onPressed: () {
+                                                      if (quantity > 1) {
+                                                        // Reduce the quantity by 1
+                                                        cartController
+                                                            .updateQuantity(
+                                                                item.product.id,
+                                                                -1);
+                                                        quantityMap[
+                                                                    item.product
+                                                                        .id]!
+                                                                .value =
+                                                            quantity -
+                                                                1; // Update using .value
+                                                      } else {
+                                                        // If quantity is 1, remove the item from the cart
+                                                        final productId =
+                                                            item.product.id;
+                                                        if (token != null) {
+                                                          cartController
+                                                              .removeItemFromCart(
+                                                                  productId);
+                                                          isSelected.value =
+                                                              false;
+                                                        } else {
+                                                          cartController
+                                                              .removeFromCart(
+                                                            item.product.name,
+                                                            (item.product
+                                                                        .price ??
+                                                                    0)
+                                                                .toString(),
+                                                            item.product.image,
+                                                            item.product.type,
+                                                          );
+                                                          isSelected.value =
+                                                              false;
+                                                        }
+                                                      }
+                                                    },
+                                                  ),
+                                                ),
+                                                Text(
+                                                  '${quantity}',
+                                                  style: TextStyle(
+                                                    fontWeight: FontWeight.w600,
+                                                    color: Colors.white,
+                                                    fontSize: 14.sp,
+                                                  ),
+                                                ),
+                                                Container(
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            14.r),
+                                                    color: Colors.white,
+                                                  ),
+                                                  child: IconButton(
+                                                    icon: Icon(
+                                                      Icons.add,
+                                                      color:
+                                                          Colors.green.shade800,
+                                                    ),
+                                                    onPressed: () {
+                                                      cartController
+                                                          .updateQuantity(
+                                                              item.product.id,
+                                                              1);
+                                                      quantityMap[
+                                                              item.product.id]!
+                                                          .value = quantity + 1;
+                                                    },
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                          Text(
-                                            '${quantity}',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.w600,
-                                              color: Colors.white,
-                                              fontSize: 14.sp,
-                                            ),
-                                          ),
-                                          Container(
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(14.r),
-                                              color: Colors.white,
-                                            ),
-                                            child: IconButton(
-                                              icon: Icon(
-                                                Icons.add,
-                                                color: Colors.green.shade800,
-                                              ),
-                                              onPressed: () {
-                                                cartController.updateQuantity(item.product.id, 1);
-                                                quantityMap[item.product.id]!.value = quantity + 1;
-                                              },
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  )
+                                        )
                                       : SizedBox.shrink();
                                 }),
                               ],

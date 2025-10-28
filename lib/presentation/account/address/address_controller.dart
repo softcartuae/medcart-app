@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
@@ -15,7 +16,7 @@ class AddressController extends GetxController {
   var responseMessage = ''.obs;
   final TextEditingController addressController = TextEditingController();
   // var currentLocation = LatLng(0, 0).obs;
-  var currentLocation = Rx<LatLng>(LatLng(24.4971, 54.4060));
+  var currentLocation = Rx<LatLng>(const LatLng(24.4971, 54.4060));
   // void onInit() {
   //   getCurrentLocation();
   // }
@@ -104,12 +105,12 @@ class AddressController extends GetxController {
             context: Get.context!,
             builder: (context) => AlertDialog(
               backgroundColor: Colors.white,
-              title: Text(
+              title: const Text(
                 "Delivery Unavailable",
-                style:
-                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                    color: AppColors.primary, fontWeight: FontWeight.bold),
               ),
-              content: Text(
+              content: const Text(
                 "Sorry, Your location is outside of Al Reem area. So delivery not available in your location.",
               ),
               actions: [
@@ -117,7 +118,7 @@ class AddressController extends GetxController {
                   onPressed: () {
                     Navigator.of(context).pop(); // Close the dialog
                   },
-                  child: Text(
+                  child: const Text(
                     "OK",
                     style: TextStyle(color: Colors.black),
                   ),

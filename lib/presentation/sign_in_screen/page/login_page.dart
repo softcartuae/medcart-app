@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -35,60 +36,67 @@ class LoginPage extends StatelessWidget {
                 SizedBox(height: 100.h),
                 Text(
                   languagecontroller.LoginText,
-                  style: TextStyle(fontSize: ScreenUtil().screenWidth >600?20.sp:30.sp, fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                      fontSize: ScreenUtil().screenWidth > 600 ? 20.sp : 30.sp,
+                      fontWeight: FontWeight.w800),
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   languagecontroller.logyouraccountText,
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 14.sp),
+                  style:
+                      TextStyle(color: Colors.grey.shade600, fontSize: 14.sp),
                 ),
                 SizedBox(height: 40.h),
                 Text(
-                 languagecontroller.phonenoText,
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.sp),
+                  languagecontroller.phonenoText,
+                  style:
+                      TextStyle(fontWeight: FontWeight.w800, fontSize: 16.sp),
                 ),
                 SizedBox(height: 8.h),
-                CustomTextfield(keytype: TextInputType.number,
+                CustomTextfield(
+                  keytype: TextInputType.number,
                   controller: loginController.numberController,
-                  isValid: loginController.isNumberValid.value, obsecuretext: false,
+                  isValid: loginController.isNumberValid.value,
+                  obsecuretext: false,
                   onchange: (value) {
                     loginController.validateEmail(value);
                   },
-                  validator: (value)=>loginController.validateEmail(value!),
-      
+                  validator: (value) => loginController.validateEmail(value!),
                   on_saveds: (value) {
                     loginController.numberController.text = value!;
                   },
                   fillclr: Colors.grey.shade200,
                   bdrds: 10.r,
-                  preffix: Icon(Icons.phone, color: Color(0xFFEB1C23)),
+                  preffix: Icon(Icons.phone, color: AppColors.primary),
                   hint: languagecontroller.enternoText,
                 ),
                 SizedBox(height: 20.h),
                 Text(
                   languagecontroller.passwordText,
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.sp),
+                  style:
+                      TextStyle(fontWeight: FontWeight.w800, fontSize: 16.sp),
                 ),
                 SizedBox(height: 8.h),
                 Obx(
-                      () => CustomTextfield(
+                  () => CustomTextfield(
                     controller: loginController.passwordController,
                     valid: AutovalidateMode.onUserInteraction,
-                    validator: (value)=>loginController.validatePassword(value!),
-                    onchange: (value){
+                    validator: (value) =>
+                        loginController.validatePassword(value!),
+                    onchange: (value) {
                       loginController.validatePassword(value);
                     },
                     isValid: loginController.isPasswordValid.value,
                     obsecuretext: loginController.obsecure.value,
-      
                     fillclr: Colors.grey.shade200,
                     bdrds: 10.r,
-                    preffix: Icon(Icons.lock_outlined, color: Color(0xFFEB1C23)),
+                    preffix:
+                        Icon(Icons.lock_outlined, color: AppColors.primary),
                     hint: languagecontroller.enterpassText,
                     suffix: GestureDetector(
-                      onTap: (){
+                      onTap: () {
                         loginController.obsecure.value =
-                        ! loginController.obsecure.value;
+                            !loginController.obsecure.value;
                       },
                       child: Icon(
                         loginController.obsecure.value
@@ -108,29 +116,32 @@ class LoginPage extends StatelessWidget {
                     },
                     child: Text(
                       languagecontroller.forgotpassText,
-                      style:
-                      TextStyle(fontWeight: FontWeight.w800, fontSize: 14.sp),
+                      style: TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 14.sp),
                     ),
                   ),
                 ),
                 SizedBox(height: 10.h),
                 Button(
-                  color: Color(0xFFEB1C23),
+                  color: AppColors.primary,
                   size: Size(340.w, 45.h),
                   text: Text(
-                   languagecontroller.LoginText,
+                    languagecontroller.LoginText,
                     style: TextStyle(fontSize: 18.sp, color: Colors.white),
                   ),
                   ontap: () {
-                    if (loginController.validateEmail(loginController.numberController.text) == null &&
-                        loginController.validatePassword(loginController.passwordController.text) == null) {
+                    if (loginController.validateEmail(
+                                loginController.numberController.text) ==
+                            null &&
+                        loginController.validatePassword(
+                                loginController.passwordController.text) ==
+                            null) {
                       loginController.login();
                     } else {
                       Get.snackbar('Error', 'Please enter valid credentials');
                     }
                   },
                 ),
-      
                 SizedBox(
                   height: 10.h,
                 ),
@@ -141,13 +152,16 @@ class LoginPage extends StatelessWidget {
                       languagecontroller.dontaccText,
                       style: TextStyle(color: Colors.grey),
                     ),
-                    SizedBox(width: 5.w,),
+                    SizedBox(
+                      width: 5.w,
+                    ),
                     GestureDetector(
                       onTap: () async {
-
-                        bool permissionGranted = await locationController.getLocation();
+                        bool permissionGranted =
+                            await locationController.getLocation();
                         if (permissionGranted) {
-                          print('Location: ${locationController.location.value}');
+                          print(
+                              'Location: ${locationController.location.value}');
                           Get.to(SignupPage());
                         } else {
                           Get.snackbar(
@@ -170,8 +184,9 @@ class LoginPage extends StatelessWidget {
                       Get.to(SkipPage());
                     },
                     child: Text(
-                     languagecontroller.skipinText,
-                      style: TextStyle(fontWeight: FontWeight.w800,
+                      languagecontroller.skipinText,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
                         decoration: TextDecoration.underline,
                         decorationThickness: 1.5,
                         height: 1.5,

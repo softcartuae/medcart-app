@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:armaan_mini_market/presentation/shop_controller.dart';
@@ -22,7 +23,8 @@ class SelectStorePage extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start, // Start from the top
+                mainAxisAlignment:
+                    MainAxisAlignment.start, // Start from the top
                 children: [
                   SizedBox(height: 50.h), // Add spacing from the top
                   Obx(() {
@@ -55,17 +57,22 @@ class SelectStorePage extends StatelessWidget {
 
                         // GridView for store selection
                         GridView.builder(
-                          shrinkWrap: true, // Prevents the grid from taking up all space
-                          physics: NeverScrollableScrollPhysics(), // Disables grid scrolling
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          shrinkWrap:
+                              true, // Prevents the grid from taking up all space
+                          physics:
+                              NeverScrollableScrollPhysics(), // Disables grid scrolling
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2, // Number of items per row
                             crossAxisSpacing: 10.w,
                             mainAxisSpacing: 10.h,
-                            childAspectRatio: 0.75, // Aspect ratio of grid items
+                            childAspectRatio:
+                                0.75, // Aspect ratio of grid items
                           ),
                           itemCount: storeController.shops.length,
                           itemBuilder: (context, index) {
-                            var store = storeController.shops.values.toList()[index];
+                            var store =
+                                storeController.shops.values.toList()[index];
 
                             return GestureDetector(
                               onTap: () {
@@ -74,16 +81,21 @@ class SelectStorePage extends StatelessWidget {
                               },
                               child: Obx(() {
                                 // Determine if this store is selected
-                                bool isSelected = store.id == storeController.selectedStoreId.value;
+                                bool isSelected = store.id ==
+                                    storeController.selectedStoreId.value;
 
                                 return Card(
-                                  color: isSelected ?  Color(0xFFEB1C23) : Colors.white, // Set blue if selected, else white
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : Colors
+                                          .white, // Set blue if selected, else white
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(20.r),
                                   ),
                                   elevation: 4,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       // Store image with error handling
                                       ClipRRect(
@@ -96,7 +108,8 @@ class SelectStorePage extends StatelessWidget {
                                           width: double.infinity,
                                           height: 100.h,
                                           fit: BoxFit.cover,
-                                          errorBuilder: (context, error, stackTrace) {
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
                                             return Container(
                                               width: double.infinity,
                                               height: 100.h,
@@ -114,13 +127,16 @@ class SelectStorePage extends StatelessWidget {
                                       Padding(
                                         padding: EdgeInsets.all(8.0),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               store.name,
                                               style: TextStyle(
                                                 fontSize: 14.sp,
-                                                color:  isSelected ? Colors.white : Colors.black,
+                                                color: isSelected
+                                                    ? Colors.white
+                                                    : Colors.black,
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ),
@@ -128,7 +144,9 @@ class SelectStorePage extends StatelessWidget {
                                             Text(
                                               store.address ?? 'No address',
                                               style: TextStyle(
-                                                color: isSelected ? Colors.white : Colors.grey.shade600,
+                                                color: isSelected
+                                                    ? Colors.white
+                                                    : Colors.grey.shade600,
                                                 fontSize: 12.sp,
                                               ),
                                             ),
@@ -152,7 +170,7 @@ class SelectStorePage extends StatelessWidget {
                     width: double.infinity,
                     child: Button(
                       size: Size(300.w, 50.h),
-                      color:  Color(0xFFEB1C23),
+                      color: AppColors.primary,
                       text: Text(
                         languagecontroller.continueText,
                         style: TextStyle(
@@ -162,7 +180,8 @@ class SelectStorePage extends StatelessWidget {
                         ),
                       ),
                       ontap: () {
-                        var selectedStoreId = storeController.box.read('selected_shop_id');
+                        var selectedStoreId =
+                            storeController.box.read('selected_shop_id');
                         if (selectedStoreId != null) {
                           print('Selected Store ID: $selectedStoreId');
                           Get.offAll(() => CustomBottomNavBar());

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +24,8 @@ class DeliveryTimeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DeliveryTimeController deliveryTimeController = Get.put(DeliveryTimeController());
+    final DeliveryTimeController deliveryTimeController =
+        Get.put(DeliveryTimeController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,78 +39,80 @@ class DeliveryTimeSection extends StatelessWidget {
           children: [
             // 'Delivery Now' Button
             Obx(() => GestureDetector(
-              onTap: () {
-                deliveryTimeController.updateSelectedIndex(0);
-              },
-              child: Container(
-                width: 110.w,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: deliveryTimeController.selectedIndex.value == 0
-                      ? Color(0xFFEB1C23)
-                      : Colors.white,
-                  border: Border.all(
-                    color: deliveryTimeController.selectedIndex.value == 0
-                        ? Colors.transparent
-                        : Colors.black,
-                  ),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 2.h),
-                    Text(
-                      'Delivery Now',
-                      style: TextStyle(
+                  onTap: () {
+                    deliveryTimeController.updateSelectedIndex(0);
+                  },
+                  child: Container(
+                    width: 110.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: deliveryTimeController.selectedIndex.value == 0
+                          ? AppColors.primary
+                          : Colors.white,
+                      border: Border.all(
                         color: deliveryTimeController.selectedIndex.value == 0
-                            ? Colors.white
+                            ? Colors.transparent
                             : Colors.black,
                       ),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                  ],
-                ),
-              ),
-            )),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 2.h),
+                        Text(
+                          'Delivery Now',
+                          style: TextStyle(
+                            color:
+                                deliveryTimeController.selectedIndex.value == 0
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
             SizedBox(width: 10.w),
             // 'Schedule' Button
             Obx(() => GestureDetector(
-              onTap: () {
-                deliveryTimeController.updateSelectedIndex(1);
-                deliveryTimeController.selectDateTime(context);
-              },
-              child: Container(
-                width: 110.w,
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: deliveryTimeController.selectedIndex.value == 1
-                      ? Color(0xFFEB1C23)
-                      : Colors.white,
-                  border: Border.all(
-                    color: deliveryTimeController.selectedIndex.value == 1
-                        ? Colors.transparent
-                        : Colors.black,
-                  ),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 2.h),
-                    Text(
-                      'Schedule',
-                      style: TextStyle(
+                  onTap: () {
+                    deliveryTimeController.updateSelectedIndex(1);
+                    deliveryTimeController.selectDateTime(context);
+                  },
+                  child: Container(
+                    width: 110.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: deliveryTimeController.selectedIndex.value == 1
+                          ? AppColors.primary
+                          : Colors.white,
+                      border: Border.all(
                         color: deliveryTimeController.selectedIndex.value == 1
-                            ? Colors.white
+                            ? Colors.transparent
                             : Colors.black,
                       ),
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                  ],
-                ),
-              ),
-            )),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 2.h),
+                        Text(
+                          'Schedule',
+                          style: TextStyle(
+                            color:
+                                deliveryTimeController.selectedIndex.value == 1
+                                    ? Colors.white
+                                    : Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
           ],
         ),
         SizedBox(height: 10.h),
@@ -129,7 +133,7 @@ class DeliveryTimeSection extends StatelessWidget {
           children: [
             Button(
               size: Size(80.w, 44.h),
-              color: Color(0xFFEB1C23),
+              color: AppColors.primary,
               text: Text(
                 languagecontroller.prevText,
                 style: TextStyle(color: Colors.white),
@@ -141,7 +145,7 @@ class DeliveryTimeSection extends StatelessWidget {
             SizedBox(width: 18.w),
             Button(
               size: Size(80.w, 44.h),
-              color: Color(0xFFEB1C23),
+              color: AppColors.primary,
               text: Text(
                 languagecontroller.nextText,
                 style: TextStyle(color: Colors.white),

@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,7 +82,7 @@ class Completedpage extends StatelessWidget {
                   repeat: true,
                   animate: true,
                   errorBuilder: (context, error, stackTrace) {
-                    return const Icon(Icons.error, color: Colors.red);
+                    return const Icon(Icons.error, color: AppColors.primary);
                   },
                 ),
               )

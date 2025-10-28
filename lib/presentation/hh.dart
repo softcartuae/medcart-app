@@ -64,7 +64,7 @@
 //                       child: Center(
 //                         child: Icon(
 //                           Icons.arrow_back_ios_rounded,
-//                           color: Color(0xFFEB1C23),
+//                           color: AppColors.primary,
 //                           size: 20.sp,
 //                         ),
 //                       ),
@@ -78,7 +78,7 @@
 //                     categoryName,
 //                     style: TextStyle(color: Colors.white),
 //                   ),
-//                   backgroundColor: Color(0xFFEB1C23),
+//                   backgroundColor: AppColors.primary,
 //                   bottom: hasSubcategories // Conditionally show TabBar
 //                       ? TabBar(
 //                     labelStyle: TextStyle(color: Colors.black),
@@ -402,7 +402,7 @@
 //                                                           },
 //                                                           child: Icon(
 //                                                             isInCart ? Icons.shopping_cart : Icons.shopping_cart_outlined,
-//                                                             color: isInCart ? Color(0xFFEB1C23) : Colors.grey,
+//                                                             color: isInCart ? AppColors.primary : Colors.grey,
 //                                                             size: 20.sp,
 //                                                           ),
 //                                                         );

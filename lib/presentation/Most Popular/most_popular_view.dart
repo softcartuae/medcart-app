@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -22,20 +23,28 @@ class MostPopularView extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          leading:  IconButton(
+          leading: IconButton(
             icon: Container(
-                height: 22.h,width: 26.w,
+                height: 22.h,
+                width: 26.w,
                 decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(30.r)
-                ),
-                child: Center(child: Icon(Icons.arrow_back_ios_rounded,color: Color(0xFFEB1C23),size: 20.sp,))),
+                    borderRadius: BorderRadius.circular(30.r)),
+                child: Center(
+                    child: Icon(
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primary,
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
           ),
-          backgroundColor: Color(0xFFEB1C23),
-          title: Text(languagecontroller.mostText,style: TextStyle(color: Colors.white),),
+          backgroundColor: AppColors.primary,
+          title: Text(
+            languagecontroller.mostText,
+            style: TextStyle(color: Colors.white),
+          ),
         ),
         body: Obx(() {
           if (homeController.isLoading.value) {
@@ -49,7 +58,7 @@ class MostPopularView extends StatelessWidget {
                 crossAxisCount: 3,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 20.0,
-                mainAxisExtent: ScreenUtil().screenWidth >600?220:160,
+                mainAxisExtent: ScreenUtil().screenWidth > 600 ? 220 : 160,
               ),
               itemCount: homeController.popularCategories.length,
               itemBuilder: (context, index) {
@@ -58,9 +67,9 @@ class MostPopularView extends StatelessWidget {
                 return GestureDetector(
                   onTap: () {
                     Get.to(() => DetailPage(
-                      categoryId: category.id.toString(),
-                      categoryName: category.name,
-                    ));
+                          categoryId: category.id.toString(),
+                          categoryName: category.name,
+                        ));
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -91,7 +100,10 @@ class MostPopularView extends StatelessWidget {
                         ),
                         SizedBox(height: 25.h),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w,vertical: ScreenUtil().screenWidth >600?0.h:10.h),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 8.w,
+                              vertical:
+                                  ScreenUtil().screenWidth > 600 ? 0.h : 10.h),
                           child: Center(
                             child: Text(
                               item.name,

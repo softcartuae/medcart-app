@@ -89,7 +89,7 @@
 //                                         ? Icons.favorite
 //                                         : Icons.favorite_border,
 //                                     color: favoriteController.isFavorite(item.name)
-//                                         ? Colors.red
+//                                         ? AppColors.primary
 //                                         : Colors.grey,
 //                                   ),
 //                                 );

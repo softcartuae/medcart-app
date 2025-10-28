@@ -1,4 +1,6 @@
+import 'package:armaan_mini_market/data/apiClient/api.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../Cart/cart_controller.dart';
@@ -22,7 +24,7 @@ class RewardsController extends GetxController {
   Future<void> fetchUserData() async {
     try {
       isLoading.value = true;
-      final url = Uri.parse('https://app.armaanmarket.ae/api/rewards');
+      final url = Uri.parse('${Api.BaseUrl}/api/rewards');
       final String? token = GetStorage().read('access_token');
       final headers = {'Authorization': 'Bearer $token'};
 
@@ -43,7 +45,7 @@ class RewardsController extends GetxController {
   Future<void> fetchTransactions() async {
     try {
       isLoading.value = true;
-      final url = Uri.parse('https://app.armaanmarket.ae/api/rewards');
+      final url = Uri.parse('${Api.BaseUrl}/api/rewards');
       final String? token = GetStorage().read('access_token');
       final headers = {'Authorization': 'Bearer $token'};
 
@@ -76,7 +78,7 @@ class RewardsPage extends StatelessWidget {
       appBar: AppBar(
         title: Text("Reward Point", style: TextStyle(color: Colors.white)),
         iconTheme: IconThemeData(color: Colors.white),
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -84,7 +86,8 @@ class RewardsPage extends StatelessWidget {
             const SizedBox(height: 20),
             Obx(() {
               // Show loading only if we haven't loaded user data yet
-              if (controller.userData.value == null && controller.isLoading.value) {
+              if (controller.userData.value == null &&
+                  controller.isLoading.value) {
                 return const Center(child: CircularProgressIndicator());
               }
 
@@ -94,7 +97,10 @@ class RewardsPage extends StatelessWidget {
               }
 
               // Show the reward points card with available data
-              final rewardPoints = controller.userData.value?['total_reward_points']?.toDouble() ?? 0.0;
+              final rewardPoints = controller
+                      .userData.value?['total_reward_points']
+                      ?.toDouble() ??
+                  0.0;
               final userName = controller.userData.value?['name'] ?? '';
 
               return Container(
@@ -174,12 +180,14 @@ class RewardsPage extends StatelessWidget {
                     }
                   },
                   child: Obx(() => Text(
-                    controller.showTransactions.value ? 'Hide Transactions' : 'See Transactions',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  )),
+                        controller.showTransactions.value
+                            ? 'Hide Transactions'
+                            : 'See Transactions',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      )),
                 ),
               ),
             ),
@@ -206,8 +214,10 @@ class RewardsPage extends StatelessWidget {
                   final order = transaction.order;
 
                   return Card(
-                    margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    margin:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
                     elevation: 4,
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
@@ -227,12 +237,18 @@ class RewardsPage extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 10),
-                          _infoRow(Icons.stars, "Points Used", "${transaction.points}"),
-                          _infoRow(Icons.swap_horiz, "Transaction Type", transaction.type),
-                          _infoRow(Icons.date_range, "Order Date", order?.orderDate ?? "N/A"),
-                          _infoRow(Icons.delivery_dining, "Delivery Date", order?.deliveryDate ?? "N/A"),
-                          _infoRow(Icons.payment, "Payment Method", order?.paymentMethod ?? "N/A"),
-                          _infoRow(Icons.info_outline, "Status", order?.status ?? "N/A"),
+                          _infoRow(Icons.stars, "Points Used",
+                              "${transaction.points}"),
+                          _infoRow(Icons.swap_horiz, "Transaction Type",
+                              transaction.type),
+                          _infoRow(Icons.date_range, "Order Date",
+                              order?.orderDate ?? "N/A"),
+                          _infoRow(Icons.delivery_dining, "Delivery Date",
+                              order?.deliveryDate ?? "N/A"),
+                          _infoRow(Icons.payment, "Payment Method",
+                              order?.paymentMethod ?? "N/A"),
+                          _infoRow(Icons.info_outline, "Status",
+                              order?.status ?? "N/A"),
                         ],
                       ),
                     ),
@@ -269,6 +285,7 @@ class RewardsPage extends StatelessWidget {
     );
   }
 }
+
 class Transaction {
   final int id;
   final int userId;
@@ -374,7 +391,8 @@ class Order {
       totalAmount: json['total_amount'],
       deliveryCharge: json['delivery_charge'],
       status: json['status'],
-      isConfirmed: json['is_confirmed'] == null ? null : json['is_confirmed'] == 1,
+      isConfirmed:
+          json['is_confirmed'] == null ? null : json['is_confirmed'] == 1,
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );
@@ -406,5 +424,3 @@ class Order {
     };
   }
 }
-
-

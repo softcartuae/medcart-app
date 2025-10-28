@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -18,7 +19,8 @@ class CusCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CusCarouselController carouselController = Get.put(CusCarouselController());
+    final CusCarouselController carouselController =
+        Get.put(CusCarouselController());
     final PromoController promotionController = Get.put(PromoController());
 
     return Column(
@@ -52,7 +54,8 @@ class CusCarousel extends StatelessWidget {
                       print('Tapped promotion_id: $selectedPromotionId');
                       Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => PromoProductsPage(promotionName: promotion.name),
+                          builder: (_) =>
+                              PromoProductsPage(promotionName: promotion.name),
                         ),
                       );
                     },
@@ -75,7 +78,7 @@ class CusCarousel extends StatelessWidget {
                 activeIndex: carouselController.currentIndex.value,
                 count: carouselController.activePromotions.length,
                 effect: ScrollingDotsEffect(
-                  activeDotColor: const Color(0xFFEB1C23),
+                  activeDotColor: AppColors.primary,
                   dotColor: Colors.grey.shade200,
                   dotHeight: 5.h,
                   dotWidth: 20.w,
@@ -124,9 +127,8 @@ class CusCarouselController extends GetxController {
         final jsonData = json.decode(response.body);
         if (jsonData['success']) {
           final promotionData = jsonData['data'] as List;
-          promotionsList.value = promotionData
-              .map((promo) => Promotion.fromJson(promo))
-              .toList();
+          promotionsList.value =
+              promotionData.map((promo) => Promotion.fromJson(promo)).toList();
 
           // Filter promotions by date
           activePromotions.value = promotionsList.where((promotion) {
@@ -150,5 +152,4 @@ class CusCarouselController extends GetxController {
       isLoading(false);
     }
   }
-
 }

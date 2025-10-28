@@ -49,7 +49,7 @@
 //                       padding: EdgeInsets.symmetric(vertical: 10.h),
 //                       child: ListTile(
 //                         contentPadding: EdgeInsets.all(16.w),
-//                         tileColor: Color(0xFFEB1C23),
+//                         tileColor: AppColors.primary,
 //                         shape: RoundedRectangleBorder(
 //                           borderRadius: BorderRadius.circular(12.r),
 //                         ),
@@ -107,7 +107,7 @@
 //                                 child: Center(
 //                                   child: Icon(
 //                                     Icons.arrow_forward_ios_rounded,
-//                                     color: Color(0xFFEB1C23),
+//                                     color: AppColors.primary,
 //                                     size: 16.sp,
 //                                   ),
 //                                 ),

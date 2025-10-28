@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -15,7 +16,8 @@ class ChangeNumberOtp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ChangeNumberOtpController numberController = Get.put(ChangeNumberOtpController());
+    final ChangeNumberOtpController numberController =
+        Get.put(ChangeNumberOtpController());
     final WelcomeController languagecontroller = Get.put(WelcomeController());
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -31,16 +33,16 @@ class ChangeNumberOtp extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(
-                      Icons.arrow_back_ios_rounded,
-                      color: Color(0xFFEB1C23),
-                      size: 20.sp,
-                    ))),
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primary,
+                  size: 20.sp,
+                ))),
             onPressed: () {
               Get.back();
             },
           ),
           iconTheme: IconThemeData(color: Colors.white),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             languagecontroller.changenumberText,
             style: TextStyle(color: Colors.white),
@@ -94,9 +96,9 @@ class ChangeNumberOtp extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       //Image.asset('assets/uae.png',width: 20.w,),
-                      Icon(Icons.phone, color: Color(0xFFEB1C23)),
+                      Icon(Icons.phone, color: AppColors.primary),
                       Text(
-                        '+971 ',  // Static UAE country code
+                        '+971 ', // Static UAE country code
                         style: TextStyle(color: Colors.black),
                       ),
                     ],
@@ -105,7 +107,8 @@ class ChangeNumberOtp extends StatelessWidget {
                 // hint: 'Enter your phone number',
                 keytype: TextInputType.phone,
                 onchange: (value) {
-                  numberController.selectedCountryCode.value = '+971'; // Store the UAE country code
+                  numberController.selectedCountryCode.value =
+                      '+971'; // Store the UAE country code
                 },
               ),
               SizedBox(height: 20.h),
@@ -114,8 +117,9 @@ class ChangeNumberOtp extends StatelessWidget {
                 width: double.infinity,
                 child: Button(
                   size: Size(double.infinity, 40.h),
-                  text: Text(languagecontroller.sendotpText, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
-                  color: Color(0xFFEB1C23),
+                  text: Text(languagecontroller.sendotpText,
+                      style: TextStyle(color: Colors.white, fontSize: 16.sp)),
+                  color: AppColors.primary,
                   ontap: () {
                     numberController.startOtpVerification();
                   },
@@ -142,7 +146,8 @@ class ChangeNumberOtp extends StatelessWidget {
                       TextField(
                         controller: numberController.otpController,
                         decoration: InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 10.w, vertical: 15.h),
                           fillColor: Colors.grey.shade200,
                           filled: true,
                           border: OutlineInputBorder(
@@ -159,8 +164,10 @@ class ChangeNumberOtp extends StatelessWidget {
                         width: double.infinity,
                         child: Button(
                           size: Size(double.infinity, 40.h),
-                          text: Text(languagecontroller.verifyotpText, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
-                          color: Color(0xFFEB1C23),
+                          text: Text(languagecontroller.verifyotpText,
+                              style: TextStyle(
+                                  color: Colors.white, fontSize: 16.sp)),
+                          color: AppColors.primary,
                           ontap: () {
                             numberController.verifyOtpAndResetPassword();
                           },

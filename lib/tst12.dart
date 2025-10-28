@@ -36,7 +36,7 @@
 //       child: Scaffold(
 //         backgroundColor: Colors.white,
 //         appBar: AppBar(
-//           backgroundColor: Color(0xFFEB1C23),
+//           backgroundColor: AppColors.primary,
 //           leading: IconButton(
 //             icon: Container(
 //                 height: 22.h,
@@ -47,7 +47,7 @@
 //                 child: Center(
 //                     child: Icon(
 //                       Icons.arrow_back_ios_rounded,
-//                       color: Color(0xFFEB1C23),
+//                       color: AppColors.primary,
 //                       size: 20.sp,
 //                     ))),
 //             onPressed: () {
@@ -74,7 +74,7 @@
 //                   // height: 140.h,
 //                   width: double.infinity,
 //                   decoration: BoxDecoration(
-//                     color: Color(0xFFEB1C23),
+//                     color: AppColors.primary,
 //                     borderRadius: BorderRadius.only(
 //                       bottomLeft: Radius.circular(20.r),
 //                       bottomRight: Radius.circular(20.r),
@@ -595,7 +595,7 @@
 //                       children: [
 //                         Button(
 //                           size: Size(80.w, 44.h),
-//                           color: Color(0xFFEB1C23),
+//                           color: AppColors.primary,
 //                           text: Text(
 //                             languagecontroller.prevText,
 //                             style: TextStyle(color: Colors.white),
@@ -609,7 +609,7 @@
 //                         ),
 //                         Button(
 //                           size: Size(80.w, 44.h),
-//                           color: Color(0xFFEB1C23),
+//                           color: AppColors.primary,
 //                           text: Text(languagecontroller.nextText,
 //                               style: TextStyle(color: Colors.white)),
 //                           ontap: () {

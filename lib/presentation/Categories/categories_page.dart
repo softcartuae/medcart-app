@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class CategoriesPage extends StatelessWidget {
                 languagecontroller.categoriesText,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  fontSize: ScreenUtil().screenWidth >600?16.sp:18.sp,
+                  fontSize: ScreenUtil().screenWidth > 600 ? 16.sp : 18.sp,
                 ),
               ),
               GestureDetector(
@@ -37,15 +38,12 @@ class CategoriesPage extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14.sp,
-                    color: Color(0xFFEB1C23),
+                    color: AppColors.primary,
                   ),
                 ),
                 onTap: () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(
-                          builder: (_) => SeeAllPage()
-                      )
-                  );
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => SeeAllPage()));
                 },
               ),
             ],
@@ -100,7 +98,8 @@ class CategoriesPage extends StatelessWidget {
             //   return Center(child: Text("No grocery items found"));
             // }
             else {
-              final limitedCategories = categoryController.categories.take(12).toList();
+              final limitedCategories =
+                  categoryController.categories.take(12).toList();
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
@@ -140,7 +139,8 @@ class CategoriesPage extends StatelessWidget {
                             //   fit: BoxFit.contain,
                             // ),
                           ),
-                          child:Image.network( '${Api.ImageUrl}/categories/thumbs/${category.image}',
+                          child: Image.network(
+                            '${Api.ImageUrl}/categories/thumbs/${category.image}',
                             errorBuilder: (context, error, stackTrace) {
                               return Icon(
                                 Icons.image_not_supported_outlined,

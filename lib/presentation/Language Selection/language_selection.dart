@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -45,10 +46,9 @@ class WelcomePage extends StatelessWidget {
                 // Dynamic localized text
                 Text(AppLocalizations.of(context)!.hello),
                 SizedBox(height: 20),
-               Text(
+                Text(
                   controller.selectLanguageText,
-                  style: GoogleFonts.roboto(
-                      color: Colors.grey, fontSize: 26),
+                  style: GoogleFonts.roboto(color: Colors.grey, fontSize: 26),
                 ),
                 SizedBox(height: 10),
                 Row(
@@ -57,109 +57,116 @@ class WelcomePage extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         controller.selectLanguage('English');
-                        print("LANGUAGE: ${GetStorage().read('selectedLanguage') ?? 'English'}");
+                        print(
+                            "LANGUAGE: ${GetStorage().read('selectedLanguage') ?? 'English'}");
                       },
                       child: Obx(() => Container(
-                        width: 120.w,
-                        height: 36.h,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: 1.5,
-                            color: controller.selectedLanguage.value ==
-                                'English'
-                                ? Color(0xFFEB1C23)
-                                : Colors.grey,
-                          ),
-                        ),
-                        child: Center(
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceAround,
-                            children: [
-                              Text(
-                                controller.englishText,
-                                style: GoogleFonts.roboto(
-                                  fontSize: 20,
-                                  color: controller
-                                      .selectedLanguage.value ==
-                                      'English'
-                                      ? Color(0xFFEB1C23)
-                                      : Colors.grey,
-                                ),
+                            width: 120.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                width: 1.5,
+                                color: controller.selectedLanguage.value ==
+                                        'English'
+                                    ? AppColors.primary
+                                    : Colors.grey,
                               ),
-                              if (controller.selectedLanguage.value ==
-                                  'English')
-                                Icon(
-                                  Icons.check_circle,
-                                  color: Color(0xFFEB1C23),
-                                  size: 24,
-                                ),
-                            ],
-                          ),
-                        ),
-                      )),
+                            ),
+                            child: Center(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Text(
+                                    controller.englishText,
+                                    style: GoogleFonts.roboto(
+                                      fontSize: 20,
+                                      color:
+                                          controller.selectedLanguage.value ==
+                                                  'English'
+                                              ? AppColors.primary
+                                              : Colors.grey,
+                                    ),
+                                  ),
+                                  if (controller.selectedLanguage.value ==
+                                      'English')
+                                    Icon(
+                                      Icons.check_circle,
+                                      color: AppColors.primary,
+                                      size: 24,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          )),
                     ),
                     SizedBox(width: 10),
                     GestureDetector(
                       onTap: () {
                         controller.selectLanguage('Arabic');
-                        print("LANGUAGE: ${GetStorage().read('selectedLanguage')??'English'}");
+                        print(
+                            "LANGUAGE: ${GetStorage().read('selectedLanguage') ?? 'English'}");
                       },
                       child: Obx(() => Container(
-                        width: 120.w,
-                        height: 36.h,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: 1.5,
-                            color: controller.selectedLanguage.value ==
-                                'Arabic'
-                                ? Color(0xFFEB1C23)
-                                : Colors.grey,
-                          ),
-                        ),
-                        child: Center(
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceAround,
-                            children: [
-                              Text(
-                                controller.arabicText,
-                                style: GoogleFonts.roboto(
-                                  fontSize: 20,
-                                  color: controller
-                                      .selectedLanguage.value ==
-                                      'Arabic'
-                                      ? Color(0xFFEB1C23)
-                                      : Colors.grey,
-                                ),
+                            width: 120.w,
+                            height: 36.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                width: 1.5,
+                                color: controller.selectedLanguage.value ==
+                                        'Arabic'
+                                    ? AppColors.primary
+                                    : Colors.grey,
                               ),
-                              if (controller.selectedLanguage.value ==
-                                  'Arabic')
-                                Icon(
-                                  Icons.check_circle,
-                                  color: Color(0xFFEB1C23),
-                                  size: 24,
-                                ),
-                            ],
-                          ),
-                        ),
-                      )),
+                            ),
+                            child: Center(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Text(
+                                    controller.arabicText,
+                                    style: GoogleFonts.roboto(
+                                      fontSize: 20,
+                                      color:
+                                          controller.selectedLanguage.value ==
+                                                  'Arabic'
+                                              ? AppColors.primary
+                                              : Colors.grey,
+                                    ),
+                                  ),
+                                  if (controller.selectedLanguage.value ==
+                                      'Arabic')
+                                    Icon(
+                                      Icons.check_circle,
+                                      color: AppColors.primary,
+                                      size: 24,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          )),
                     ),
                   ],
                 ),
                 SizedBox(height: 30),
                 Button(
-                  color: Color(0xFFEB1C23),
+                  color: AppColors.primary,
                   text: Text(
-                      controller.startedText,
-                      style: GoogleFonts.roboto(
-                          fontSize: 18, color: Colors.white),
-                    ),
+                    controller.startedText,
+                    style:
+                        GoogleFonts.roboto(fontSize: 18, color: Colors.white),
+                  ),
                   ontap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => SelectStorePage(),));
-                    print("LANGUAGE: ${GetStorage().read('selectedLanguage') ?? 'English'}");
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => SelectStorePage(),
+                        ));
+                    print(
+                        "LANGUAGE: ${GetStorage().read('selectedLanguage') ?? 'English'}");
                   },
                 ),
               ],

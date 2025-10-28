@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,18 +22,20 @@ class TrackHistory extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: Colors.white),
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.primary,
         ),
         body: Column(
           children: [
             Container(
               height: 50.h,
               color: Colors.white,
-              child:TabBar(
-                indicatorColor: Colors.red,
+              child: TabBar(
+                indicatorColor: AppColors.primary,
                 indicatorSize: TabBarIndicatorSize.tab,
                 tabs: [
-                  Tab(text: 'Track',),
+                  Tab(
+                    text: 'Track',
+                  ),
                   Tab(text: 'History'),
                 ],
               ),
@@ -44,7 +47,9 @@ class TrackHistory extends StatelessWidget {
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Lottie.asset('assets/Animation - 1724233631425.json',),
+                      Lottie.asset(
+                        'assets/Animation - 1724233631425.json',
+                      ),
                       SizedBox(height: 20.h),
                       Text(
                         'Tracking Not Available',

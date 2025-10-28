@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -51,7 +52,7 @@ class Account extends StatelessWidget {
     'add_address', // "Add Address"
     'change_email', // "Change Email"
     'edit_profile', // "Edit Profile"
-   'change_password', // "Change Password"
+    'change_password', // "Change Password"
     'change_mobile', // "Change Mobile"
     'logout', // "Logout"
   ];
@@ -97,10 +98,10 @@ class Account extends StatelessWidget {
         appBar: AppBar(
           iconTheme: IconThemeData(color: Colors.white),
           systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor: Color(0xFFEB1C23),
+            statusBarColor: AppColors.primary,
             statusBarIconBrightness: Brightness.light,
           ),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
         ),
         body: Padding(
             padding: EdgeInsets.symmetric(),
@@ -109,8 +110,7 @@ class Account extends StatelessWidget {
                     future: userController.fetchUserData(), // Fetch user data
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return Center(child: CircularProgressIndicator(
-                        ));
+                        return Center(child: CircularProgressIndicator());
                       }
                       // else if (snapshot.hasError) {
                       //   return Center(child: Text('Error: ${snapshot.error}'));
@@ -128,7 +128,7 @@ class Account extends StatelessWidget {
                                 width: 320.w,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(26.r),
-                                  color: Color(0xFFEB1C23),
+                                  color: AppColors.primary,
                                 ),
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(
@@ -148,35 +148,39 @@ class Account extends StatelessWidget {
                                               color: Colors.white,
                                             ),
                                             child: CircleAvatar(
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              child:ClipOval(
-                                                child: user?.image == null || user!.image!.isEmpty
-                                                    ? Icon(
-                                                  Icons.person, // Default icon
-                                                  size: 60.h,
-                                                )
-                                                    : Image.network(
-                                                  '${Api.ImageUrl}/users/${user.image}',
-                                                  height: 60.h,
-                                                  width: 70.w,
-                                                  fit: BoxFit.fill,
-                                                  errorBuilder: (context, error, stackTrace) {
-                                                    return Icon(
-                                                      Icons.person, // Fallback icon
-                                                      size: 60.h,
-                                                    );
-                                                  },
-                                                ),
-                                              )
-
-                                            ),
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                child: ClipOval(
+                                                  child: user?.image == null ||
+                                                          user!.image!.isEmpty
+                                                      ? Icon(
+                                                          Icons
+                                                              .person, // Default icon
+                                                          size: 60.h,
+                                                        )
+                                                      : Image.network(
+                                                          '${Api.ImageUrl}/users/${user.image}',
+                                                          height: 60.h,
+                                                          width: 70.w,
+                                                          fit: BoxFit.fill,
+                                                          errorBuilder:
+                                                              (context, error,
+                                                                  stackTrace) {
+                                                            return Icon(
+                                                              Icons
+                                                                  .person, // Fallback icon
+                                                              size: 60.h,
+                                                            );
+                                                          },
+                                                        ),
+                                                )),
                                           ),
                                           SizedBox(
                                             width: 10.w,
                                           ),
                                           Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 user?.name ??
@@ -247,7 +251,8 @@ class Account extends StatelessWidget {
                                             if (accountText == 'logout'.tr) {
                                               Get.dialog(
                                                 Directionality(
-                                                  textDirection: TextDirection.ltr,
+                                                  textDirection:
+                                                      TextDirection.ltr,
                                                   child: AlertDialog(
                                                     title: Text('logout'
                                                         .tr), // Localized title
@@ -284,25 +289,22 @@ class Account extends StatelessWidget {
                                               Get.to(LanguagePage());
                                             } else if (accountText ==
                                                 'add_address'.tr) {
-                                              Get.to(AddressPage(changeaddress: false,));
-                                            }
-                                            else if (accountText ==
+                                              Get.to(AddressPage(
+                                                changeaddress: false,
+                                              ));
+                                            } else if (accountText ==
                                                 'change_email'.tr) {
                                               Get.to(ChangeEmailPage());
-                                            }
-                                            else if (accountText ==
+                                            } else if (accountText ==
                                                 'edit_profile'.tr) {
                                               Get.to(EditProfile());
-                                            }
-                                            else if (accountText ==
+                                            } else if (accountText ==
                                                 'change_password'.tr) {
                                               Get.to(ChangePassword());
-                                            }
-                                            else if (accountText ==
+                                            } else if (accountText ==
                                                 'change_mobile'.tr) {
                                               Get.to(ChangeNumberOtp());
-                                            }
-                                            else {
+                                            } else {
                                               print('Tapped on $accountText');
                                             }
                                           },

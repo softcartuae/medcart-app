@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
@@ -27,10 +28,11 @@ class SignupPage extends StatelessWidget {
                 height: 22.h,
                 width: 26.w,
                 decoration: BoxDecoration(
-                    color: Colors.white, borderRadius: BorderRadius.circular(30.r)),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30.r)),
                 child: Center(
                     child: Icon(Icons.arrow_back_ios_rounded,
-                        color: Color(0xFFEB1C23), size: 20.sp))),
+                        color: AppColors.primary, size: 20.sp))),
             onPressed: () {
               Get.back();
             },
@@ -39,9 +41,11 @@ class SignupPage extends StatelessWidget {
           title: Text(
             languagecontroller.personaldetailsText,
             style: TextStyle(
-                fontSize: 18.sp, fontWeight: FontWeight.w600, color: Colors.white),
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w600,
+                color: Colors.white),
           ),
-          backgroundColor:Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
         ),
         body: Padding(
           padding: EdgeInsets.all(16.w),
@@ -53,7 +57,8 @@ class SignupPage extends StatelessWidget {
                   controller: signupController.nameController,
                   fillclr: Colors.grey.shade200,
                   bdrds: 10.r,
-                  preffix: Icon(Icons.person_outline_sharp, color: Color(0xFFEB1C23)),
+                  preffix: Icon(Icons.person_outline_sharp,
+                      color: AppColors.primary),
                   hint: languagecontroller.nameText,
                 ),
                 SizedBox(height: 24.h),
@@ -62,7 +67,7 @@ class SignupPage extends StatelessWidget {
                 //   maxLines: 4,
                 //   minLines: 1,
                 //   decoration: InputDecoration(
-                //     prefixIcon: Icon(Icons.location_on, color: Color(0xFFEB1C23)),
+                //     prefixIcon: Icon(Icons.location_on, color: AppColors.primary),
                 //     labelStyle: TextStyle(color: Colors.grey[600]),
                 //     fillColor: Colors.grey.shade200,
                 //     filled: true,
@@ -83,7 +88,8 @@ class SignupPage extends StatelessWidget {
                 IntlPhoneField(
                   controller: signupController.mobileNoController,
                   decoration: InputDecoration(
-                    contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
                     fillColor: Colors.grey.shade200,
                     filled: true,
                     border: OutlineInputBorder(
@@ -93,10 +99,10 @@ class SignupPage extends StatelessWidget {
                   ),
                   initialCountryCode: 'IN',
                   onChanged: (phone) {
-                    signupController.selectedCountryCode.value = phone.countryCode; // Store the country code
+                    signupController.selectedCountryCode.value =
+                        phone.countryCode; // Store the country code
                   },
                 ),
-
 
                 // CustomTextfield(
                 //   controller: signupController.mobileNoController,
@@ -108,7 +114,7 @@ class SignupPage extends StatelessWidget {
                 //       mainAxisSize: MainAxisSize.min,
                 //       children: [
                 //         //Image.asset('assets/uae.png',width: 20.w,),
-                //         Icon(Icons.phone, color: Color(0xFFEB1C23)),
+                //         Icon(Icons.phone, color: AppColors.primary),
                 //         Text(
                 //           '+971 ',  // Static UAE country code
                 //           style: TextStyle(color: Colors.black),
@@ -128,16 +134,17 @@ class SignupPage extends StatelessWidget {
                   controller: signupController.emailController,
                   fillclr: Colors.grey.shade200,
                   bdrds: 10.r,
-                  preffix: Icon(Icons.mail_outline, color: Color(0xFFEB1C23)),
+                  preffix: Icon(Icons.mail_outline, color: AppColors.primary),
                   hint: languagecontroller.youremailText,
                 ),
                 SizedBox(height: 24.h),
                 Obx(
-                      () => CustomTextfield(
+                  () => CustomTextfield(
                     controller: signupController.passwordController,
                     fillclr: Colors.grey.shade200,
                     bdrds: 10.r,
-                    preffix: Icon(Icons.lock_outlined, color: Color(0xFFEB1C23)),
+                    preffix:
+                        Icon(Icons.lock_outlined, color: AppColors.primary),
                     hint: languagecontroller.enterpassText,
                     obsecuretext: signupController.obsecure.value,
                     suffix: GestureDetector(
@@ -146,27 +153,28 @@ class SignupPage extends StatelessWidget {
                         signupController.obsecure.value
                             ? Icons.visibility_off
                             : Icons.visibility,
-                        color: Color(0xFFEB1C23),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: 24.h),
                 Obx(
-                      () => CustomTextfield(
+                  () => CustomTextfield(
                     controller: signupController.passwordConfirmController,
                     fillclr: Colors.grey.shade200,
                     bdrds: 10.r,
-                    preffix: Icon(Icons.lock_outlined, color: Color(0xFFEB1C23)),
+                    preffix:
+                        Icon(Icons.lock_outlined, color: AppColors.primary),
                     hint: languagecontroller.confirmpassword,
                     obsecuretext: signupController.obsecureConfirm.value,
                     suffix: GestureDetector(
                       onTap: signupController.toggleConfirmPasswordVisibility,
-                      child:  Icon(
+                      child: Icon(
                         signupController.obsecureConfirm.value
                             ? Icons.visibility_off
                             : Icons.visibility,
-                        color: Color(0xFFEB1C23),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -175,7 +183,7 @@ class SignupPage extends StatelessWidget {
                 Row(
                   children: [
                     Obx(
-                          () => Container(
+                      () => Container(
                         height: 35.h,
                         width: 38.w,
                         decoration: BoxDecoration(
@@ -185,11 +193,11 @@ class SignupPage extends StatelessWidget {
                           value: signupController.isChecked.value,
                           onChanged: signupController.toggleCheckbox,
                           activeColor: Colors.transparent,
-                          checkColor: Color(0xFFEB1C23),
+                          checkColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.r)),
                           side: MaterialStateBorderSide.resolveWith(
-                                (states) => BorderSide.none,
+                            (states) => BorderSide.none,
                           ),
                         ),
                       ),
@@ -219,7 +227,8 @@ class SignupPage extends StatelessWidget {
                           ),
                           TextSpan(
                             text: languagecontroller.andText,
-                            style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                            style:
+                                TextStyle(color: Colors.grey, fontSize: 12.sp),
                           ),
                           WidgetSpan(
                             alignment: PlaceholderAlignment.middle,
@@ -240,7 +249,8 @@ class SignupPage extends StatelessWidget {
                           ),
                           TextSpan(
                             text: languagecontroller.thisappText,
-                            style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                            style:
+                                TextStyle(color: Colors.grey, fontSize: 12.sp),
                           ),
                         ],
                       ),
@@ -248,37 +258,42 @@ class SignupPage extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 14.h),
-              Obx(
-                    () => Button(
-                  color: Color(0xFFEB1C23),
-                  size: Size(340.w, 45.h),
-                  text: signupController.isLoading.value
-                      ? CircularProgressIndicator()
-                      : Text(
-                    languagecontroller.registerText,
-                    style: TextStyle(fontSize: 18.sp, color: Colors.white),
+                Obx(
+                  () => Button(
+                    color: AppColors.primary,
+                    size: Size(340.w, 45.h),
+                    text: signupController.isLoading.value
+                        ? CircularProgressIndicator()
+                        : Text(
+                            languagecontroller.registerText,
+                            style:
+                                TextStyle(fontSize: 18.sp, color: Colors.white),
+                          ),
+                    ontap: signupController.isLoading.value
+                        ? null
+                        : () async {
+                            // Print message for debugging
+                            print(
+                                "Register button clicked, validating mobile number.");
+
+                            // Validate the mobile number
+                            await signupController.validateMobile();
+
+                            // Check if validation succeeded
+                            if (signupController
+                                .isRegistrationSuccessful.value) {
+                              print(
+                                  "Mobile number validated. Proceeding to OTP verification.");
+                              signupController.startOtpVerification();
+                            } else {
+                              print(
+                                  "Mobile number validation failed. Staying on the current page.");
+                            }
+                          },
                   ),
-                  ontap: signupController.isLoading.value
-                      ? null
-                      : () async {
-                    // Print message for debugging
-                    print("Register button clicked, validating mobile number.");
-
-                    // Validate the mobile number
-                    await signupController.validateMobile();
-
-                    // Check if validation succeeded
-                    if (signupController.isRegistrationSuccessful.value) {
-                      print("Mobile number validated. Proceeding to OTP verification.");
-                      signupController.startOtpVerification();
-                    } else {
-                      print("Mobile number validation failed. Staying on the current page.");
-                    }
-                  },
                 ),
-              ),
 
-              // SizedBox(height: 10.h),
+                // SizedBox(height: 10.h),
                 // Obx(() {
                 //   if (signupController.showOtpField.value) {
                 //     return CustomTextfield(

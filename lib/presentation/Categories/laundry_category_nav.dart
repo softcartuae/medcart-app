@@ -19,7 +19,7 @@
 //     return Scaffold(
 //       backgroundColor: Colors.white,
 //       appBar: AppBar(
-//         backgroundColor: Color(0xFFEB1C23),
+//         backgroundColor: AppColors.primary,
 //         iconTheme: IconThemeData(color: Colors.white),
 //         title: Text(
 //           languagecontroller.categoriesText,
@@ -57,7 +57,7 @@
 //                       decoration: BoxDecoration(
 //                         color: Colors.white,
 //                         border:
-//                         Border.all(color: Color(0xFFEB1C23), width: 1),
+//                         Border.all(color: AppColors.primary, width: 1),
 //                         borderRadius: BorderRadius.circular(20),
 //                       ),
 //                       child: Column(
@@ -91,7 +91,7 @@
 //                                 height: 24.2.h,
 //                                 width: 140.w,
 //                                 decoration: BoxDecoration(
-//                                     color:Color(0xFFEB1C23),
+//                                     color:AppColors.primary,
 //                                     borderRadius: BorderRadius.vertical(
 //                                         bottom: Radius.circular(18))),
 //                                 child: Center(

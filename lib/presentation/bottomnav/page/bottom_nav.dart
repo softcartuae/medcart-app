@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -137,7 +138,7 @@ class CustomBottomNavBar extends StatelessWidget {
                               shape: BoxShape.circle,
                               color: Colors.yellow.shade800,
                               border: Border.all(
-                                color: Color(0xFFEB1C23),
+                                color: AppColors.primary,
                                 width: 2.w,
                               ),
                             ),
@@ -149,7 +150,7 @@ class CustomBottomNavBar extends StatelessWidget {
                               child: Text(
                                 '$cartItemCount',
                                 style: TextStyle(
-                                  color: Color(0xFFEB1C23),
+                                  color: AppColors.primary,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 10.h,
                                 ),
@@ -176,7 +177,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 //               shape: BoxShape.circle,
                 //               color: Colors.yellow.shade800,
                 //               border: Border.all(
-                //                 color: Color(0xFFEB1C23),
+                //                 color: AppColors.primary,
                 //                 width: 2.w,
                 //               ),
                 //             ),
@@ -188,7 +189,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 //               child: Text(
                 //                 '$unreadCount',
                 //                 style: TextStyle(
-                //                   color: Color(0xFFEB1C23),
+                //                   color: AppColors.primary,
                 //                   fontWeight: FontWeight.bold,
                 //                   fontSize: 10.h,
                 //                 ),
@@ -201,7 +202,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 //   label: languagecontroller.notificationText,
                 // ),
               ],
-              selectedItemColor: Color(0xFFEB1C23),
+              selectedItemColor: AppColors.primary,
               unselectedItemColor: Colors.black,
               showUnselectedLabels: true,
               type: BottomNavigationBarType.fixed,
@@ -232,7 +233,7 @@ class CustomBottomNavBar extends StatelessWidget {
       width: 40.w,
       padding: EdgeInsets.all(8.0),
       decoration: BoxDecoration(
-        color: isSelected ? Color(0xFFEB1C23) : Colors.transparent,
+        color: isSelected ? AppColors.primary : Colors.transparent,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(

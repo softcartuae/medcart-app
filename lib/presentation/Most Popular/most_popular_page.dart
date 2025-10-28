@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -56,7 +57,7 @@ class MostPopularPage extends StatelessWidget {
                               height: 50.w,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Color(0xFFEB1C23),
+                                color: AppColors.primary,
                               ),
                             ),
                           );
@@ -73,7 +74,7 @@ class MostPopularPage extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14.sp,
-                        color: Color(0xFFEB1C23),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -124,7 +125,10 @@ class MostPopularPage extends StatelessWidget {
                                 fit: BoxFit.contain,
                                 width: 100.w,
                                 errorBuilder: (context, error, stackTrace) {
-                                  return Icon(Icons.photo,size: 100.sp,);
+                                  return Icon(
+                                    Icons.photo,
+                                    size: 100.sp,
+                                  );
                                 },
                               ),
                               Spacer(),

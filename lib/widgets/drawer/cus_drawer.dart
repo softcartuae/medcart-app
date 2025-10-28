@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -29,7 +30,8 @@ class CustomMenu extends StatelessWidget {
 
   final CartController cartController = Get.put(CartController());
   final WelcomeController languagecontroller = Get.put(WelcomeController());
-  final NotificationController notificationController = Get.put(NotificationController());
+  final NotificationController notificationController =
+      Get.put(NotificationController());
   final HomeController homeController = Get.put(HomeController());
   final box = GetStorage();
   final List<IconData> accounticon = [
@@ -90,7 +92,7 @@ class CustomMenu extends StatelessWidget {
     final UserController userController = Get.put(UserController());
 
     return AnimatedContainer(
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       transform: Matrix4.translationValues(
         controller.isMenuOpen.value ? 0 : -300.w,
         0,
@@ -99,7 +101,7 @@ class CustomMenu extends StatelessWidget {
       width: 280.w,
       color: Colors.white,
       child: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -107,127 +109,127 @@ class CustomMenu extends StatelessWidget {
             Container(
               height: 110.h,
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: Color(0xFFEB1C23),
+              decoration: const BoxDecoration(
+                color: AppColors.primary,
               ),
               child: Stack(
                 children: [
                   Padding(
                     padding:
-                    EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                        EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
                     child: token != null
                         ? FutureBuilder<UserModel?>(
-                      future: userController.fetchUserData(),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return Center(
-                              child: CircularProgressIndicator());
-                        } else if (snapshot.hasData) {
-                          final user = snapshot.data;
-                          return Row(
+                            future: userController.fetchUserData(),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return const Center(
+                                    child: CircularProgressIndicator());
+                              } else if (snapshot.hasData) {
+                                final user = snapshot.data;
+                                return Row(
+                                  children: [
+                                    Container(
+                                      height: 84.h,
+                                      width: 90.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(18.r),
+                                        color: Colors.white,
+                                      ),
+                                      child: CircleAvatar(
+                                        backgroundColor: Colors.transparent,
+                                        child: ClipOval(
+                                          child: user?.image == null ||
+                                                  user!.image!.isEmpty
+                                              ? Icon(Icons.person, size: 60.h)
+                                              : Image.network(
+                                                  '${Api.ImageUrl}/users/${user.image}',
+                                                  height: 60.h,
+                                                  width: 70.w,
+                                                  fit: BoxFit.fill,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Icon(Icons.person,
+                                                        size: 60.h);
+                                                  },
+                                                ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10.w),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          user?.name ?? 'NAME',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16.sp,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        Text(
+                                          user?.email ?? 'Email',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                );
+                              } else {
+                                return const Center(
+                                    child: Text('No user data found.',
+                                        style: TextStyle(color: Colors.white)));
+                              }
+                            },
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Container(
-                                height: 84.h,
-                                width: 90.w,
-                                decoration: BoxDecoration(
-                                  borderRadius:
-                                  BorderRadius.circular(18.r),
-                                  color: Colors.white,
-                                ),
-                                child: CircleAvatar(
-                                  backgroundColor: Colors.transparent,
-                                  child: ClipOval(
-                                    child: user?.image == null ||
-                                        user!.image!.isEmpty
-                                        ? Icon(Icons.person, size: 60.h)
-                                        : Image.network(
-                                      '${Api.ImageUrl}/users/${user.image}',
-                                      height: 60.h,
-                                      width: 70.w,
-                                      fit: BoxFit.fill,
-                                      errorBuilder: (context, error,
-                                          stackTrace) {
-                                        return Icon(Icons.person,
-                                            size: 60.h);
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                MainAxisAlignment.center,
+                              SizedBox(height: 10.h),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    user?.name ?? 'NAME',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.w800,
+                                  TextButton(
+                                    onPressed: () => Get.to(const LoginPage()),
+                                    style: TextButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 20.w, vertical: 10.h),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8.r)),
                                     ),
+                                    child: const Text("Login",
+                                        style: TextStyle(color: Colors.black)),
                                   ),
-                                  Text(
-                                    user?.email ?? 'Email',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w400,
+                                  SizedBox(width: 10.w),
+                                  TextButton(
+                                    onPressed: () => Get.to(const SignupPage()),
+                                    style: TextButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 20.w, vertical: 10.h),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8.r)),
                                     ),
+                                    child: const Text("Sign Up",
+                                        style: TextStyle(color: Colors.black)),
                                   ),
                                 ],
                               ),
                             ],
-                          );
-                        } else {
-                          return Center(
-                              child: Text('No user data found.',
-                                  style: TextStyle(color: Colors.white)));
-                        }
-                      },
-                    )
-                        : Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(height: 10.h),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextButton(
-                              onPressed: () => Get.to(LoginPage()),
-                              style: TextButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20.w, vertical: 10.h),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius:
-                                    BorderRadius.circular(8.r)),
-                              ),
-                              child: Text("Login",
-                                  style: TextStyle(color: Colors.black)),
-                            ),
-                            SizedBox(width: 10.w),
-                            TextButton(
-                              onPressed: () => Get.to(SignupPage()),
-                              style: TextButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20.w, vertical: 10.h),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius:
-                                    BorderRadius.circular(8.r)),
-                              ),
-                              child: Text("Sign Up",
-                                  style: TextStyle(color: Colors.black)),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
                   ),
                   Positioned(
                     top: 0.h,
@@ -250,22 +252,24 @@ class CustomMenu extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: ListView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemCount: accounticon.length,
                 itemBuilder: (context, index) {
                   final accountText = accountTextKeys[index].tr;
 
                   // Skip logout if not logged in
-                  if (accountText == 'logout'.tr && GetStorage().read('access_token') == null) {
-                    return SizedBox.shrink();
+                  if (accountText == 'logout'.tr &&
+                      GetStorage().read('access_token') == null) {
+                    return const SizedBox.shrink();
                   }
                   // Skip Rewards if not logged in
-                  if (accountText == 'Rewards'.tr && GetStorage().read('access_token') == null) {
-                    return SizedBox.shrink();
+                  if (accountText == 'Rewards'.tr &&
+                      GetStorage().read('access_token') == null) {
+                    return const SizedBox.shrink();
                   }
 
                   return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8.0),
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.grey.shade200,
@@ -283,53 +287,56 @@ class CustomMenu extends StatelessWidget {
                         ),
                         title: accountText == 'notification'.tr
                             ? Row(
-                          children: [
-                            Text("notification".tr),
-                            SizedBox(width: 8.w),
-                            Obx(() {
-                              if (notificationController.count.value > 0 && GetStorage().read('access_token')!=null) {
-                                return Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 8.w, vertical: 4.h),
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFEB1C23),
-                                    borderRadius:
-                                    BorderRadius.circular(12.r),
-                                  ),
-                                  child: Text(
-                                    notificationController.count.value
-                                        .toString(),
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                );
-                              }
-                              return SizedBox.shrink();
-                            }),
-                          ],
-                        )
+                                children: [
+                                  Text("notification".tr),
+                                  SizedBox(width: 8.w),
+                                  Obx(() {
+                                    if (notificationController.count.value >
+                                            0 &&
+                                        GetStorage().read('access_token') !=
+                                            null) {
+                                      return Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.w, vertical: 4.h),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primary,
+                                          borderRadius:
+                                              BorderRadius.circular(12.r),
+                                        ),
+                                        child: Text(
+                                          notificationController.count.value
+                                              .toString(),
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                    return const SizedBox.shrink();
+                                  }),
+                                ],
+                              )
                             : Text(accountText),
-                        trailing: Icon(Icons.arrow_forward_ios_rounded),
+                        trailing: const Icon(Icons.arrow_forward_ios_rounded),
                         onTap: () {
                           if (accountText == 'logout'.tr) {
                             Get.dialog(
                               AlertDialog(
                                 title: Text('logout'.tr),
-                                content:
-                                Text('Are you sure you want to logout?'),
+                                content: const Text(
+                                    'Are you sure you want to logout?'),
                                 actions: [
                                   TextButton(
                                       onPressed: () => Get.back(),
-                                      child: Text('No')),
+                                      child: const Text('No')),
                                   TextButton(
                                       onPressed: () {
                                         Get.back();
                                         logout();
                                       },
-                                      child: Text('Yes')),
+                                      child: const Text('Yes')),
                                 ],
                               ),
                             );
@@ -350,16 +357,18 @@ class CustomMenu extends StatelessWidget {
                   context: context,
                   builder: (BuildContext context) {
                     return AlertDialog(
-                      title: Text('Confirm Delete'),
-                      content: Text('Are you sure you want to delete your account? This action cannot be undone and also all your datas will be lost.'),
+                      title: const Text('Confirm Delete'),
+                      content: const Text(
+                          'Are you sure you want to delete your account? This action cannot be undone and also all your datas will be lost.'),
                       actions: <Widget>[
                         TextButton(
                           onPressed: () => Navigator.of(context).pop(false),
-                          child: Text('Cancel'),
+                          child: const Text('Cancel'),
                         ),
                         TextButton(
                           onPressed: () => Navigator.of(context).pop(true),
-                          child: Text('Delete', style: TextStyle(color: Color(0xFFEB1C23))),
+                          child: const Text('Delete',
+                              style: TextStyle(color: AppColors.primary)),
                         ),
                       ],
                     );
@@ -369,7 +378,8 @@ class CustomMenu extends StatelessWidget {
                 if (confirmDelete != true) return;
 
                 try {
-                  final mobile = box.read('mobile_no'); // Get mobile from Hive/SharedPreferences
+                  final mobile = box.read(
+                      'mobile_no'); // Get mobile from Hive/SharedPreferences
                   final response = await http.get(
                     Uri.parse('${Api.BaseUrl}/delete/user/$mobile'),
                   );
@@ -383,17 +393,21 @@ class CustomMenu extends StatelessWidget {
                     Get.offAll(() => CustomBottomNavBar());
 
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Account deleted successfully')),
+                      const SnackBar(
+                          content: Text('Account deleted successfully')),
                     );
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Failed to delete account: ${response.body}')),
+                      SnackBar(
+                          content: Text(
+                              'Failed to delete account: ${response.body}')),
                     );
                   }
                 } catch (e) {
                   debugPrint('Delete Account Error: $e');
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error occurred while deleting account')),
+                    const SnackBar(
+                        content: Text('Error occurred while deleting account')),
                   );
                 }
               },
@@ -401,11 +415,11 @@ class CustomMenu extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 child: Row(
                   children: [
-                    Icon(Icons.delete, color: Color(0xFFEB1C23)),
+                    const Icon(Icons.delete, color: AppColors.primary),
                     SizedBox(width: 8.w),
                     Text('Delete Account',
                         style: TextStyle(
-                            color: Color(0xFFEB1C23),
+                            color: AppColors.primary,
                             fontWeight: FontWeight.w500,
                             fontSize: 14.sp)),
                   ],
@@ -413,7 +427,7 @@ class CustomMenu extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10.h),
-            Center(child: Text("Find Us On")),
+            const Center(child: Text("Find Us On")),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -463,7 +477,7 @@ class CustomMenu extends StatelessWidget {
       // Handle shop info
     } else if (accountText == 'Favorite'.tr) {
       Get.to(
-            () => WishlistPage(),
+        () => WishlistPage(),
         binding: WishlistBinding(),
       );
     } else if (accountText == 'Share app'.tr) {
@@ -471,7 +485,7 @@ class CustomMenu extends StatelessWidget {
     } else if (accountText == 'Rewards'.tr) {
       // Handle rewards navigation
       if (GetStorage().read('access_token') != null) {
-        Get.to(RewardsPage()); // Replace with your actual rewards page
+        Get.to(const RewardsPage()); // Replace with your actual rewards page
       }
     } else if (accountText == 'offers'.tr) {
       if (controller.isMenuOpen.value) {

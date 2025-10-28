@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -28,7 +29,7 @@ class LanguagePage extends StatelessWidget {
               child: Center(
                 child: Icon(
                   Icons.arrow_back_ios_rounded,
-                  color: Color(0xFFEB1C23),
+                  color: AppColors.primary,
                   size: 20.sp,
                 ),
               ),
@@ -37,7 +38,7 @@ class LanguagePage extends StatelessWidget {
               Get.back();
             },
           ),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
           title: Text(
             controller.languageText, // Use language text from controller
             style: TextStyle(color: Colors.white),
@@ -58,7 +59,7 @@ class LanguagePage extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.check,
-                    color: Color(0xFFEB1C23),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -70,19 +71,20 @@ class LanguagePage extends StatelessWidget {
           child: Column(
             children: [
               Obx(() => LanguageOption(
-                language: "English",
-                isSelected: controller.selectedLanguage.value == 'English',
-                onTap:() {
-                  controller.selectLanguage('English');
-                  print("LANGUAGE: ${GetStorage().read('selectedLanguage')}");
-                },
-              )),
+                    language: "English",
+                    isSelected: controller.selectedLanguage.value == 'English',
+                    onTap: () {
+                      controller.selectLanguage('English');
+                      print(
+                          "LANGUAGE: ${GetStorage().read('selectedLanguage')}");
+                    },
+                  )),
               SizedBox(height: 20.h),
               Obx(() => LanguageOption(
-                language: 'عربي',
-                isSelected: controller.selectedLanguage.value == 'Arabic',
-                onTap: () => controller.selectLanguage('Arabic'),
-              )),
+                    language: 'عربي',
+                    isSelected: controller.selectedLanguage.value == 'Arabic',
+                    onTap: () => controller.selectLanguage('Arabic'),
+                  )),
             ],
           ),
         ),
@@ -109,12 +111,12 @@ class LanguageOption extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.symmetric(vertical: 12.h,horizontal: 14.w),
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 14.w),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
-            color: isSelected ? Color(0xFFEB1C23) : Colors.grey,
+            color: isSelected ? AppColors.primary : Colors.grey,
             width: 1.5,
           ),
           boxShadow: [
@@ -129,10 +131,9 @@ class LanguageOption extends StatelessWidget {
         child: Text(
           language,
           style: GoogleFonts.roboto(
-            fontSize: 18.sp,
-            color:Colors.black,
-            fontWeight: FontWeight.w600
-          ),
+              fontSize: 18.sp,
+              color: Colors.black,
+              fontWeight: FontWeight.w600),
         ),
       ),
     );

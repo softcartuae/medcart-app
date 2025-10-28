@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,8 @@ class CategoriesNavbar extends StatelessWidget {
     Future<void> fetchData() async {
       try {
         if (type == 'grocery') {
-          await categoryController.fetchCategories(); // Fetch grocery categories
+          await categoryController
+              .fetchCategories(); // Fetch grocery categories
         } else if (type == 'laundry') {
           await categoryController.fetchLaundry(); // Fetch laundry items
         } else {
@@ -35,7 +37,7 @@ class CategoriesNavbar extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         iconTheme: IconThemeData(color: Colors.white),
         title: Text(
           languagecontroller.categoriesText,
@@ -67,16 +69,14 @@ class CategoriesNavbar extends StatelessWidget {
                   crossAxisCount: 2,
                   crossAxisSpacing: 10.0,
                   mainAxisSpacing: 40.0,
-                  mainAxisExtent: ScreenUtil().screenWidth >600?270:180
-              ),
+                  mainAxisExtent: ScreenUtil().screenWidth > 600 ? 270 : 180),
               itemCount: categoryController.categories.length,
               itemBuilder: (context, index) {
                 final category = categoryController.categories[index];
                 return GestureDetector(
                   onTap: () {
-                    Navigator.of(context).push(
-                        MaterialPageRoute(
-                            builder: (_) => DetailPage(
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => DetailPage(
                               categoryId: category.id.toString(),
                               categoryName: category.name,
                             )));
@@ -88,7 +88,8 @@ class CategoriesNavbar extends StatelessWidget {
                         width: 140.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          border: Border.all(color: Color(0xFFEB1C23), width: 1),
+                          border:
+                              Border.all(color: AppColors.primary, width: 1),
                           borderRadius: BorderRadius.circular(20.r),
                         ),
                         child: Column(
@@ -97,45 +98,48 @@ class CategoriesNavbar extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.all(20.0),
                               child: Center(
-                                child: category.image != null && category.image!.isNotEmpty
+                                child: category.image != null &&
+                                        category.image!.isNotEmpty
                                     ? Image.network(
-                                  '${Api.ImageUrl}/categories/${category.image}',
-                                  fit: BoxFit.cover,
-                                  height: 80.h,
-                                  width: 80.w,
-                                  errorBuilder: (context, error, stackTrace) => Icon(
-                                    Icons.hide_image_outlined,
-                                    size: 94.sp,
-                                    color: Colors.grey,
-                                  ),
-                                )
+                                        '${Api.ImageUrl}/categories/${category.image}',
+                                        fit: BoxFit.cover,
+                                        height: 80.h,
+                                        width: 80.w,
+                                        errorBuilder:
+                                            (context, error, stackTrace) =>
+                                                Icon(
+                                          Icons.hide_image_outlined,
+                                          size: 94.sp,
+                                          color: Colors.grey,
+                                        ),
+                                      )
                                     : Icon(
-                                  Icons.hide_image_outlined,
-                                  size: 90.sp,
-                                  color: Colors.grey,
-                                ),
+                                        Icons.hide_image_outlined,
+                                        size: 90.sp,
+                                        color: Colors.grey,
+                                      ),
                               ),
                             ),
                             Spacer(),
                             Container(
                               height: 26.h,
                               decoration: BoxDecoration(
-                                  color: Color(0xFFEB1C23),
-                                  borderRadius: BorderRadius.only(bottomRight: Radius.circular(18.r),bottomLeft: Radius.circular(18.r))
-                              ),
+                                  color: AppColors.primary,
+                                  borderRadius: BorderRadius.only(
+                                      bottomRight: Radius.circular(18.r),
+                                      bottomLeft: Radius.circular(18.r))),
                               child: Center(
                                   child: Padding(
-                                    padding:  EdgeInsets.symmetric(horizontal: 6.w),
-                                    child: Text(
-                                      category.name,
-                                      style: TextStyle(
-                                          fontSize: 10.sp, color: Colors.white),
-                                      maxLines: 4,
-                                      textAlign: TextAlign.center,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  )
-                              ),
+                                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                                child: Text(
+                                  category.name,
+                                  style: TextStyle(
+                                      fontSize: 10.sp, color: Colors.white),
+                                  maxLines: 4,
+                                  textAlign: TextAlign.center,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              )),
                             )
                           ],
                         ),

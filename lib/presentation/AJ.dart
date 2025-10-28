@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -64,7 +65,7 @@ class AjPage extends StatelessWidget {
                                   onTap: () {
                                     final itemData = {
                                       'name': product.name,
-                                      'price':product.price,
+                                      'price': product.price,
                                       'image': product.image,
                                     };
 
@@ -75,7 +76,8 @@ class AjPage extends StatelessWidget {
                                     );
 
                                     Get.snackbar(
-                                      favoriteController.isFavorite(itemData['name']!)
+                                      favoriteController
+                                              .isFavorite(itemData['name']!)
                                           ? 'Added to Favorites'
                                           : 'Removed from Favorites',
                                       '${itemData['name']} has been ${favoriteController.isFavorite(itemData['name']!) ? 'added to' : 'removed from'} your favorites.',
@@ -86,8 +88,9 @@ class AjPage extends StatelessWidget {
                                     favoriteController.isFavorite(product.name)
                                         ? Icons.favorite
                                         : Icons.favorite_border,
-                                    color: favoriteController.isFavorite(product.name)
-                                        ? Color(0xFFEB1C23)
+                                    color: favoriteController
+                                            .isFavorite(product.name)
+                                        ? AppColors.primary
                                         : Colors.grey,
                                   ),
                                 );
@@ -108,7 +111,7 @@ class AjPage extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding:  EdgeInsets.symmetric(horizontal: 6.w),
+                          padding: EdgeInsets.symmetric(horizontal: 6.w),
                           child: Text(
                             product.name,
                             style: TextStyle(
@@ -136,7 +139,9 @@ class AjPage extends StatelessWidget {
                                       // decoration: TextDecoration.lineThrough,
                                     ),
                                   ),
-                                  SizedBox(width: 4.w,),
+                                  SizedBox(
+                                    width: 4.w,
+                                  ),
                                   // Text(
                                   //   '\AED${product.promotionPrice}',
                                   //   style: TextStyle(
@@ -146,45 +151,51 @@ class AjPage extends StatelessWidget {
                                   // ),
                                 ],
                               ),
-
                               Obx(() {
-                                final isInLocalCart = cartController.isInCart(product.id);
-                                final isInServerCart = cartController.fetchedcartItems
-                                    .any((fetchedItem) => fetchedItem['product_id'] == product.id);
+                                final isInLocalCart =
+                                    cartController.isInCart(product.id);
+                                final isInServerCart = cartController
+                                    .fetchedcartItems
+                                    .any((fetchedItem) =>
+                                        fetchedItem['product_id'] ==
+                                        product.id);
 
-                                final isInCart = isInLocalCart || isInServerCart; // Check if item is in local or server cart
+                                final isInCart = isInLocalCart ||
+                                    isInServerCart; // Check if item is in local or server cart
 
                                 return GestureDetector(
                                   onTap: isInCart // Disable onTap if already in cart
                                       ? null // Disable the action if item is already in the cart
                                       : () {
-                                    cartController.toggleCart(
-                                        null,
-                                        {}.toString(),
-                                        product.id, // Product ID
-                                        product.name,
-                                       product.price,
-                                       product.image,
-                                        {}
-                                    );
+                                          cartController.toggleCart(
+                                              null,
+                                              {}.toString(),
+                                              product.id, // Product ID
+                                              product.name,
+                                              product.price,
+                                              product.image,
+                                              {});
 
-                                    Get.snackbar(
-                                      cartController.isInCart(product.id)
-                                          ? 'Added to Cart'
-                                          : 'Removed from Cart',
-                                      '${product.name} has been ${cartController.isInCart(product.id) ? 'added to' : 'removed from'} your cart.',
-                                      snackPosition: SnackPosition.BOTTOM,
-                                    );
-                                  },
+                                          Get.snackbar(
+                                            cartController.isInCart(product.id)
+                                                ? 'Added to Cart'
+                                                : 'Removed from Cart',
+                                            '${product.name} has been ${cartController.isInCart(product.id) ? 'added to' : 'removed from'} your cart.',
+                                            snackPosition: SnackPosition.BOTTOM,
+                                          );
+                                        },
                                   child: Icon(
                                     isInCart
-                                        ? Icons.shopping_cart // Show filled cart if item is in cart
-                                        : Icons.shopping_cart_outlined, // Show empty cart if item is not in cart
-                                    color: isInCart ? Color(0xFFEB1C23) : Colors.grey, // Change icon color
+                                        ? Icons
+                                            .shopping_cart // Show filled cart if item is in cart
+                                        : Icons
+                                            .shopping_cart_outlined, // Show empty cart if item is not in cart
+                                    color: isInCart
+                                        ? AppColors.primary
+                                        : Colors.grey, // Change icon color
                                   ),
                                 );
                               }),
-
                             ],
                           ),
                         ),

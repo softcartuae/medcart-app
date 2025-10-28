@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:armaan_mini_market/widgets/button/button.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class DetailPage extends StatelessWidget {
                         child: Center(
                           child: Icon(
                             Icons.arrow_back_ios_rounded,
-                            color: Color(0xFFEB1C23),
+                            color: AppColors.primary,
                             size: 20.sp,
                           ),
                         ),
@@ -86,7 +87,7 @@ class DetailPage extends StatelessWidget {
                       categoryName,
                       style: TextStyle(color: Colors.white),
                     ),
-                    backgroundColor: Color(0xFFEB1C23),
+                    backgroundColor: AppColors.primary,
                     bottom: hasSubcategories // Conditionally show TabBar
                         ? TabBar(
                             isScrollable: true,
@@ -299,7 +300,8 @@ class DetailPage extends StatelessWidget {
                                                                         .favorite_border,
                                                                 color: isWishlisted ||
                                                                         hasWishlistItem
-                                                                    ? Colors.red
+                                                                    ? AppColors
+                                                                        .primary
                                                                     : Colors
                                                                         .black, // Black for border
                                                                 size: 20.sp,
@@ -429,7 +431,7 @@ class DetailPage extends StatelessWidget {
                                                                           snackPosition:
                                                                               SnackPosition.BOTTOM,
                                                                           backgroundColor:
-                                                                              Colors.redAccent,
+                                                                              AppColors.primary,
                                                                           colorText:
                                                                               Colors.white,
                                                                         );
@@ -560,7 +562,7 @@ class DetailPage extends StatelessWidget {
                                                                         .calculateTotalPrice(
                                                                             item);
                                                                 return Text(
-                                                                  '\AED ${totalPrice}',
+                                                                  'AED $totalPrice',
                                                                   style:
                                                                       TextStyle(
                                                                     fontSize:
@@ -574,7 +576,7 @@ class DetailPage extends StatelessWidget {
                                                             : (item.promotionPrice ==
                                                                     null
                                                                 ? Text(
-                                                                    '\AED ${item.price}',
+                                                                    'AED ${item.price}',
                                                                     style:
                                                                         TextStyle(
                                                                       fontSize:
@@ -590,7 +592,7 @@ class DetailPage extends StatelessWidget {
                                                                             .start,
                                                                     children: [
                                                                       Text(
-                                                                        '\AED ${item.price}',
+                                                                        'AED ${item.price}',
                                                                         style:
                                                                             TextStyle(
                                                                           fontSize:
@@ -691,8 +693,8 @@ class DetailPage extends StatelessWidget {
                                                                   : Icons
                                                                       .shopping_cart_outlined,
                                                               color: isInCart
-                                                                  ? Color(
-                                                                      0xFFEB1C23)
+                                                                  ? AppColors
+                                                                      .primary
                                                                   : Colors.grey,
                                                               size: 20.sp,
                                                             ),
@@ -770,7 +772,7 @@ class DetailPage extends StatelessWidget {
                                                                       ),
                                                                     ),
                                                                     Text(
-                                                                      '${quantity}',
+                                                                      '$quantity',
                                                                       style:
                                                                           TextStyle(
                                                                         fontWeight:
@@ -846,7 +848,7 @@ class DetailPage extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Button(
-                          color: Color(0xFFEB1C23),
+                          color: AppColors.primary,
                           text: Text("View Cart ($cartItemCount)",
                               style: TextStyle(color: Colors.white)),
                           ontap: () {

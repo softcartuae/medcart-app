@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -21,23 +22,23 @@ class OtpField extends StatelessWidget {
   final TextEditingController otpController = TextEditingController();
   final WelcomeController languagecontroller = Get.put(WelcomeController());
 
-
   @override
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
-        backgroundColor:Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         appBar: AppBar(
           leading: IconButton(
             icon: Container(
               height: 22.h,
               width: 26.w,
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(30.r)),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30.r)),
               child: Center(
                 child: Icon(Icons.arrow_back_ios_rounded,
-                    color: Color(0xFFEB1C23), size: 20.sp),
+                    color: AppColors.primary, size: 20.sp),
               ),
             ),
             onPressed: () {
@@ -45,7 +46,7 @@ class OtpField extends StatelessWidget {
             },
           ),
           iconTheme: IconThemeData(color: Colors.white),
-          backgroundColor: Color(0xFFEB1C23),
+          backgroundColor: AppColors.primary,
         ),
         body: Center(
           child: Column(
@@ -73,7 +74,8 @@ class OtpField extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.only(
-                topRight: Radius.circular(30.r), topLeft: Radius.circular(30.r)),
+                topRight: Radius.circular(30.r),
+                topLeft: Radius.circular(30.r)),
             color: Colors.white,
           ),
           child: Column(
@@ -82,7 +84,8 @@ class OtpField extends StatelessWidget {
               Obx(() {
                 return Text(
                   '00:${otpTimerController.remainingTime.value} secs',
-                  style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+                  style:
+                      TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
                 );
               }),
               SizedBox(height: 20.h),
@@ -111,50 +114,48 @@ class OtpField extends StatelessWidget {
                 return Button(
                   text: signupController.isLoading.value
                       ? Text(
-                    'Verifying...', // Displaying text when OTP is being verified
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  )
+                          'Verifying...', // Displaying text when OTP is being verified
+                          style: TextStyle(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        )
                       : Text(
-                    languagecontroller.verifyText, // Display the original button text
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
+                          languagecontroller
+                              .verifyText, // Display the original button text
+                          style: TextStyle(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
                   size: Size(280.w, 46.h),
                   color: signupController.isLoading.value
                       ? Colors.grey // Button color when verifying
-                      : Color(0xFFEB1C23), // Normal button color
+                      : AppColors.primary, // Normal button color
                   ontap: signupController.isLoading.value
                       ? null // Disable button when verifying
                       : () {
-                    signupController.verifyOtpAndRegister(); // Trigger OTP verification
-                  },
+                          signupController
+                              .verifyOtpAndRegister(); // Trigger OTP verification
+                        },
                 );
               }),
-
-
-
-
               SizedBox(height: 20.h),
               Obx(() {
                 return TextButton(
                   onPressed: otpTimerController.isTimerRunning.value
                       ? null
                       : () {
-                    signupController.sendOtp();
-                    otpTimerController.startTimer();
-                  },
+                          signupController.sendOtp();
+                          otpTimerController.startTimer();
+                        },
                   child: Text(
                     languagecontroller.resendOTPText,
                     style: TextStyle(
                       fontSize: 16.sp,
-                      color: Color(0xFFEB1C23),
+                      color: AppColors.primary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -167,5 +168,3 @@ class OtpField extends StatelessWidget {
     );
   }
 }
-
-

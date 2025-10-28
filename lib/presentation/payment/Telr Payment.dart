@@ -149,7 +149,7 @@
 //             TextField(
 //               controller: _amount,
 //               textAlign: TextAlign.center,
-//               style: TextStyle(fontSize: 13, color: Colors.red),
+//               style: TextStyle(fontSize: 13, color: AppColors.primary),
 //               decoration: InputDecoration(
 //                 hintText: "Enter Amount",
 //                 errorStyle: TextStyle(fontSize: 10),

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,11 +21,12 @@ class SkipPage extends StatelessWidget {
     final TextEditingController addressController = TextEditingController();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // await controller.getCurrentLocation();
-      mapController.move(controller.currentLocation.value, 13.0); // Move map to current location
+      mapController.move(controller.currentLocation.value,
+          13.0); // Move map to current location
     });
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFFEB1C23),
+        backgroundColor: AppColors.primary,
         leading: IconButton(
           icon: Container(
               height: 22.h,
@@ -34,10 +36,10 @@ class SkipPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30.r)),
               child: Center(
                   child: Icon(
-                    Icons.arrow_back_ios_rounded,
-                    color: Color(0xFFEB1C23),
-                    size: 20.sp,
-                  ))),
+                Icons.arrow_back_ios_rounded,
+                color: AppColors.primary,
+                size: 20.sp,
+              ))),
           onPressed: () {
             Get.back();
           },
@@ -67,12 +69,15 @@ class SkipPage extends StatelessWidget {
                   controller: controller.addressController,
                   maxLines: 3,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.location_on, color: Color(0xFFEB1C23)),
+                    prefixIcon:
+                        const Icon(Icons.location_on, color: AppColors.primary),
                     labelText: 'Address',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: Color(0xFFEB1C23), width: 2),
+                      borderSide:
+                          const BorderSide(color: AppColors.primary, width: 2),
                     ),
                     hintText: 'Enter your full address here',
                   ),
@@ -80,15 +85,20 @@ class SkipPage extends StatelessWidget {
               ),
               SizedBox(height: 20), // Add space between the text fields
               Obx(() => controller.isLoading.value
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xFFEB1C23)))
+                  ? const Center(
+                      child:
+                          CircularProgressIndicator(color: AppColors.primary))
                   : Button(
-                color: Color(0xFFEB1C23),
-                ontap: () async {
-                  await controller.fetchCoordinates(controller.addressController.text);
-                  mapController.move(controller.currentLocation.value, 15.0);
-                },
-                text: Text('Search Address', style: TextStyle(color: Colors.white)),
-              )),
+                      color: AppColors.primary,
+                      ontap: () async {
+                        await controller.fetchCoordinates(
+                            controller.addressController.text);
+                        mapController.move(
+                            controller.currentLocation.value, 15.0);
+                      },
+                      text: Text('Search Address',
+                          style: TextStyle(color: Colors.white)),
+                    )),
               SizedBox(height: 10.h),
               SizedBox(
                 height: 200.h,
@@ -96,7 +106,8 @@ class SkipPage extends StatelessWidget {
                   return FlutterMap(
                     mapController: mapController,
                     options: MapOptions(
-                      initialCenter: controller.currentLocation.value, // Use initialCenter
+                      initialCenter:
+                          controller.currentLocation.value, // Use initialCenter
                       initialZoom: 15,
                       onTap: (tapPosition, point) async {
                         controller.currentLocation.value = point;
@@ -105,7 +116,8 @@ class SkipPage extends StatelessWidget {
                     ),
                     children: [
                       TileLayer(
-                        urlTemplate: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                        urlTemplate:
+                            'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
                         subdomains: ['0', '1', '2', '3'],
                       ),
                       CurrentLocationLayer(),
@@ -115,10 +127,10 @@ class SkipPage extends StatelessWidget {
                             point: controller.currentLocation.value,
                             width: 40.w,
                             height: 40.h,
-                            child:  Icon(
+                            child: Icon(
                               Icons.location_pin,
                               size: 40,
-                              color: Colors.red,
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -132,35 +144,41 @@ class SkipPage extends StatelessWidget {
                 print(controller.currentLocation.value.longitude);
                 return Text(
                   'Latitude: ${controller.currentLocation.value.latitude}, '
-                      'Longitude: ${controller.currentLocation.value.longitude}',
+                  'Longitude: ${controller.currentLocation.value.longitude}',
                   style: TextStyle(fontSize: 10.sp, color: Colors.black),
                 );
               }),
-              SizedBox(height: 10.h,),
+              SizedBox(
+                height: 10.h,
+              ),
               SizedBox(height: 20),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
                   controller: controller.numberController,
-                  keyboardType:TextInputType.numberWithOptions() ,
+                  keyboardType: TextInputType.numberWithOptions(),
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.phone, color: Color(0xFFEB1C23)),
+                    prefixIcon:
+                        const Icon(Icons.phone, color: AppColors.primary),
                     labelText: 'Phone number',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: Color(0xFFEB1C23), width: 2),
+                      borderSide:
+                          const BorderSide(color: AppColors.primary, width: 2),
                     ),
                     hintText: 'Enter your full number here',
                   ),
                 ),
               ),
               Button(
-                color: Color(0xFFEB1C23),
+                color: AppColors.primary,
                 ontap: () async {
                   controller.postAddress(context);
                 },
-                text: Text('Submit Address', style: TextStyle(color: Colors.white)),
+                text: Text('Submit Address',
+                    style: TextStyle(color: Colors.white)),
               ),
             ],
           ),

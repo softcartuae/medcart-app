@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:armaan_mini_market/presentation/Delivery%20Time%20Slots/PaymentSection/payment_controller.dart';
@@ -53,7 +54,7 @@ class PaymentSection extends StatelessWidget {
                     height: 40.h,
                     decoration: BoxDecoration(
                       color: paymentMethodController.selectedIndex.value == 0
-                          ? Color(0xFFEB1C23)
+                          ? AppColors.primary
                           : Colors.white,
                       border: Border.all(
                           color:
@@ -100,7 +101,7 @@ class PaymentSection extends StatelessWidget {
                     height: 40.h,
                     decoration: BoxDecoration(
                       color: paymentMethodController.selectedIndex.value == 1
-                          ? Color(0xFFEB1C23)
+                          ? AppColors.primary
                           : Colors.white,
                       border: Border.all(
                           color:
@@ -148,7 +149,7 @@ class PaymentSection extends StatelessWidget {
                     height: 40.h,
                     decoration: BoxDecoration(
                       color: paymentMethodController.selectedIndex.value == 2
-                          ? Color(0xFFEB1C23)
+                          ? AppColors.primary
                           : Colors.white,
                       border: Border.all(
                           color:
@@ -219,7 +220,7 @@ class PaymentSection extends StatelessWidget {
                             paymentMethodController.toggleCheckbox(index);
                           },
                           activeColor: Colors.transparent,
-                          checkColor: Color(0xFFEB1C23),
+                          checkColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.r)),
                           side: MaterialStateBorderSide.resolveWith(
@@ -243,7 +244,7 @@ class PaymentSection extends StatelessWidget {
           children: [
             Button(
               size: Size(80.w, 44.h),
-              color: Color(0xFFEB1C23),
+              color: AppColors.primary,
               text: Text(languagecontroller.prevText,
                   style: TextStyle(color: Colors.white)),
               ontap: () {
@@ -253,7 +254,7 @@ class PaymentSection extends StatelessWidget {
             SizedBox(width: 18.w),
             Button(
               size: Size(100.w, 44.h),
-              color: Color(0xFFEB1C23),
+              color: AppColors.primary,
               text: Text(languagecontroller.confirmText,
                   style: TextStyle(color: Colors.white)),
               ontap: () async {

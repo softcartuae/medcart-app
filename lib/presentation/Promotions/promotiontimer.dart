@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -50,9 +51,9 @@ class _PromotionTimerState extends State<PromotionTimer> {
   @override
   Widget build(BuildContext context) {
     if (_remainingTime.isNegative) {
-      return Text(
+      return const Text(
         'Expired',
-        style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
       );
     }
 

@@ -51,7 +51,7 @@
 //             child: Center(
 //               child: Icon(
 //                 Icons.arrow_back_ios_rounded,
-//                 color: Color(0xFFEB1C23),
+//                 color: AppColors.primary,
 //                 size: 20.sp,
 //               ),
 //             ),
@@ -60,7 +60,7 @@
 //             Get.back();
 //           },
 //         ),
-//         backgroundColor: Color(0xFFEB1C23),
+//         backgroundColor: AppColors.primary,
 //         title: Text(
 //           '#7584639248',
 //           style: TextStyle(color: Colors.white),
@@ -166,7 +166,7 @@
 //                             Center(
 //                               child: Button(
 //                                 size: Size(280.w, 34.h),
-//                                 color: Color(0xFFEB1C23),
+//                                 color: AppColors.primary,
 //                                 text: Text(
 //                                   'REPLACE THE PRODUCT',
 //                                   style: TextStyle(color: Colors.white),
@@ -233,7 +233,7 @@
 //                                 Text(
 //                                   'Qty: ${item['quantity']}',
 //                                   style: TextStyle(
-//                                     color: Colors.red,
+//                                     color: AppColors.primary,
 //                                     fontWeight: FontWeight.bold,
 //                                     fontSize: 14.sp,
 //                                   ),
@@ -257,7 +257,7 @@
 //                   width: 220.w,
 //                   height: 50.h,
 //                   decoration: BoxDecoration(
-//                     color: Color(0xFFEB1C23),
+//                     color: AppColors.primary,
 //                     borderRadius: BorderRadius.circular(18.r),
 //                   ),
 //                   alignment: Alignment.center,

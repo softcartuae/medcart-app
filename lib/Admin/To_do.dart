@@ -48,7 +48,7 @@
 //                       padding: EdgeInsets.symmetric(vertical: 10),
 //                       child: ListTile(
 //                         contentPadding: EdgeInsets.all(16),
-//                         tileColor: Color(0xFFEB1C23),
+//                         tileColor: AppColors.primary,
 //                         shape: RoundedRectangleBorder(
 //                           borderRadius: BorderRadius.circular(12),
 //                         ),

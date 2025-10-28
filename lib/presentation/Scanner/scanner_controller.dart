@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -66,7 +67,7 @@ class ScannerController extends GetxController {
               'Error',
               'No product found with this barcode',
               snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.primary,
               colorText: Colors.white,
             );
           }
@@ -75,7 +76,7 @@ class ScannerController extends GetxController {
             'Error',
             'Failed to fetch product details: ${e.toString()}',
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
           );
         } finally {
@@ -84,9 +85,6 @@ class ScannerController extends GetxController {
       }
     }
   }
-
-
-
 
   Future<ProductResponse?> fetchProductDetails(String barcode) async {
     isLoading.value = true;
@@ -113,7 +111,7 @@ class ScannerController extends GetxController {
         //   'Error',
         //   'Failed to fetch product details. Status Code: ${response.statusCode}',
         //   snackPosition: SnackPosition.BOTTOM,
-        //   backgroundColor: Colors.red,
+        //   backgroundColor: AppColors.primary,
         //   colorText: Colors.white,
         // );
         return null; // Return null on failure
@@ -123,7 +121,7 @@ class ScannerController extends GetxController {
       //   'Error',
       //   'An error occurred: $e',
       //   snackPosition: SnackPosition.BOTTOM,
-      //   backgroundColor: Colors.red,
+      //   backgroundColor: AppColors.primary,
       //   colorText: Colors.white,
       // );
       return null;

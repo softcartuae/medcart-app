@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -30,10 +31,10 @@ class DeliveryTimeController extends GetxController {
   }
 
   String get today => getFormattedDate(DateTime.now());
-  String get tomorrow => getFormattedDate(DateTime.now().add(Duration(days: 1)));
+  String get tomorrow =>
+      getFormattedDate(DateTime.now().add(Duration(days: 1)));
 
   final CartController cartController = Get.put(CartController());
-
 
   void updateSelectedIndex(int index) {
     selectedIndex.value = index;
@@ -46,11 +47,14 @@ class DeliveryTimeController extends GetxController {
       selectedTime.value = now;
 
       // Calculate the time range (e.g., 10 AM - 11 AM)
-      final TimeOfDay endTime = TimeOfDay(hour: now.hour + 1, minute: now.minute);
-      selectedTimeSlot.value = '${now.format(Get.context!)} - ${endTime.format(Get.context!)}';
+      final TimeOfDay endTime =
+          TimeOfDay(hour: now.hour + 1, minute: now.minute);
+      selectedTimeSlot.value =
+          '${now.format(Get.context!)} - ${endTime.format(Get.context!)}';
 
       // Update dateTimeText to show current date and time
-      dateTimeText.value = '${getFormattedDate(selectedDate.value!)} ${now.format(Get.context!)} - ${endTime.format(Get.context!)}';
+      dateTimeText.value =
+          '${getFormattedDate(selectedDate.value!)} ${now.format(Get.context!)} - ${endTime.format(Get.context!)}';
     } else {
       // Reset for "Schedule"
       selectedDate.value = null;
@@ -59,7 +63,6 @@ class DeliveryTimeController extends GetxController {
       dateTimeText.value = '';
     }
   }
-
 
   Future<void> selectDateTime(BuildContext context) async {
     final DateTime now = DateTime.now();
@@ -99,8 +102,10 @@ class DeliveryTimeController extends GetxController {
           ? TimeOfDay(hour: 23, minute: 59)
           : TimeOfDay(hour: startTime.hour + 1, minute: startTime.minute);
 
-      final String timeRange = '${startTime.format(context)} - ${endTime.format(context)}';
-      dateTimeText.value = '${getFormattedDate(selectedDate.value!)} $timeRange';
+      final String timeRange =
+          '${startTime.format(context)} - ${endTime.format(context)}';
+      dateTimeText.value =
+          '${getFormattedDate(selectedDate.value!)} $timeRange';
     } else if (selectedDate.value != null) {
       dateTimeText.value = '${getFormattedDate(selectedDate.value!)}';
     } else if (selectedTime.value != null) {
@@ -108,7 +113,8 @@ class DeliveryTimeController extends GetxController {
       final TimeOfDay endTime = startTime.hour == 23
           ? TimeOfDay(hour: 23, minute: 59)
           : TimeOfDay(hour: startTime.hour + 1, minute: startTime.minute);
-      dateTimeText.value = '${startTime.format(context)} - ${endTime.format(context)}';
+      dateTimeText.value =
+          '${startTime.format(context)} - ${endTime.format(context)}';
     } else {
       dateTimeText.value = '';
     }
@@ -122,8 +128,10 @@ class DeliveryTimeController extends GetxController {
     if (selectedIndex.value == 0) {
       selectedDate.value = DateTime.now();
       final TimeOfDay now = TimeOfDay.now();
-      final TimeOfDay endTime = TimeOfDay(hour: now.hour + 1, minute: now.minute);
-      selectedTimeSlot.value = '${now.format(context)} - ${endTime.format(context)}';
+      final TimeOfDay endTime =
+          TimeOfDay(hour: now.hour + 1, minute: now.minute);
+      selectedTimeSlot.value =
+          '${now.format(context)} - ${endTime.format(context)}';
       selectedDay.value = 'Delivery Now';
       print('SUCCESS: Selected delivery day: ${selectedDay.value}');
       print('SUCCESS: Selected time: ${selectedTimeSlot.value}');
@@ -132,8 +140,10 @@ class DeliveryTimeController extends GetxController {
       // For "Schedule", ensure both date and time are selected
       if (selectedDate.value != null && selectedTime.value != null) {
         final TimeOfDay startTime = selectedTime.value!;
-        final TimeOfDay endTime = TimeOfDay(hour: startTime.hour + 1, minute: startTime.minute);
-        selectedTimeSlot.value = '${startTime.format(context)} - ${endTime.format(context)}';
+        final TimeOfDay endTime =
+            TimeOfDay(hour: startTime.hour + 1, minute: startTime.minute);
+        selectedTimeSlot.value =
+            '${startTime.format(context)} - ${endTime.format(context)}';
         selectedDay.value = 'Schedule';
 
         print('SUCCESS: Selected delivery day: ${selectedDay.value}');
@@ -146,7 +156,7 @@ class DeliveryTimeController extends GetxController {
           'Error',
           'Please select both a date and a time slot',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
       }
