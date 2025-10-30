@@ -27,7 +27,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Get.lazyPut(() => ProductsController());
   await Firebase.initializeApp(
-      options: FirebaseOptions(
+      options: const FirebaseOptions(
     apiKey: "AIzaSyCz-cOyLCXi6EcdJT9ZVKSO3IBOUnz8LqU",
     appId: "1:923637485364:android:65ee82c180a36893045f61",
     messagingSenderId: "923637485364",

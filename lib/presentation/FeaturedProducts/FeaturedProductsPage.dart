@@ -112,7 +112,8 @@ class FeaturedProductController extends GetxController {
         Get.snackbar('Error', 'Failed to load data');
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong:');
+      // Get.snackbar('Error', 'Something went wrong:');
+      print("Error fetching featured products: $e");
     } finally {
       isLoading(false);
     }

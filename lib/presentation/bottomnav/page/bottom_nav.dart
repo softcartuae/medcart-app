@@ -231,7 +231,7 @@ class CustomBottomNavBar extends StatelessWidget {
     return Container(
       height: 34.h,
       width: 40.w,
-      padding: EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
         color: isSelected ? AppColors.primary : Colors.transparent,
         borderRadius: BorderRadius.circular(20.r),

@@ -46,7 +46,8 @@ class FeaturedInnerController extends GetxController {
         Get.snackbar("Error", "Failed to fetch brand products");
       }
     } catch (e) {
-      Get.snackbar("Error", "Something went wrong");
+      // Get.snackbar("Error", "Something went wrong");
+      print("Error fetching featured products: $e");
     } finally {
       isLoading.value = false;
     }

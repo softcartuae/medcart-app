@@ -45,7 +45,8 @@ class DiscountInnerController extends GetxController {
         Get.snackbar("Error", "Failed to fetch brand products");
       }
     } catch (e) {
-      Get.snackbar("Error", "Something went wrong");
+      // Get.snackbar("Error", "Something went wrong");
+      print("Error fetching discount products: $e");
     } finally {
       isLoading.value = false;
     }

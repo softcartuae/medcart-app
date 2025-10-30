@@ -166,7 +166,8 @@ class DiscountProductController extends GetxController {
         Get.snackbar('Error', 'Failed to load discount products');
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong: $e');
+      // Get.snackbar('Error', 'Something went wrong: $e');
+      print("Error fetching discount products: $e");
     } finally {
       isLoading(false);
     }

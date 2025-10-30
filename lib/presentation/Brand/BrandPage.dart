@@ -125,7 +125,8 @@ class BrandProductController extends GetxController {
         Get.snackbar('Error', 'Failed to load data');
       }
     } catch (e) {
-      Get.snackbar('Error', 'Something went wrong: $e');
+      // Get.snackbar('Error', 'Something went wrong: $e');
+      print("Error fetching discount products: $e");
     } finally {
       isLoading(false);
     }
