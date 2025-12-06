@@ -1,3 +1,6 @@
+// ignore: file_names
+import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
+
 class ProductResponse {
   bool success;
   ProductData data;
@@ -47,17 +50,20 @@ class ProductData {
       shopId: json['shop_id'] ?? 0,
       productId: json['product_id'] ?? 0,
       price: json['price']?.toString() ?? '',
-      popular: json['popular'] is int ? json['popular'] : (json['popular'] is String ? int.tryParse(json['popular']) : null), // Convert to String
+      popular: json['popular'] is int
+          ? json['popular']
+          : (json['popular'] is String
+              ? int.tryParse(json['popular'])
+              : null), // Convert to String
       discount: json['discount']?.toString(),
       discountType: json['discount_type'],
       discountValue: json['discount_value']?.toString(),
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
       promotionPrice: json['promotion_price']?.toString(), // Convert to String
-      product: Product.fromJson(json['product']),
+      product: Product.fromJson(json),
     );
   }
-
 }
 
 class Product {
@@ -75,7 +81,7 @@ class Product {
   String createdAt;
   String updatedAt;
   Category category;
-
+  final List<VariantValue> variantValues;
   Product({
     required this.id,
     required this.type,
@@ -91,25 +97,36 @@ class Product {
     required this.createdAt,
     required this.updatedAt,
     required this.category,
+    required this.variantValues,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
+    List<VariantValue> variantList = [];
+
+    if (json["variant_values"] != null &&
+        json["variant_values"] is List &&
+        (json["variant_values"] as List).isNotEmpty) {
+      variantList = (json["variant_values"] as List)
+          .map((v) => VariantValue.fromJson(v))
+          .toList();
+    }
+
     return Product(
-      id: json['id'] ?? 0,
-      type: json['type'] ?? '',
-      name: json['name'] ?? '',
-      barcode: json['barcode'] ?? '',
-      packaging: json['packaging'] ?? '',
-      categoryId: json['category_id'] ?? 0,
-      subcategoryId: json['subcategory_id']?.toString(), // Convert to String
-      description: json['description'],
-      image: json['image'] ?? '',
-      price: json['price']?.toString() ?? '', // Convert to String
-      status: json['status'] ?? 0,
-      createdAt: json['created_at'] ?? '',
-      updatedAt: json['updated_at'] ?? '',
-      category: Category.fromJson(json['category']),
-    );
+        id: json['id'] ?? 0,
+        type: json['type'] ?? '',
+        name: json['name'] ?? '',
+        barcode: json['barcode'] ?? '',
+        packaging: json['packaging'] ?? '',
+        categoryId: json['category_id'] ?? 0,
+        subcategoryId: json['subcategory_id']?.toString(), // Convert to String
+        description: json['description'],
+        image: json['image'] ?? '',
+        price: json['price']?.toString() ?? '', // Convert to String
+        status: json['status'] ?? 0,
+        createdAt: json['created_at'] ?? '',
+        updatedAt: json['updated_at'] ?? '',
+        category: Category.fromJson(json['category']),
+        variantValues: variantList);
   }
 }
 

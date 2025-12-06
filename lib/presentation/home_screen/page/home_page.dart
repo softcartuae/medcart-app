@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/widgets/app_bar/Appbar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -7,12 +8,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:armaan_mini_market/presentation/Categories/categories_page.dart';
 import 'package:armaan_mini_market/presentation/Categories/laundry_categories.dart';
-import 'package:armaan_mini_market/presentation/Most%20Popular/most_popular_page.dart';
 import 'package:armaan_mini_market/presentation/Scanner/scanner_page.dart';
 import 'package:armaan_mini_market/widgets/carousel/cus_carousel.dart';
 import 'package:get/get.dart';
 import '../../../data/apiClient/api.dart';
-import '../../../widgets/app_bar/appbar.dart';
 import '../../../widgets/drawer/cus_drawer.dart';
 import '../../AJ.dart';
 import '../../Brand/BrandPage.dart';
@@ -54,12 +53,7 @@ class HomePage extends StatelessWidget {
             return const Center(
                 child: CircularProgressIndicator(color: AppColors.primary));
           }
-          // if (controller.promotionsList.isEmpty) {
-          //   // Handle case when promotions list is empty
-          //   return Center(
-          //     child: Text('No promotions available'),
-          //   );
-          // };
+      
           return RefreshIndicator(
             color: AppColors.primary,
             backgroundColor: Colors.white,

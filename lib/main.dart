@@ -1,3 +1,5 @@
+import 'package:armaan_mini_market/routes/App_Pages.dart';
+import 'package:armaan_mini_market/routes/App_Routes.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -9,15 +11,9 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:armaan_mini_market/presentation/Language%20Selection/TranslationService.dart';
 import 'package:armaan_mini_market/presentation/Products/products_controller.dart';
-import 'package:armaan_mini_market/presentation/Skip/Skip.dart';
-import 'package:armaan_mini_market/presentation/ggg.dart';
-import 'package:armaan_mini_market/routes/app_pages.dart';
-import 'package:armaan_mini_market/routes/app_routes.dart';
-import 'package:armaan_mini_market/tlr.dart';
-import 'package:armaan_mini_market/tstts.dart';
-import 'Promotion_Single/Promotion_Single.dart';
+
+
 import 'firebase.dart';
-import 'kkk.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {

@@ -46,7 +46,7 @@ class DetailPage extends StatelessWidget {
       future: _fetchSubcategories(), // Fetch subcategories here
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         } else if (snapshot.hasError) {
           return Center(child: Text("Error: ${snapshot.error}"));
         } else {
@@ -82,10 +82,10 @@ class DetailPage extends StatelessWidget {
                             .popUntil((route) => route.isFirst);
                       },
                     ),
-                    iconTheme: IconThemeData(color: Colors.white),
+                    iconTheme: const IconThemeData(color: Colors.white),
                     title: Text(
                       categoryName,
-                      style: TextStyle(color: Colors.white),
+                      style: const TextStyle(color: Colors.white),
                     ),
                     backgroundColor: AppColors.primary,
                     bottom: hasSubcategories // Conditionally show TabBar
@@ -108,7 +108,7 @@ class DetailPage extends StatelessWidget {
                             indicatorColor: Colors
                                 .white, // Optional: color of the selection indicator
                             tabs: [
-                              Tab(text: "All"),
+                              const Tab(text: "All"),
                               ...subcategories
                                   .map((subcategory) => Tab(
                                         text: subcategory.name,
@@ -128,18 +128,19 @@ class DetailPage extends StatelessWidget {
                         builder: (context, snapshot) {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
-                            return Center(child: CircularProgressIndicator());
+                            return const Center(
+                                child: CircularProgressIndicator());
                           } else if (snapshot.hasError) {
                             return Center(
                                 child: Text("Error: ${snapshot.error}"));
                           } else {
                             return Obx(() {
                               if (productController.isLoading.value) {
-                                return Center(
+                                return const Center(
                                     child: CircularProgressIndicator());
                               } else if (productController
                                   .productItems.isEmpty) {
-                                return Center(
+                                return const Center(
                                     child: Text("No products found."));
                               } else {
                                 return GridView.builder(
@@ -216,7 +217,7 @@ class DetailPage extends StatelessWidget {
                                             color: Colors.white,
                                             borderRadius:
                                                 BorderRadius.circular(15.r),
-                                            boxShadow: [
+                                            boxShadow: const [
                                               BoxShadow(
                                                 color: Colors.black26,
                                                 blurRadius: 4.0,
@@ -262,7 +263,8 @@ class DetailPage extends StatelessWidget {
                                                                   size: 20.sp,
                                                                 ),
                                                               )
-                                                            : SizedBox.shrink(),
+                                                            : const SizedBox
+                                                                .shrink(),
                                                         if (GetStorage().read(
                                                                 'access_token') !=
                                                             null)
@@ -323,10 +325,9 @@ class DetailPage extends StatelessWidget {
                                                                   .contain,
                                                               height: 100.h,
                                                               width: 100.w,
-                                                              placeholder:
-                                                                  (context,
-                                                                          url) =>
-                                                                      Center(
+                                                              placeholder: (context,
+                                                                      url) =>
+                                                                  const Center(
                                                                 child:
                                                                     CircularProgressIndicator(),
                                                               ),
@@ -477,7 +478,7 @@ class DetailPage extends StatelessWidget {
                                                                           child:
                                                                               AnimatedContainer(
                                                                             duration:
-                                                                                Duration(milliseconds: 300),
+                                                                                const Duration(milliseconds: 300),
                                                                             width:
                                                                                 30.w,
                                                                             height:
@@ -492,12 +493,12 @@ class DetailPage extends StatelessWidget {
                                                                                 Align(
                                                                               alignment: isSelected ? Alignment.centerRight : Alignment.centerLeft,
                                                                               child: Padding(
-                                                                                padding: EdgeInsets.all(2),
+                                                                                padding: const EdgeInsets.all(2),
                                                                                 child: AnimatedContainer(
-                                                                                  duration: Duration(milliseconds: 300),
+                                                                                  duration: const Duration(milliseconds: 300),
                                                                                   width: 11.w,
                                                                                   height: 10.h,
-                                                                                  decoration: BoxDecoration(
+                                                                                  decoration: const BoxDecoration(
                                                                                     shape: BoxShape.circle,
                                                                                     color: Colors.white,
                                                                                   ),
@@ -544,7 +545,7 @@ class DetailPage extends StatelessWidget {
                                                             ),
                                                           ),
                                                         )
-                                                      : SizedBox.shrink(),
+                                                      : const SizedBox.shrink(),
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.all(
@@ -741,7 +742,7 @@ class DetailPage extends StatelessWidget {
                                                                       ),
                                                                       child:
                                                                           IconButton(
-                                                                        icon: Icon(
+                                                                        icon: const Icon(
                                                                             Icons.remove),
                                                                         onPressed:
                                                                             () {
@@ -815,9 +816,10 @@ class DetailPage extends StatelessWidget {
                                                                 ),
                                                               ),
                                                             )
-                                                          : SizedBox.shrink();
+                                                          : const SizedBox
+                                                              .shrink();
                                                     })
-                                                  : SizedBox(),
+                                                  : const SizedBox(),
                                             ],
                                           ),
                                         ),
@@ -850,7 +852,7 @@ class DetailPage extends StatelessWidget {
                         child: Button(
                           color: AppColors.primary,
                           text: Text("View Cart ($cartItemCount)",
-                              style: TextStyle(color: Colors.white)),
+                              style: const TextStyle(color: Colors.white)),
                           ontap: () {
                             bottomNavController.updateIndex(4);
                           },

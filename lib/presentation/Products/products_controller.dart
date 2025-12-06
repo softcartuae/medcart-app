@@ -19,12 +19,14 @@ class ProductsController extends GetxController {
     super.onInit();
   }
 
-  Future<List<Models>> fetchProducts(int categoryId, {int? subcategoryId}) async {
+  Future<List<Models>> fetchProducts(int categoryId,
+      {int? subcategoryId}) async {
     final type = Box.read('selectedButton');
     try {
       isLoading.value = true;
       if (subcategoryId == null) {
-        productItems.value = await apiService.fetchCategoryProducts(categoryId, type);
+        productItems.value =
+            await apiService.fetchCategoryProducts(categoryId, type);
       } else {
         productItems.value = await apiService.fetchTabs(subcategoryId, type);
       }

@@ -7,9 +7,7 @@ import 'package:get/get_core/src/get_main.dart';
 import '../../data/apiClient/api.dart';
 import '../Language Selection/language_controller.dart';
 import '../home_screen/controller/home_controller.dart';
-import '../home_screen/models/categories_model.dart';
 import 'categories_detail.dart';
-import 'category_controller.dart';
 
 class SeeAllPage extends StatelessWidget {
   const SeeAllPage({super.key});
@@ -77,7 +75,7 @@ class SeeAllPage extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(
-                        height: 144.h,
+                        height: 135.h,
                         width: 140.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -115,7 +113,7 @@ class SeeAllPage extends StatelessWidget {
                             ),
                             const Spacer(),
                             Container(
-                              height: 26.h,
+                              height: 20.h,
                               decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   borderRadius: BorderRadius.only(

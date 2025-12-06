@@ -42,8 +42,8 @@ class CategoriesPage extends StatelessWidget {
                   ),
                 ),
                 onTap: () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => SeeAllPage()));
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SeeAllPage()));
                 },
               ),
             ],
@@ -56,7 +56,7 @@ class CategoriesPage extends StatelessWidget {
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 10.w,
@@ -71,7 +71,7 @@ class CategoriesPage extends StatelessWidget {
                     child: Column(
                       children: [
                         Padding(
-                          padding: EdgeInsets.all(8.0),
+                          padding: const EdgeInsets.all(8.0),
                           child: Container(
                             height: 80.h,
                             decoration: BoxDecoration(
@@ -92,18 +92,14 @@ class CategoriesPage extends StatelessWidget {
                 },
               );
             } else if (snapshot.hasError) {
-              return Center(child: Text("Error loading categories."));
-            }
-            // else if (categoryController.categories.isEmpty || categoryController.categories.every((category) => category.type != 'grocery')) {
-            //   return Center(child: Text("No grocery items found"));
-            // }
-            else {
+              return const Center(child: Text("Error loading categories."));
+            } else {
               final limitedCategories =
                   categoryController.categories.take(12).toList();
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
                   crossAxisSpacing: 12.w,
@@ -129,8 +125,8 @@ class CategoriesPage extends StatelessWidget {
                     child: Column(
                       children: [
                         Container(
-                          height: 70.h,
-                          decoration: BoxDecoration(
+                          height: 60.h,
+                          decoration: const BoxDecoration(
                             color: Colors.white,
                             // image: DecorationImage(
                             //   image: NetworkImage(

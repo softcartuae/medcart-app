@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:armaan_mini_market/helper/helper_class.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,10 +18,23 @@ import 'ProductDetail_controller.dart'; // Make sure to include GetX for navigat
 class ProductDetail extends StatelessWidget {
   final int productId;
 
-  const ProductDetail({
-    Key? key,
+  ProductDetail({
+    super.key,
     required this.productId, // Accept dynamic productId
-  }) : super(key: key);
+  });
+
+  final List<Map<String, dynamic>> colors = [
+    {'name': 'White', 'hex': 0xFFFFFFFF, 'hasBorder': true},
+    {'name': 'Cream', 'hex': 0xFFF5F5DC, 'hasBorder': false},
+    {'name': 'Light Blue', 'hex': 0xFFADD8E6, 'hasBorder': false},
+  ];
+
+  final List<String> sizes = ['10g', '20g', '30g', '50g'];
+
+  final ValueNotifier<String> selectedColorNotifire = ValueNotifier("White");
+  final ValueNotifier<String> selectSizeNotifire = ValueNotifier("20g");
+  final ValueNotifier selectedVarient = ValueNotifier(null);
+
 
   @override
   Widget build(BuildContext context) {
@@ -53,9 +67,9 @@ class ProductDetail extends StatelessWidget {
               Navigator.pop(context);
             },
           ),
-          iconTheme: IconThemeData(color: Colors.white),
+          iconTheme: const IconThemeData(color: Colors.white),
           backgroundColor: AppColors.primary,
-          title: Text(
+          title: const Text(
             'Product',
             style: TextStyle(color: Colors.white),
           ),
@@ -68,22 +82,27 @@ class ProductDetail extends StatelessWidget {
               return const Center(child: CircularProgressIndicator());
             } else if (snapshot.hasError) {
               // Display the error message from the controller
-              return Center(child: Text("${controller.errorMessage.value}"));
+              return Center(child: Text(controller.errorMessage.value));
             } else if (snapshot.hasData) {
               final productData =
                   snapshot.data!.data; // Access ProductData object here
 
               // Check if the product data is null or empty
               if (productData == null || productData.product == null) {
-                return Center(child: Text("No data found"));
+                return const Center(child: Text("No data found"));
               }
 
               final product =
                   productData.product; // Now you can access the product object
               quantityMap.putIfAbsent(product.id, () => 0.obs);
+
+              final colorList = HelperClass.getColorsORSizeList(product, "color");
+              final sizeList = HelperClass.getColorsORSizeList(product, "size");
+
+
               return SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(16.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -135,6 +154,118 @@ class ProductDetail extends StatelessWidget {
                           fontSize: 14.sp,
                         ),
                       ),
+
+                      SizedBox(height: 8.h),
+                      Text(
+                        'Colors',
+                        style: TextStyle(
+                            fontSize: 14.sp, fontWeight: FontWeight.w700),
+                      ),
+
+                      SizedBox(height: 8.h),
+                      ValueListenableBuilder<String>(
+                        valueListenable: selectedColorNotifire,
+                        builder: (context, value, child) {
+                          return Row(
+                            children: colors.map((color) {
+                              final isSelected = value == color['name'];
+                              return GestureDetector(
+                                onTap: () {
+                                  selectedColorNotifire.value = color['name'];
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(right: 12),
+                                  width: 48,
+                                  height: 48,
+                                  decoration: BoxDecoration(
+                                    color: Color(color['hex']),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? const Color(0xFF10B981)
+                                          : (color['hasBorder']
+                                              ? const Color(0xFFE5E7EB)
+                                              : Colors.transparent),
+                                      width: isSelected ? 2 : 1,
+                                    ),
+                                    boxShadow: isSelected
+                                        ? [
+                                            BoxShadow(
+                                              color: const Color(0xFF10B981)
+                                                  .withOpacity(0.3),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ]
+                                        : null,
+                                  ),
+                                  child: isSelected
+                                      ? const Icon(
+                                          Icons.check,
+                                          color: Color(0xFF10B981),
+                                          size: 24,
+                                        )
+                                      : null,
+                                ),
+                              );
+                            }).toList(),
+                          );
+                        },
+                      ),
+                      SizedBox(height: 8.h),
+                      Text(
+                        'Size',
+                        style: TextStyle(
+                            fontSize: 14.sp, fontWeight: FontWeight.w700),
+                      ),
+                      SizedBox(height: 8.h),
+                      ValueListenableBuilder(
+                        valueListenable: selectSizeNotifire,
+                        builder: (context, value, child) {
+                          return Row(
+                            children: sizes.map((size) {
+                              final isSelected = value == size;
+                              return Expanded(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    selectSizeNotifire.value = size;
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 12),
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? const Color(0xFF10B981)
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: isSelected
+                                            ? const Color(0xFF10B981)
+                                            : const Color(0xFFE5E7EB),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        size,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: isSelected
+                                              ? Colors.white
+                                              : const Color(0xFF374151),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          );
+                        },
+                      ),
+                      SizedBox(height: 8.h),
                       SizedBox(height: 8.h),
                       Text(
                         'Price',
@@ -146,7 +277,7 @@ class ProductDetail extends StatelessWidget {
                         children: [
                           if (productData.promotionPrice == null)
                             Text(
-                              '${product.price} \AED ',
+                              '${product.price} AED ',
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w700,
@@ -165,7 +296,7 @@ class ProductDetail extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  ' ${productData.promotionPrice} \AED',
+                                  '${productData.promotionPrice} AED',
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w700,
@@ -298,12 +429,6 @@ class ProductDetail extends StatelessWidget {
                                         {},
                                       );
                                       quantityMap[product.id]!.value = 1;
-                                      // Get.snackbar(
-                                      //   'Added to Cart',
-                                      //   '${product.name} has been added to the cart.',
-                                      //   snackPosition: SnackPosition.BOTTOM,
-                                      //   colorText: Colors.black,
-                                      // );
                                     }
                                   },
                                 ),
@@ -313,14 +438,6 @@ class ProductDetail extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: 8.h),
-                      //  Text(
-                      //   "Description:",
-                      //   style: TextStyle(
-                      //     fontSize: 16.sp,
-                      //     fontWeight: FontWeight.bold,
-                      //   ),
-                      // ),
-                      //  SizedBox(height: 10.h),
                       Obx(() {
                         // Add an observable to toggle expanded state in the controller
                         final isExpanded =

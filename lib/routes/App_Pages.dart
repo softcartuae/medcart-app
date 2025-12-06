@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:armaan_mini_market/routes/App_Routes.dart';
 import 'package:get/get.dart';
 
 import '../presentation/Language Selection/language_selection.dart';
@@ -7,7 +8,6 @@ import '../presentation/bottomnav/page/bottom_nav.dart';
 import '../presentation/sign_in_screen/page/login_page.dart';
 import '../presentation/sign_up_screen/page/signup_page.dart';
 import '../presentation/splash_screen/models/splash_page.dart';
-import 'app_routes.dart';
 
 
 class AppPages {
