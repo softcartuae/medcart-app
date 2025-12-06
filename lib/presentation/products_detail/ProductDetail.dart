@@ -1,10 +1,9 @@
-import 'dart:convert';
+import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 import 'package:armaan_mini_market/helper/helper_class.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:armaan_mini_market/presentation/Cart/cart_page.dart';
 import 'package:armaan_mini_market/presentation/bottomnav/page/bottom_nav.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
@@ -23,18 +22,8 @@ class ProductDetail extends StatelessWidget {
     required this.productId, // Accept dynamic productId
   });
 
-  final List<Map<String, dynamic>> colors = [
-    {'name': 'White', 'hex': 0xFFFFFFFF, 'hasBorder': true},
-    {'name': 'Cream', 'hex': 0xFFF5F5DC, 'hasBorder': false},
-    {'name': 'Light Blue', 'hex': 0xFFADD8E6, 'hasBorder': false},
-  ];
-
-  final List<String> sizes = ['10g', '20g', '30g', '50g'];
-
-  final ValueNotifier<String> selectedColorNotifire = ValueNotifier("White");
-  final ValueNotifier<String> selectSizeNotifire = ValueNotifier("20g");
-  final ValueNotifier selectedVarient = ValueNotifier(null);
-
+  final selectedVariant = ValueNotifier<ProductVariant?>(null);
+  String priceToShow = "";
 
   @override
   Widget build(BuildContext context) {
@@ -96,9 +85,18 @@ class ProductDetail extends StatelessWidget {
                   productData.product; // Now you can access the product object
               quantityMap.putIfAbsent(product.id, () => 0.obs);
 
-              final colorList = HelperClass.getColorsORSizeList(product, "color");
-              final sizeList = HelperClass.getColorsORSizeList(product, "size");
+              final variants = product.variants
+                  .where(
+                    (element) => element.stock > 0,
+                  )
+                  .toList();
 
+              if (variants.isNotEmpty && selectedVariant.value == null) {
+                selectedVariant.value = variants.first;
+                priceToShow = variants.first.price.toString();
+              } else {
+                priceToShow = product.price;
+              }
 
               return SingleChildScrollView(
                 child: Padding(
@@ -156,108 +154,83 @@ class ProductDetail extends StatelessWidget {
                       ),
 
                       SizedBox(height: 8.h),
-                      Text(
-                        'Colors',
-                        style: TextStyle(
-                            fontSize: 14.sp, fontWeight: FontWeight.w700),
-                      ),
+                      ValueListenableBuilder<ProductVariant?>(
+                        valueListenable: selectedVariant,
+                        builder: (context, selected, _) {
+                          return Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: variants.map((variant) {
+                              final isSelected = selected?.id == variant.id;
+                              final color =
+                                  HelperClass.getVariantValue(variant, "Color");
+                              final size =
+                                  HelperClass.getVariantValue(variant, "Size");
 
-                      SizedBox(height: 8.h),
-                      ValueListenableBuilder<String>(
-                        valueListenable: selectedColorNotifire,
-                        builder: (context, value, child) {
-                          return Row(
-                            children: colors.map((color) {
-                              final isSelected = value == color['name'];
                               return GestureDetector(
-                                onTap: () {
-                                  selectedColorNotifire.value = color['name'];
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.only(right: 12),
-                                  width: 48,
-                                  height: 48,
+                                onTap: () => selectedVariant.value = variant,
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 14, vertical: 10),
                                   decoration: BoxDecoration(
-                                    color: Color(color['hex']),
-                                    shape: BoxShape.circle,
+                                    color: isSelected
+                                        ? const Color(0xFF10B981)
+                                        : Colors.white,
+                                    borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: isSelected
                                           ? const Color(0xFF10B981)
-                                          : (color['hasBorder']
-                                              ? const Color(0xFFE5E7EB)
-                                              : Colors.transparent),
-                                      width: isSelected ? 2 : 1,
+                                          : const Color(0xFFE0E0E0),
+                                      width: 1.3,
                                     ),
                                     boxShadow: isSelected
                                         ? [
                                             BoxShadow(
-                                              color: const Color(0xFF10B981)
-                                                  .withOpacity(0.3),
+                                              color: Colors.green
+                                                  .withOpacity(0.25),
                                               blurRadius: 8,
                                               offset: const Offset(0, 2),
-                                            ),
+                                            )
                                           ]
-                                        : null,
+                                        : [],
                                   ),
-                                  child: isSelected
-                                      ? const Icon(
-                                          Icons.check,
-                                          color: Color(0xFF10B981),
-                                          size: 24,
-                                        )
-                                      : null,
-                                ),
-                              );
-                            }).toList(),
-                          );
-                        },
-                      ),
-                      SizedBox(height: 8.h),
-                      Text(
-                        'Size',
-                        style: TextStyle(
-                            fontSize: 14.sp, fontWeight: FontWeight.w700),
-                      ),
-                      SizedBox(height: 8.h),
-                      ValueListenableBuilder(
-                        valueListenable: selectSizeNotifire,
-                        builder: (context, value, child) {
-                          return Row(
-                            children: sizes.map((size) {
-                              final isSelected = value == size;
-                              return Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    selectSizeNotifire.value = size;
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.only(right: 8),
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 12),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? const Color(0xFF10B981)
-                                          : Colors.white,
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                        color: isSelected
-                                            ? const Color(0xFF10B981)
-                                            : const Color(0xFFE5E7EB),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        size,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        color,
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                           color: isSelected
                                               ? Colors.white
-                                              : const Color(0xFF374151),
+                                              : Colors.black87,
                                         ),
                                       ),
-                                    ),
+                                      const SizedBox(height: 4),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 6, vertical: 3),
+                                        decoration: BoxDecoration(
+                                          color: isSelected
+                                              ? Colors.white.withOpacity(0.2)
+                                              : const Color(0xFFF3F4F6),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        child: Text(
+                                          size,
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                            color: isSelected
+                                                ? Colors.white
+                                                : Colors.black54,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );
@@ -266,7 +239,7 @@ class ProductDetail extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: 8.h),
-                      SizedBox(height: 8.h),
+
                       Text(
                         'Price',
                         style: TextStyle(
@@ -277,7 +250,7 @@ class ProductDetail extends StatelessWidget {
                         children: [
                           if (productData.promotionPrice == null)
                             Text(
-                              '${product.price} AED ',
+                              '$priceToShow AED ',
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w700,
@@ -288,7 +261,7 @@ class ProductDetail extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${product.price} \AED',
+                                  '$priceToShow AED',
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w700,
