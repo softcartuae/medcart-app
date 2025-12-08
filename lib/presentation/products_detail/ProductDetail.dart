@@ -23,7 +23,6 @@ class ProductDetail extends StatelessWidget {
   });
 
   final selectedVariant = ValueNotifier<ProductVariant?>(null);
-  String priceToShow = "";
 
   @override
   Widget build(BuildContext context) {
@@ -93,9 +92,6 @@ class ProductDetail extends StatelessWidget {
 
               if (variants.isNotEmpty && selectedVariant.value == null) {
                 selectedVariant.value = variants.first;
-                priceToShow = variants.first.price.toString();
-              } else {
-                priceToShow = product.price;
               }
 
               return SingleChildScrollView(
@@ -245,170 +241,182 @@ class ProductDetail extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 14.sp, fontWeight: FontWeight.w700),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          if (productData.promotionPrice == null)
-                            Text(
-                              '$priceToShow AED ',
-                              style: TextStyle(
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            )
-                          else
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
+                      ValueListenableBuilder(
+                        valueListenable: selectedVariant,
+                        builder: (context, value, child) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              if (productData.promotionPrice == null)
                                 Text(
-                                  '$priceToShow AED',
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w700,
-                                    decoration: TextDecoration.lineThrough,
-                                  ),
-                                ),
-                                Text(
-                                  '${productData.promotionPrice} AED',
+                                  '${value?.price ?? product.price} AED ',
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w700,
                                   ),
+                                )
+                              else
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${value?.price ?? product.price} AED ',
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w700,
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${productData.promotionPrice} AED',
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                          Obx(() {
-                            final quantity = quantityMap[product.id]!
-                                .value; // Use .value for RxInt
-                            final isInLocalCart =
-                                cartController.isInCart(productId);
-                            final isInServerCart = cartController
-                                .fetchedcartItems
-                                .any((fetchedItem) =>
-                                    fetchedItem['product_id'] == productId);
+                              Obx(() {
+                                final quantity = quantityMap[product.id]!
+                                    .value; // Use .value for RxInt
+                                final isInLocalCart =
+                                    cartController.isInCart(productId);
+                                final isInServerCart = cartController
+                                    .fetchedcartItems
+                                    .any((fetchedItem) =>
+                                        fetchedItem['product_id'] == productId);
 
-                            final isInCart = isInLocalCart || isInServerCart;
+                                final isInCart =
+                                    isInLocalCart || isInServerCart;
 
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                IconButton(
-                                  icon: Container(
-                                    height: 30.h,
-                                    width: 38.w,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey.shade100,
-                                      borderRadius: BorderRadius.circular(10.r),
-                                    ),
-                                    child: Icon(
-                                      Icons.remove,
-                                      color: (quantity > 0)
-                                          ? AppColors.primary
-                                          : Colors.grey,
-                                    ),
-                                  ),
-                                  onPressed: () {
-                                    if (quantity > 1) {
-                                      // Decrease quantity if it's greater than 1
-                                      cartController.updateQuantity(
-                                          product.id, -1);
-                                      quantityMap[product.id]!.value =
-                                          quantity - 1;
-                                    } else {
-                                      // If quantity is 1, remove the item from the cart
-                                      final productId = product.id;
-                                      if (isInCart) {
-                                        if (token != null) {
-                                          // For authenticated users, remove from the server cart
-                                          cartController
-                                              .removeItemFromCart(productId);
+                                return Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    IconButton(
+                                      icon: Container(
+                                        height: 30.h,
+                                        width: 38.w,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade100,
+                                          borderRadius:
+                                              BorderRadius.circular(10.r),
+                                        ),
+                                        child: Icon(
+                                          Icons.remove,
+                                          color: (quantity > 0)
+                                              ? AppColors.primary
+                                              : Colors.grey,
+                                        ),
+                                      ),
+                                      onPressed: () {
+                                        if (quantity > 1) {
+                                          // Decrease quantity if it's greater than 1
+                                          cartController.updateQuantity(
+                                              product.id, -1);
+                                          quantityMap[product.id]!.value =
+                                              quantity - 1;
                                         } else {
-                                          // For local cart, remove locally
-                                          cartController.removeFromCart(
-                                            product.name,
-                                            (product.price ?? 0).toString(),
-                                            product.image,
-                                            product.type,
-                                          );
+                                          // If quantity is 1, remove the item from the cart
+                                          final productId = product.id;
+                                          if (isInCart) {
+                                            if (token != null) {
+                                              // For authenticated users, remove from the server cart
+                                              cartController.removeItemFromCart(
+                                                  productId);
+                                            } else {
+                                              // For local cart, remove locally
+                                              cartController.removeFromCart(
+                                                product.name,
+                                                (product.price ?? 0).toString(),
+                                                product.image,
+                                                product.type,
+                                              );
+                                            }
+                                            quantityMap[product.id]!.value = 0;
+                                          } else {
+                                            Get.snackbar(
+                                              'Not in Cart',
+                                              'This item is not in the cart.',
+                                              snackPosition:
+                                                  SnackPosition.BOTTOM,
+                                              //backgroundColor: AppColors.primary.shade100,
+                                              colorText: Colors.black,
+                                            );
+                                          }
                                         }
-                                        quantityMap[product.id]!.value = 0;
-                                      } else {
-                                        Get.snackbar(
-                                          'Not in Cart',
-                                          'This item is not in the cart.',
-                                          snackPosition: SnackPosition.BOTTOM,
-                                          //backgroundColor: AppColors.primary.shade100,
-                                          colorText: Colors.black,
-                                        );
-                                      }
-                                    }
-                                  },
-                                ),
-                                Text(
-                                  '$quantity',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black,
-                                    fontSize: 14.sp,
-                                  ),
-                                ),
-                                IconButton(
-                                  icon: Container(
-                                    height: 30.h,
-                                    width: 38.w,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey.shade100,
-                                      borderRadius: BorderRadius.circular(10.r),
+                                      },
                                     ),
-                                    child: Icon(
-                                      Icons.add,
-                                      color: Colors.green.shade800,
+                                    Text(
+                                      '$quantity',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                        fontSize: 14.sp,
+                                      ),
                                     ),
-                                  ),
-                                  onPressed: () {
-                                    final quantity =
-                                        quantityMap[product.id]!.value;
-                                    final isInLocalCart =
-                                        cartController.isInCart(productId);
-                                    final isInServerCart = cartController
-                                        .fetchedcartItems
-                                        .any((fetchedItem) =>
-                                            fetchedItem['product_id'] ==
-                                            productId);
+                                    IconButton(
+                                      icon: Container(
+                                        height: 30.h,
+                                        width: 38.w,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade100,
+                                          borderRadius:
+                                              BorderRadius.circular(10.r),
+                                        ),
+                                        child: Icon(
+                                          Icons.add,
+                                          color: Colors.green.shade800,
+                                        ),
+                                      ),
+                                      onPressed: () {
+                                        final quantity =
+                                            quantityMap[product.id]!.value;
+                                        final isInLocalCart =
+                                            cartController.isInCart(productId);
+                                        final isInServerCart = cartController
+                                            .fetchedcartItems
+                                            .any((fetchedItem) =>
+                                                fetchedItem['product_id'] ==
+                                                productId);
 
-                                    final isInCart =
-                                        isInLocalCart || isInServerCart;
-                                    String priceToPost =
-                                        product.price.toString();
-                                    if (productData.promotionPrice != null) {
-                                      priceToPost = productData.promotionPrice
-                                          .toString(); // Use promotionPrice if it's not null
-                                    }
-                                    if (isInCart) {
-                                      // If the item is already in the cart, increase the quantity
-                                      cartController.updateQuantity(
-                                          product.id, 1);
-                                      quantityMap[product.id]!.value =
-                                          quantity + 1;
-                                    } else {
-                                      // If the item is not in the cart, add it
-                                      cartController.toggleCart(
-                                        null,
-                                        {}.toString(),
-                                        product.id,
-                                        product.name,
-                                        priceToPost,
-                                        product.image,
-                                        {},
-                                      );
-                                      quantityMap[product.id]!.value = 1;
-                                    }
-                                  },
-                                ),
-                              ],
-                            );
-                          }),
-                        ],
+                                        final isInCart =
+                                            isInLocalCart || isInServerCart;
+                                        String priceToPost =
+                                            product.price.toString();
+                                        if (productData.promotionPrice !=
+                                            null) {
+                                          priceToPost = productData
+                                              .promotionPrice
+                                              .toString(); // Use promotionPrice if it's not null
+                                        }
+                                        if (isInCart) {
+                                          // If the item is already in the cart, increase the quantity
+                                          cartController.updateQuantity(
+                                              product.id, 1);
+                                          quantityMap[product.id]!.value =
+                                              quantity + 1;
+                                        } else {
+                                          // If the item is not in the cart, add it
+                                          cartController.toggleCart(
+                                            null,
+                                            {}.toString(),
+                                            product.id,
+                                            product.name,
+                                            priceToPost,
+                                            product.image,
+                                            {},
+                                          );
+                                          quantityMap[product.id]!.value = 1;
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                );
+                              }),
+                            ],
+                          );
+                        },
                       ),
                       SizedBox(height: 8.h),
                       Obx(() {

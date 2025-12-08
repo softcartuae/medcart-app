@@ -49,7 +49,7 @@ android {
     buildTypes {
         release {
             // Use release signing if available, otherwise fall back to default debug signing
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
             minifyEnabled false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

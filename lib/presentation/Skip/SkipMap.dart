@@ -39,7 +39,7 @@ class Skipmap extends StatelessWidget {
             TileLayer(
               urlTemplate:
                   'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-              subdomains: ['0', '1', '2', '3'],
+              subdomains: const ['0', '1', '2', '3'],
             ),
             CurrentLocationLayer(),
             MarkerLayer(

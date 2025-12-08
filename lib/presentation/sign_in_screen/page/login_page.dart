@@ -67,7 +67,7 @@ class LoginPage extends StatelessWidget {
                   },
                   fillclr: Colors.grey.shade200,
                   bdrds: 10.r,
-                  preffix: Icon(Icons.phone, color: AppColors.primary),
+                  preffix: const Icon(Icons.phone, color: AppColors.primary),
                   hint: languagecontroller.enternoText,
                 ),
                 SizedBox(height: 20.h),
@@ -91,7 +91,7 @@ class LoginPage extends StatelessWidget {
                     fillclr: Colors.grey.shade200,
                     bdrds: 10.r,
                     preffix:
-                        Icon(Icons.lock_outlined, color: AppColors.primary),
+                        const Icon(Icons.lock_outlined, color: AppColors.primary),
                     hint: languagecontroller.enterpassText,
                     suffix: GestureDetector(
                       onTap: () {
@@ -112,7 +112,7 @@ class LoginPage extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
                     onTap: () {
-                      Get.to(ForgotPasswordOtp());
+                      Get.to(const ForgotPasswordOtp());
                     },
                     child: Text(
                       languagecontroller.forgotpassText,
@@ -150,7 +150,7 @@ class LoginPage extends StatelessWidget {
                   children: [
                     Text(
                       languagecontroller.dontaccText,
-                      style: TextStyle(color: Colors.grey),
+                      style: const TextStyle(color: Colors.grey),
                     ),
                     SizedBox(
                       width: 5.w,
@@ -162,7 +162,7 @@ class LoginPage extends StatelessWidget {
                         if (permissionGranted) {
                           print(
                               'Location: ${locationController.location.value}');
-                          Get.to(SignupPage());
+                          Get.to(const SignupPage());
                         } else {
                           Get.snackbar(
                             'Permission Required',
@@ -173,7 +173,7 @@ class LoginPage extends StatelessWidget {
                       },
                       child: Text(
                         languagecontroller.createhereText,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
                   ],
@@ -185,7 +185,7 @@ class LoginPage extends StatelessWidget {
                     },
                     child: Text(
                       languagecontroller.skipinText,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         decoration: TextDecoration.underline,
                         decorationThickness: 1.5,

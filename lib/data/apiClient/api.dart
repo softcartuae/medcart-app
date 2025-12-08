@@ -3,7 +3,7 @@ import 'package:get_storage/get_storage.dart';
 class Api {
   static String shopid = GetStorage().read('selected_shop_id');
   static String type = GetStorage().read('selectedButton') ?? 'grocery';
-  // static String BaseUrl = 'https://grocery-test.greendomains.in';
+ 
   static String BaseUrl = 'http://165.232.178.223:2300';
   static String ApiUrl = '$BaseUrl/api';
   static String ImageUrl = '$BaseUrl/storage/images';

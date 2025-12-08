@@ -44,7 +44,7 @@ class SkipPage extends StatelessWidget {
             Get.back();
           },
         ),
-        title: Text(
+        title: const Text(
           "Skip Login",
           style: TextStyle(
             color: Colors.white,
@@ -60,7 +60,7 @@ class SkipPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // First TextField
-              SizedBox(
+              const SizedBox(
                 height: 30,
               ),
               Padding(
@@ -83,7 +83,7 @@ class SkipPage extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 20), // Add space between the text fields
+              const SizedBox(height: 20), // Add space between the text fields
               Obx(() => controller.isLoading.value
                   ? const Center(
                       child:
@@ -96,7 +96,7 @@ class SkipPage extends StatelessWidget {
                         mapController.move(
                             controller.currentLocation.value, 15.0);
                       },
-                      text: Text('Search Address',
+                      text: const Text('Search Address',
                           style: TextStyle(color: Colors.white)),
                     )),
               SizedBox(height: 10.h),
@@ -118,7 +118,7 @@ class SkipPage extends StatelessWidget {
                       TileLayer(
                         urlTemplate:
                             'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-                        subdomains: ['0', '1', '2', '3'],
+                        subdomains: const ['0', '1', '2', '3'],
                       ),
                       CurrentLocationLayer(),
                       MarkerLayer(
@@ -127,7 +127,7 @@ class SkipPage extends StatelessWidget {
                             point: controller.currentLocation.value,
                             width: 40.w,
                             height: 40.h,
-                            child: Icon(
+                            child: const Icon(
                               Icons.location_pin,
                               size: 40,
                               color: AppColors.primary,
@@ -151,12 +151,12 @@ class SkipPage extends StatelessWidget {
               SizedBox(
                 height: 10.h,
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
                   controller: controller.numberController,
-                  keyboardType: TextInputType.numberWithOptions(),
+                  keyboardType: const TextInputType.numberWithOptions(),
                   decoration: InputDecoration(
                     prefixIcon:
                         const Icon(Icons.phone, color: AppColors.primary),
@@ -177,7 +177,7 @@ class SkipPage extends StatelessWidget {
                 ontap: () async {
                   controller.postAddress(context);
                 },
-                text: Text('Submit Address',
+                text: const Text('Submit Address',
                     style: TextStyle(color: Colors.white)),
               ),
             ],

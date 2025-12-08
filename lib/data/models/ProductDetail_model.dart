@@ -1,4 +1,3 @@
-
 import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 
 class ProductResponse {
@@ -81,29 +80,27 @@ class Product {
   String createdAt;
   String updatedAt;
   Category category;
-   List<ProductVariant> variants;
+  List<ProductVariant> variants;
 
-  Product({
-    required this.id,
-    required this.type,
-    required this.name,
-    required this.barcode,
-    required this.packaging,
-    required this.categoryId,
-    this.subcategoryId,
-    this.description,
-    required this.image,
-    required this.price,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.category,
-    required this.variants
-  });
+  Product(
+      {required this.id,
+      required this.type,
+      required this.name,
+      required this.barcode,
+      required this.packaging,
+      required this.categoryId,
+      this.subcategoryId,
+      this.description,
+      required this.image,
+      required this.price,
+      required this.status,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.category,
+      required this.variants});
 
   factory Product.fromJson(Map<String, dynamic> json) {
-
-     List<ProductVariant> variantList = [];
+    List<ProductVariant> variantList = [];
 
     if (json["variants"] != null &&
         json["variants"] is List &&
