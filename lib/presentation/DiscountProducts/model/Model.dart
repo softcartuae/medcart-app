@@ -1,4 +1,3 @@
-// product_model.dart
 
 class DiscountProductsResponse {
   final bool success;

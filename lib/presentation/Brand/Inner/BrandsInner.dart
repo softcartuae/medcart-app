@@ -136,20 +136,20 @@ class BrandProductsPage extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: AppColors.primary,
-        title: Text(
+        title: const Text(
           'Products',
           style: TextStyle(color: Colors.white),
         ),
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
 
         if (controller.brandData.value == null) {
-          return Center(child: Text("No data found"));
+          return const Center(child: Text("No data found"));
         }
 
         final items = controller.brandData.value!.items;
@@ -199,7 +199,7 @@ class BrandProductsPage extends StatelessWidget {
                       border: Border.all(color: Colors.grey.shade200),
                     ),
                     child: Padding(
-                      padding: EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.all(8.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -251,7 +251,7 @@ class BrandProductsPage extends StatelessWidget {
                               '${Api.ImageUrl}/products/${product.image}',
                               fit: BoxFit.contain,
                               errorBuilder: (_, __, ___) =>
-                                  Icon(Icons.image_not_supported),
+                                  const Icon(Icons.image_not_supported),
                             ),
                           ),
                           SizedBox(height: 6.h),
@@ -347,7 +347,7 @@ class BrandProductsPage extends StatelessWidget {
                                       color: Colors.white,
                                     ),
                                     child: IconButton(
-                                      icon: Icon(Icons.remove),
+                                      icon: const Icon(Icons.remove),
                                       onPressed: () {
                                         if (quantity > 1) {
                                           cartController.updateQuantity(
@@ -398,7 +398,7 @@ class BrandProductsPage extends StatelessWidget {
                               ),
                             ),
                           )
-                        : SizedBox.shrink();
+                        : const SizedBox.shrink();
                   }),
                 ],
               ),

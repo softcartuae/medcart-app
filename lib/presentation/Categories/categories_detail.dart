@@ -187,26 +187,39 @@ class DetailPage extends StatelessWidget {
 
                                     return GestureDetector(
                                       onTap: () {
-                                        if (GetStorage()
-                                                .read('selectedButton') ==
-                                            'grocery') {
-                                          isSelected.value = !isSelected.value;
-                                          if (isSelected.value) {
-                                            String priceToPost =
-                                                item.price.toString();
-                                            if (item.promotionPrice != null) {
-                                              priceToPost = item.promotionPrice
-                                                  .toString();
+                                        final variantList =
+                                            item.product.variants;
+                                        if (variantList.isNotEmpty) {
+                                          Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (_) => ProductDetail(
+                                                  productId: item.id),
+                                            ),
+                                          );
+                                        } else {
+                                          if (GetStorage()
+                                                  .read('selectedButton') ==
+                                              'grocery') {
+                                            isSelected.value =
+                                                !isSelected.value;
+                                            if (isSelected.value) {
+                                              String priceToPost =
+                                                  item.price.toString();
+                                              if (item.promotionPrice != null) {
+                                                priceToPost = item
+                                                    .promotionPrice
+                                                    .toString();
+                                              }
+                                              cartController.toggleCart(
+                                                null,
+                                                item.product.type,
+                                                item.productId,
+                                                item.product.name,
+                                                priceToPost,
+                                                item.product.image,
+                                                selectedServices,
+                                              );
                                             }
-                                            cartController.toggleCart(
-                                              null,
-                                              item.product.type,
-                                              item.productId,
-                                              item.product.name,
-                                              priceToPost,
-                                              item.product.image,
-                                              selectedServices,
-                                            );
                                           }
                                         }
                                       },
@@ -250,7 +263,7 @@ class DetailPage extends StatelessWidget {
                                                                     MaterialPageRoute(
                                                                       builder: (_) =>
                                                                           ProductDetail(
-                                                                              productId: item.productId),
+                                                                              productId: item.id),
                                                                     ),
                                                                   );
                                                                 },
@@ -526,7 +539,7 @@ class DetailPage extends StatelessWidget {
                                                                             width:
                                                                                 2.w),
                                                                         Text(
-                                                                          "\AED ${service.pivot.price}",
+                                                                          "AED ${service.pivot.price}",
                                                                           style:
                                                                               TextStyle(
                                                                             fontSize:
@@ -605,7 +618,7 @@ class DetailPage extends StatelessWidget {
                                                                         ),
                                                                       ),
                                                                       Text(
-                                                                        '\AED ${item.promotionPrice}',
+                                                                        'AED ${item.promotionPrice}',
                                                                         style:
                                                                             TextStyle(
                                                                           fontSize:

@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 import 'package:get/get.dart';
 
 class Models {
@@ -41,7 +42,7 @@ class Models {
       shopId: json['shop_id'] ?? 0,
       productId: json['product_id'] ?? 0,
       price: json['price'] ?? '0.0',
-      type: json['product']['type'] ?? '',
+      type: json['type'] ?? '',
       popular: json['popular'] ?? 0,
       discount: json['discount'] ?? 0,
       discountType: json['discount_type'] ?? '',
@@ -53,15 +54,16 @@ class Models {
           : null,
       services: json['services'] != null
           ? (json['services'] as List)
-          .map((service) => ServiceModel.fromJson(service))
-          .toList()
+              .map((service) => ServiceModel.fromJson(service))
+              .toList()
           : [],
-      product: json['product'] != null
-          ? ProductModel.fromJson(json['product'])
+      product: json != null
+          ? ProductModel.fromJson(json)
           : ProductModel.defaultProduct(),
-      wishlistItem: json['product'] != null && json['product']['wishlist_item'] != null
-          ? WishlistItem.fromJson(json['product']['wishlist_item'])
-          : null,
+      wishlistItem:
+          json['product'] != null && json['product']['wishlist_item'] != null
+              ? WishlistItem.fromJson(json['product']['wishlist_item'])
+              : null,
     );
   }
 }
@@ -84,7 +86,7 @@ class ProductModel {
   final CategoryModel category;
   final CartItem? cartItem;
   final WishlistItem? wishlistItem;
-
+  List<ProductVariant> variants;
 
   ProductModel({
     required this.id,
@@ -102,51 +104,66 @@ class ProductModel {
     required this.popular,
     required this.discount,
     required this.category,
+    required this.variants,
     this.cartItem,
     this.wishlistItem,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
+    List<ProductVariant> variantList = [];
+
+    if (json["variants"] != null &&
+        json["variants"] is List &&
+        (json["variants"] as List).isNotEmpty) {
+      variantList = (json["variants"] as List)
+          .map((v) => ProductVariant.fromJson(v))
+          .toList();
+    }
+    print("variant list lenght ${variantList.length}");
     return ProductModel(
-      id: json['id'] ?? 0,
-      type: json['type'] ?? '',
-      name: json['name'] ?? 'Unknown',
-      categoryId: json['category_id'] ?? 0,
-      subcategoryId: json['subcategory_id'],
-      description: json['description'],
-      image: json['image'] ?? '',
-      packaging: json['packaging'] ?? '',
-      price: json['price'] ?? '0.0',
-      status: json['status'] ?? 0,
-      createdAt: json['created_at'] ?? '',
-      updatedAt: json['updated_at'] ?? '',
-      popular: json['popular'] ?? 0,
-      discount: json['discount'] ?? 0,
-      category: json['category'] != null
-          ? CategoryModel.fromJson(json['category'])
-          : CategoryModel.defaultCategory(),
-      cartItem: json['cart_item'] != null ? CartItem.fromJson(json['cart_item']) : null,
-      wishlistItem: json['wishlist_item'] != null ? WishlistItem.fromJson(json['wishlist_item']) : null,
-    );
+        id: json['id'] ?? 0,
+        type: json['type'] ?? '',
+        name: json['name'] ?? 'Unknown',
+        categoryId: json['category_id'] ?? 0,
+        subcategoryId: json['subcategory_id'],
+        description: json['description'],
+        image: json['image'] ?? '',
+        packaging: json['packaging'] ?? '',
+        price: json['price'] ?? '0.0',
+        status: json['status'] ?? 0,
+        createdAt: json['created_at'] ?? '',
+        updatedAt: json['updated_at'] ?? '',
+        popular: json['popular'] ?? 0,
+        discount: json['discount'] ?? 0,
+        category: json['category'] != null
+            ? CategoryModel.fromJson(json['category'])
+            : CategoryModel.defaultCategory(),
+        cartItem: json['cart_item'] != null
+            ? CartItem.fromJson(json['cart_item'])
+            : null,
+        wishlistItem: json['wishlist_item'] != null
+            ? WishlistItem.fromJson(json['wishlist_item'])
+            : null,
+        variants: variantList);
   }
   factory ProductModel.defaultProduct() {
     return ProductModel(
-      id: 0,
-      name: 'Unknown',
-      type: 'Unknown',
-      categoryId: 0,
-      subcategoryId: null,
-      description: null,
-      image: '',
-      packaging: '',
-      price: '0.0',
-      status: 0,
-      createdAt: '',
-      updatedAt: '',
-      popular: 0,
-      discount: 0,
-      category: CategoryModel.defaultCategory(),
-    );
+        id: 0,
+        name: 'Unknown',
+        type: 'Unknown',
+        categoryId: 0,
+        subcategoryId: null,
+        description: null,
+        image: '',
+        packaging: '',
+        price: '0.0',
+        status: 0,
+        createdAt: '',
+        updatedAt: '',
+        popular: 0,
+        discount: 0,
+        category: CategoryModel.defaultCategory(),
+        variants: []);
   }
 }
 
@@ -182,7 +199,6 @@ class WishlistItem {
   }
 }
 
-
 class CartItem {
   final int id;
   final int cartId;
@@ -213,14 +229,14 @@ class CartItem {
       productId: json['product_id'] ?? 0,
       quantity: json['quantity'] ?? 0,
       price: double.tryParse(json['price'] ?? '0.0') ?? 0.0,
-      isPromotion: json['is_promotion'] != null ? json['is_promotion'] as bool : null,
+      isPromotion:
+          json['is_promotion'] != null ? json['is_promotion'] as bool : null,
       promotionItemId: json['promotion_item_id'],
       createdAt: DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
       updatedAt: DateTime.tryParse(json['updated_at'] ?? '') ?? DateTime.now(),
     );
   }
 }
-
 
 class CategoryModel {
   final int id;
@@ -263,8 +279,8 @@ class CategoryModel {
       isSubCategories: json['is_sub_categories'] ?? false,
       subCategory: json['sub_category'] != null
           ? (json['sub_category'] as List)
-          .map((subCat) => SubcategoryModel.fromJson(subCat))
-          .toList()
+              .map((subCat) => SubcategoryModel.fromJson(subCat))
+              .toList()
           : [],
     );
   }
@@ -352,8 +368,12 @@ class ServiceModel {
       name: json['name'] ?? '',
       description: json['description'],
       active: json['active'] ?? 0,
-      createdAt: json['created_at'] != null ? DateTime.tryParse(json['created_at']) : null,
-      updatedAt: json['updated_at'] != null ? DateTime.tryParse(json['updated_at']) : null,
+      createdAt: json['created_at'] != null
+          ? DateTime.tryParse(json['created_at'])
+          : null,
+      updatedAt: json['updated_at'] != null
+          ? DateTime.tryParse(json['updated_at'])
+          : null,
       pivot: Pivot.fromJson(json['pivot']),
     );
   }
