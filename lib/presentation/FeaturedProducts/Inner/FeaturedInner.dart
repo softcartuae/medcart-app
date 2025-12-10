@@ -176,6 +176,7 @@ class FeaturedInnerPage extends StatelessWidget {
                     product.name.toString(),
                     priceToPost,
                     product.image.toString(),
+              
                     {},
                   );
                 }
@@ -299,6 +300,7 @@ class FeaturedInnerPage extends StatelessWidget {
                                             product.name.toString(),
                                             priceToPost,
                                             product.image.toString(),
+                                    
                                             {},
                                           );
                                         },

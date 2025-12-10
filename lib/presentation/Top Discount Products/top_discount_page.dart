@@ -160,7 +160,7 @@ class TopDiscountPage extends StatelessWidget {
                               cartController.toggleCart(
                                 null,
                                 {}.toString(),
-                                item.productId,
+                                item.id,
                                 item.product.name,
                                 priceToPost,
                                 item.product.image,
@@ -203,8 +203,8 @@ class TopDiscountPage extends StatelessWidget {
                                                   MaterialPageRoute(
                                                       builder: (_) =>
                                                           ProductDetail(
-                                                              productId: item
-                                                                  .productId)));
+                                                              productId:
+                                                                  item.id)));
                                             },
                                             child: Icon(
                                               Icons.info_outline,
@@ -219,19 +219,16 @@ class TopDiscountPage extends StatelessWidget {
                                               onTap: () {
                                                 bool isAlreadyWishlisted =
                                                     homeController.wishlist
-                                                        .contains(
-                                                            item.productId);
+                                                        .contains(item.id);
                                                 homeController.toggleWishlist(
-                                                    item.productId,
+                                                    item.id,
                                                     isAlreadyWishlisted);
                                               },
                                               child: Obx(() {
                                                 // Check if the wishlist contains the item
                                                 bool isWishlisted =
-                                                    homeController
-                                                        .wishlist
-                                                        .contains(
-                                                            item.productId);
+                                                    homeController.wishlist
+                                                        .contains(item.id);
                                                 bool hasWishlistItem =
                                                     item.wishlistItem != null;
                                                 return Icon(
@@ -339,15 +336,15 @@ class TopDiscountPage extends StatelessWidget {
                                               ),
                                             Obx(() {
                                               final isInLocalCart =
-                                                  cartController.isInCart(
-                                                      item.product.id);
+                                                  cartController
+                                                      .isInCart(item.id);
                                               final isInServerCart =
                                                   cartController
                                                       .fetchedcartItems
                                                       .any((fetchedItem) =>
                                                           fetchedItem[
                                                               'product_id'] ==
-                                                          item.product.id);
+                                                          item.id);
 
                                               final isInCart = isInLocalCart ||
                                                   isInServerCart;
@@ -369,7 +366,7 @@ class TopDiscountPage extends StatelessWidget {
                                                             .toggleCart(
                                                           null,
                                                           {}.toString(),
-                                                          item.product.id,
+                                                          item.id,
                                                           item.product.name,
                                                           priceToPost,
                                                           item.product.image,

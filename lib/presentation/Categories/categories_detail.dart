@@ -11,7 +11,7 @@ import '../../data/models/models.dart';
 import '../Cart/cart_controller.dart';
 import '../Products/products_controller.dart';
 import '../bottomnav/controller/bottomnav_controller.dart';
-import '../bottomnav/page/bottom_nav.dart';
+
 import '../favorite/fav_controller.dart';
 import '../home_screen/controller/home_controller.dart';
 import '../organic/organic_page.dart';
@@ -187,41 +187,38 @@ class DetailPage extends StatelessWidget {
 
                                     return GestureDetector(
                                       onTap: () {
-                                        final variantList =
-                                            item.product.variants;
-                                        if (variantList.isNotEmpty) {
-                                          Navigator.of(context).push(
-                                            MaterialPageRoute(
-                                              builder: (_) => ProductDetail(
-                                                  productId: item.id),
-                                            ),
-                                          );
-                                        } else {
-                                          if (GetStorage()
-                                                  .read('selectedButton') ==
-                                              'grocery') {
-                                            isSelected.value =
-                                                !isSelected.value;
-                                            if (isSelected.value) {
-                                              String priceToPost =
-                                                  item.price.toString();
-                                              if (item.promotionPrice != null) {
-                                                priceToPost = item
-                                                    .promotionPrice
-                                                    .toString();
-                                              }
-                                              cartController.toggleCart(
-                                                null,
-                                                item.product.type,
-                                                item.productId,
-                                                item.product.name,
-                                                priceToPost,
-                                                item.product.image,
-                                                selectedServices,
-                                              );
-                                            }
-                                          }
-                                        }
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                            builder: (_) => ProductDetail(
+                                                productId: item.id),
+                                          ),
+                                        );
+
+                                        //   if (GetStorage()
+                                        //           .read('selectedButton') ==
+                                        //       'grocery') {
+                                        //     isSelected.value =
+                                        //         !isSelected.value;
+                                        //     if (isSelected.value) {
+                                        //       String priceToPost =
+                                        //           item.price.toString();
+                                        //       if (item.promotionPrice != null) {
+                                        //         priceToPost = item
+                                        //             .promotionPrice
+                                        //             .toString();
+                                        //       }
+                                        //       cartController.toggleCart(
+                                        //         null,
+                                        //         item.product.type,
+                                        //         item.productId,
+                                        //         item.product.name,
+                                        //         priceToPost,
+                                        //         item.product.image,
+                                        //         selectedServices,
+                                        //       );
+                                        //     }
+                                        //   }
+                                        // }
                                       },
                                       child: IntrinsicHeight(
                                         child: Container(
@@ -291,7 +288,7 @@ class DetailPage extends StatelessWidget {
                                                                           item.productId);
                                                               homeController
                                                                   .toggleWishlist(
-                                                                      item.productId,
+                                                                      item.id,
                                                                       isAlreadyWishlisted);
                                                             },
                                                             child: Obx(() {
@@ -301,7 +298,7 @@ class DetailPage extends StatelessWidget {
                                                                   homeController
                                                                       .wishlist
                                                                       .contains(
-                                                                          item.productId);
+                                                                          item.id);
                                                               bool
                                                                   hasWishlistItem =
                                                                   item.wishlistItem !=
@@ -422,7 +419,7 @@ class DetailPage extends StatelessWidget {
                                                                   final isInLocalCart =
                                                                       cartController
                                                                           .isInCart(
-                                                                              item.productId);
+                                                                              item.id);
                                                                   final isInServerCart =
                                                                       cartController
                                                                           .fetchedcartItems
@@ -430,7 +427,7 @@ class DetailPage extends StatelessWidget {
                                                                     (fetchedItem) =>
                                                                         fetchedItem[
                                                                             'product_id'] ==
-                                                                        item.productId,
+                                                                        item.id,
                                                                   );
                                                                   final isInCart =
                                                                       isInLocalCart ||
@@ -632,17 +629,19 @@ class DetailPage extends StatelessWidget {
                                                         Obx(() {
                                                           final isInLocalCart =
                                                               cartController
-                                                                  .isInCart(item
-                                                                      .productId);
-                                                          final isInServerCart = cartController
-                                                              .fetchedcartItems
-                                                              .any((fetchedItem) =>
-                                                                  fetchedItem[
-                                                                      'product_id'] ==
-                                                                  item.productId);
+                                                                  .isInCart(
+                                                                      item.id);
+                                                          final isInServerCart =
+                                                              cartController
+                                                                  .fetchedcartItems
+                                                                  .any((fetchedItem) =>
+                                                                      fetchedItem[
+                                                                          'product_id'] ==
+                                                                      item.id);
                                                           final isInCart =
                                                               isInLocalCart ||
                                                                   isInServerCart;
+
                                                           String priceToPost =
                                                               item.price
                                                                   .toString();
@@ -654,52 +653,90 @@ class DetailPage extends StatelessWidget {
                                                           }
 
                                                           return GestureDetector(
-                                                            onTap: isInCart
-                                                                ? null
-                                                                : () {
-                                                                    // For laundry items - check if services are selected
-                                                                    if (GetStorage().read('selectedButton') ==
-                                                                            'laundry' &&
-                                                                        selectedServices
-                                                                            .isEmpty) {
-                                                                      Get.snackbar(
-                                                                        'Services Required',
-                                                                        'Please select at least one service before adding to cart',
-                                                                        snackPosition:
-                                                                            SnackPosition.BOTTOM,
-                                                                      );
-                                                                      return; // Exit without adding to cart
-                                                                    }
+                                                            onTap: () {
+                                                              if (GetStorage().read(
+                                                                      'selectedButton') ==
+                                                                  'grocery') {
+                                                                isSelected
+                                                                        .value =
+                                                                    !isSelected
+                                                                        .value;
+                                                                if (isSelected
+                                                                    .value) {
+                                                                  String
+                                                                      priceToPost =
+                                                                      item.price
+                                                                          .toString();
+                                                                  if (item.promotionPrice !=
+                                                                      null) {
+                                                                    priceToPost = item
+                                                                        .promotionPrice
+                                                                        .toString();
+                                                                  }
+                                                                  cartController
+                                                                      .toggleCart(
+                                                                    null,
+                                                                    item.product
+                                                                        .type,
+                                                                    item.id,
+                                                                    item.product
+                                                                        .name,
+                                                                    priceToPost,
+                                                                    item.product
+                                                                        .image,
+                                                                    selectedServices,
+                                                                 
+                                                                  );
+                                                                }
+                                                              }
 
-                                                                    // Proceed with adding to cart
-                                                                    cartController
-                                                                        .toggleCart(
-                                                                      null,
-                                                                      item.product
-                                                                          .type,
-                                                                      item.productId,
-                                                                      item.product
-                                                                          .name,
-                                                                      priceToPost,
-                                                                      item.product
-                                                                          .image,
-                                                                      selectedServices, // Will be empty for non-laundry items
-                                                                    );
-                                                                    selectedServices
-                                                                        .clear();
-                                                                    if (productController
-                                                                        .selectedServices
-                                                                        .containsKey(
-                                                                            item.id)) {
-                                                                      productController
-                                                                          .selectedServices[
-                                                                              item.id]!
-                                                                          .clear();
-                                                                      productController
-                                                                          .selectedServices
-                                                                          .refresh(); // Trigger UI update
-                                                                    }
-                                                                  },
+                                                              return;
+
+                                                              // For laundry items - check if services are selected
+                                                              // if (GetStorage().read(
+                                                              //             'selectedButton') ==
+                                                              //         'laundry' &&
+                                                              //     selectedServices
+                                                              //         .isEmpty) {
+                                                              //   Get.snackbar(
+                                                              //     'Services Required',
+                                                              //     'Please select at least one service before adding to cart',
+                                                              //     snackPosition:
+                                                              //         SnackPosition
+                                                              //             .BOTTOM,
+                                                              //   );
+                                                              //   return; // Exit without adding to cart
+                                                              // }
+
+                                                              // // Proceed with adding to cart
+                                                              // cartController
+                                                              //     .toggleCart(
+                                                              //   null,
+                                                              //   item.product
+                                                              //       .type,
+                                                              //   item.productId,
+                                                              //   item.product
+                                                              //       .name,
+                                                              //   priceToPost,
+                                                              //   item.product
+                                                              //       .image,
+                                                              //   selectedServices, // Will be empty for non-laundry items
+                                                              // );
+                                                              // selectedServices
+                                                              //     .clear();
+                                                              // if (productController
+                                                              //     .selectedServices
+                                                              //     .containsKey(
+                                                              //         item.id)) {
+                                                              //   productController
+                                                              //       .selectedServices[
+                                                              //           item.id]!
+                                                              //       .clear();
+                                                              //   productController
+                                                              //       .selectedServices
+                                                              //       .refresh(); // Trigger UI update
+                                                              // }
+                                                            },
                                                             child: Icon(
                                                               isInCart
                                                                   ? Icons

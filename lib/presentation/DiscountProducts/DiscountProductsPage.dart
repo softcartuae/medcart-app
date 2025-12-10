@@ -18,7 +18,7 @@ class DiscountImageSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value) {
-        return Center(child: CircularProgressIndicator());
+        return const Center(child: CircularProgressIndicator());
       }
 
       final products = controller.products
@@ -148,8 +148,7 @@ class DiscountProductController extends GetxController {
       isLoading(true);
       final String shopId = GetStorage().read('selected_shop_id');
       final response = await http.get(
-        Uri.parse(
-            '${Api.BaseUrl}/api/discount-products?shop_id=$shopId'),
+        Uri.parse('${Api.BaseUrl}/api/discount-products?shop_id=$shopId'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',

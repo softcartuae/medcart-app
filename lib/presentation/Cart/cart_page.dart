@@ -1,3 +1,5 @@
+import 'package:armaan_mini_market/data/models/deals_model.dart';
+import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -92,7 +94,7 @@ class _CartPageState extends State<CartPage> {
         future: cartController.fetchCartItems(), // Fetch the cart items
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
           // else if (snapshot.hasError) {
           //   return Center(child: Text('Error: ${snapshot.error}'));
@@ -143,8 +145,9 @@ class _CartPageState extends State<CartPage> {
                       }
                       return itemType == selectedType;
                     }).toList(); // Debug print
+                  
 
-// Check if there are filtered items to display
+
               if (itemsToDisplay.isNotEmpty) {
                 return SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -152,12 +155,15 @@ class _CartPageState extends State<CartPage> {
                     children: [
                       ListView.builder(
                         shrinkWrap: true,
-                        physics: BouncingScrollPhysics(),
+                        physics: const BouncingScrollPhysics(),
                         scrollDirection: Axis.vertical,
                         itemCount: itemsToDisplay.length,
                         itemBuilder: (context, index) {
                           final item =
                               itemsToDisplay[index]; // Use filtered items
+                           
+                          final variant = item['variant'] as ProductVariant?;
+                               
                           final int productId = item['product_id'];
                           return IntrinsicHeight(
                             child: Container(
@@ -261,7 +267,7 @@ class _CartPageState extends State<CartPage> {
                                             fontSize: 12.sp,
                                           ),
                                         ),
-                                        Spacer(),
+                                        const Spacer(),
 
                                         if (Box.read('selectedButton') ==
                                             'laundry') ...[

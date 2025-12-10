@@ -117,7 +117,7 @@ class SubcategoryPage extends StatelessWidget {
                                     Navigator.of(context).push(
                                         MaterialPageRoute(
                                             builder: (_) => ProductDetail(
-                                                productId: product.productId)));
+                                                productId: product.id)));
                                   },
                                   child: Icon(
                                     Icons.info_outline,
@@ -209,12 +209,12 @@ class SubcategoryPage extends StatelessWidget {
                                   ),
                                 Obx(() {
                                   final isInLocalCart = cartController
-                                      .isInCart(product.productId);
+                                      .isInCart(product.product.id);
                                   final isInServerCart = cartController
                                       .fetchedcartItems
                                       .any((fetchedItem) =>
                                           fetchedItem['product_id'] ==
-                                          product.productId);
+                                          product.product.id);
 
                                   final isInCart =
                                       isInLocalCart || isInServerCart;

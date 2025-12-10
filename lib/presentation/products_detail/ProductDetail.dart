@@ -94,74 +94,71 @@ class ProductDetail extends StatelessWidget {
                 selectedVariant.value = variants.first;
               }
 
-              return SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Center(
-                        child: GestureDetector(
-                          onTap: () {
-                            showDialog(
-                              context: context,
-                              builder: (context) => Dialog(
-                                child: InteractiveViewer(
-                                  panEnabled: true, // Allow panning
-                                  minScale: 0.5, // Minimum zoom scale
-                                  maxScale: 4, // Maximum zoom scale
-                                  child: Image.network(
-                                    '${Api.ImageUrl}/products/${product.image}',
-                                    fit: BoxFit.contain,
+              return ValueListenableBuilder(
+                valueListenable: selectedVariant,
+                builder: (context, value, child) {
+                  return SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
+                            child: GestureDetector(
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) => Dialog(
+                                    child: InteractiveViewer(
+                                      panEnabled: true, // Allow panning
+                                      minScale: 0.5, // Minimum zoom scale
+                                      maxScale: 4, // Maximum zoom scale
+                                      child: Image.network(
+                                        '${Api.ImageUrl}/products/${product.image}',
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
                                   ),
+                                );
+                              },
+                              child: Image.network(
+                                '${Api.ImageUrl}/products/${product.image}',
+                                width: 180.w,
+                                height: 180.h,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Icon(
+                                  Icons.hide_image_outlined,
+                                  size: 180.sp,
+                                  color: Colors.grey,
                                 ),
                               ),
-                            );
-                          },
-                          child: Image.network(
-                            '${Api.ImageUrl}/products/${product.image}',
-                            width: 180.w,
-                            height: 180.h,
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) => Icon(
-                              Icons.hide_image_outlined,
-                              size: 180.sp,
-                              color: Colors.grey,
                             ),
                           ),
-                        ),
-                      ),
-                      SizedBox(height: 16.h),
-                      Text(
-                        product.name,
-                        style: TextStyle(
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                      Text(
-                        product.packaging,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                        ),
-                      ),
+                          SizedBox(height: 16.h),
+                          Text(
+                            product.name,
+                            style: TextStyle(
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Text(
+                            product.packaging,
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                            ),
+                          ),
 
-                      SizedBox(height: 8.h),
-                      ValueListenableBuilder<ProductVariant?>(
-                        valueListenable: selectedVariant,
-                        builder: (context, selected, _) {
-                          return Wrap(
+                          SizedBox(height: 8.h),
+                          Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: variants.map((variant) {
-                              final isSelected = selected?.id == variant.id;
-                              final color =
-                                  HelperClass.getVariantValue(variant, "Color");
-                              final size =
-                                  HelperClass.getVariantValue(variant, "Size");
+                              final isSelected = value?.id == variant.id;
 
                               return GestureDetector(
                                 onTap: () => selectedVariant.value = variant,
@@ -192,59 +189,67 @@ class ProductDetail extends StatelessWidget {
                                         : [],
                                   ),
                                   child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        color,
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected
-                                              ? Colors.white
-                                              : Colors.black87,
+                                    children: variant.values.map((v) {
+                                      return Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 4),
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              "${v.attribute.name}: ",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                color: isSelected
+                                                    ? Colors.white
+                                                    : Colors.black87,
+                                              ),
+                                            ),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 6,
+                                                      vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: isSelected
+                                                    ? Colors.white
+                                                        .withOpacity(0.15)
+                                                    : const Color(0xFFEDEDED),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                              child: Text(
+                                                v.attributeValue.value,
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: isSelected
+                                                      ? Colors.white
+                                                      : Colors.black87,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 6, vertical: 3),
-                                        decoration: BoxDecoration(
-                                          color: isSelected
-                                              ? Colors.white.withOpacity(0.2)
-                                              : const Color(0xFFF3F4F6),
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        child: Text(
-                                          size,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w500,
-                                            color: isSelected
-                                                ? Colors.white
-                                                : Colors.black54,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                      );
+                                    }).toList(),
                                   ),
                                 ),
                               );
                             }).toList(),
-                          );
-                        },
-                      ),
-                      SizedBox(height: 8.h),
+                          ),
+                          SizedBox(height: 8.h),
 
-                      Text(
-                        'Price',
-                        style: TextStyle(
-                            fontSize: 14.sp, fontWeight: FontWeight.w700),
-                      ),
-                      ValueListenableBuilder(
-                        valueListenable: selectedVariant,
-                        builder: (context, value, child) {
-                          return Row(
+                          Text(
+                            'Price',
+                            style: TextStyle(
+                                fontSize: 14.sp, fontWeight: FontWeight.w700),
+                          ),
+
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               if (productData.promotionPrice == null)
@@ -277,6 +282,8 @@ class ProductDetail extends StatelessWidget {
                                   ],
                                 ),
                               Obx(() {
+                                final price =
+                                    value?.price.toString() ?? product.price;
                                 final quantity = quantityMap[product.id]!
                                     .value; // Use .value for RxInt
                                 final isInLocalCart =
@@ -328,7 +335,7 @@ class ProductDetail extends StatelessWidget {
                                               // For local cart, remove locally
                                               cartController.removeFromCart(
                                                 product.name,
-                                                (product.price ?? 0).toString(),
+                                                (price ?? 0).toString(),
                                                 product.image,
                                                 product.type,
                                               );
@@ -382,8 +389,7 @@ class ProductDetail extends StatelessWidget {
 
                                         final isInCart =
                                             isInLocalCart || isInServerCart;
-                                        String priceToPost =
-                                            product.price.toString();
+                                        String priceToPost = price;
                                         if (productData.promotionPrice !=
                                             null) {
                                           priceToPost = productData
@@ -403,9 +409,10 @@ class ProductDetail extends StatelessWidget {
                                             {}.toString(),
                                             product.id,
                                             product.name,
-                                            priceToPost,
+                                            price,
                                             product.image,
                                             {},
+                                            variantId: value?.id,
                                           );
                                           quantityMap[product.id]!.value = 1;
                                         }
@@ -415,133 +422,137 @@ class ProductDetail extends StatelessWidget {
                                 );
                               }),
                             ],
-                          );
-                        },
-                      ),
-                      SizedBox(height: 8.h),
-                      Obx(() {
-                        // Add an observable to toggle expanded state in the controller
-                        final isExpanded =
-                            controller.isDescriptionExpanded.value;
-
-                        return Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
-                            borderRadius: BorderRadius.circular(10.r),
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ListTile(
-                                title: Text(
-                                  "Description",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16.sp,
-                                  ),
-                                ),
-                                trailing: Icon(
-                                  isExpanded
-                                      ? Icons.keyboard_arrow_up
-                                      : Icons.keyboard_arrow_down,
-                                  color: Colors.grey,
-                                ),
-                                onTap: () {
-                                  controller.toggleDescriptionExpansion();
-                                },
+                          SizedBox(height: 8.h),
+                          Obx(() {
+                            // Add an observable to toggle expanded state in the controller
+                            final isExpanded =
+                                controller.isDescriptionExpanded.value;
+
+                            return Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade100,
+                                borderRadius: BorderRadius.circular(10.r),
                               ),
-                              if (isExpanded)
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 16.w, vertical: 10.h),
-                                  child: Text(
-                                    (product.description ??
-                                            "No description available")
-                                        .toString(),
-                                    style: TextStyle(
-                                        fontSize: 14.sp, color: Colors.black54),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ListTile(
+                                    title: Text(
+                                      "Description",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16.sp,
+                                      ),
+                                    ),
+                                    trailing: Icon(
+                                      isExpanded
+                                          ? Icons.keyboard_arrow_up
+                                          : Icons.keyboard_arrow_down,
+                                      color: Colors.grey,
+                                    ),
+                                    onTap: () {
+                                      controller.toggleDescriptionExpansion();
+                                    },
                                   ),
-                                ),
-                            ],
-                          ),
-                        );
-                      }),
+                                  if (isExpanded)
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w, vertical: 10.h),
+                                      child: Text(
+                                        (product.description ??
+                                                "No description available")
+                                            .toString(),
+                                        style: TextStyle(
+                                            fontSize: 14.sp,
+                                            color: Colors.black54),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            );
+                          }),
 
-                      SizedBox(height: 14.h),
-                      Center(
-                        child: Button(
-                          size: Size(340.w, 40.h),
-                          color:
-                              AppColors.primary, // Disable color when in cart
-                          ontap: () {
-                            cartController.toggleCart(
-                                null,
-                                product.type,
-                                productData.productId,
-                                product.name,
-                                product.price,
-                                product.image,
-                                null);
-                            GetStorage().write('status', '0');
-                            Get.offAll(CustomBottomNavBar());
-                          },
-                          text: Text(
-                            'Add to Cart',
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          SizedBox(height: 14.h),
+                          Center(
+                            child: Button(
+                              size: Size(340.w, 40.h),
+                              color: AppColors
+                                  .primary, // Disable color when in cart
+                              ontap: () {
+                                cartController.toggleCart(
+                                    null,
+                                    product.type,
+                                    productData.id,
+                                    product.name,
+                                    value?.price.toString() ?? product.price,
+                                    product.image,
+                                    selectedVariant: value,
+                                    null,
+                                     variantId: value?.id,
+                                    );
+                                GetStorage().write('status', '0');
+                                Get.offAll(CustomBottomNavBar());
+                              },
+                              text: Text(
+                                'Add to Cart',
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
+                          // Obx(() {
+                          //   final isInLocalCart = cartController.isInCart(productId);
+                          //   final isInServerCart = cartController.fetchedcartItems
+                          //       .any((fetchedItem) => fetchedItem['product_id'] == productId);
+                          //
+                          //   final isInCart = isInLocalCart || isInServerCart;
+                          //   String priceToPost = product.price.toString();
+                          //
+                          //   // Access promotionPrice from productData here
+                          //   if (productData.promotionPrice != null) {
+                          //     priceToPost = productData.promotionPrice.toString();  // Use promotionPrice from ProductData
+                          //   }
+                          //
+                          //   return Center(
+                          //     child: Button(
+                          //       size: Size(340.w, 40.h),
+                          //       color: isInCart ? Colors.grey : AppColors.primary, // Disable color when in cart
+                          //       ontap: isInCart
+                          //           ? null // Disable button if already in cart
+                          //           : () {
+                          //         cartController.toggleCart(
+                          //           null,
+                          //           {}.toString(),
+                          //           productId,
+                          //           product.name,
+                          //           priceToPost,
+                          //           product.image,
+                          //           {},
+                          //         );
+                          //         GetStorage().write('status', '0');
+                          //         cartController.fetchCartItems();
+                          //       },
+                          //       text: Text(
+                          //         'Add to Cart',
+                          //         style: TextStyle(
+                          //           fontSize: 16.sp,
+                          //           fontWeight: FontWeight.bold,
+                          //           color: Colors.white,
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   );
+                          // }),
+                        ],
                       ),
-                      // Obx(() {
-                      //   final isInLocalCart = cartController.isInCart(productId);
-                      //   final isInServerCart = cartController.fetchedcartItems
-                      //       .any((fetchedItem) => fetchedItem['product_id'] == productId);
-                      //
-                      //   final isInCart = isInLocalCart || isInServerCart;
-                      //   String priceToPost = product.price.toString();
-                      //
-                      //   // Access promotionPrice from productData here
-                      //   if (productData.promotionPrice != null) {
-                      //     priceToPost = productData.promotionPrice.toString();  // Use promotionPrice from ProductData
-                      //   }
-                      //
-                      //   return Center(
-                      //     child: Button(
-                      //       size: Size(340.w, 40.h),
-                      //       color: isInCart ? Colors.grey : AppColors.primary, // Disable color when in cart
-                      //       ontap: isInCart
-                      //           ? null // Disable button if already in cart
-                      //           : () {
-                      //         cartController.toggleCart(
-                      //           null,
-                      //           {}.toString(),
-                      //           productId,
-                      //           product.name,
-                      //           priceToPost,
-                      //           product.image,
-                      //           {},
-                      //         );
-                      //         GetStorage().write('status', '0');
-                      //         cartController.fetchCartItems();
-                      //       },
-                      //       text: Text(
-                      //         'Add to Cart',
-                      //         style: TextStyle(
-                      //           fontSize: 16.sp,
-                      //           fontWeight: FontWeight.bold,
-                      //           color: Colors.white,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   );
-                      // }),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               );
             }
             return const Center(child: Text("No data available"));

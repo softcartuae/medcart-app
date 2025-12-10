@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter/material.dart';
 
 import '../../data/apiClient/api.dart';
 import '../../data/models/ProductDetail_model.dart';
@@ -17,7 +15,7 @@ class ProductController extends GetxController {
 
   // Fetch product data based on productId
   Future<ProductResponse> fetchProductData(int productId) async {
-    final url = Uri.parse("${Api.ApiUrl}/products/$productId");
+    final url = Uri.parse("${Api.ApiUrl}/products/${1}");
 
     try {
       isLoading(true);

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_import
 import 'dart:math';
 
+import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 import 'package:flutter/material.dart';
 // import 'package:geocoding/geocoding.dart';
 // import 'package:geolocator/geolocator.dart';
@@ -19,6 +20,7 @@ import '../../data/apiClient/bottom_api_services.dart';
 import '../../data/models/models.dart';
 import '../bottomnav/controller/bottomnav_controller.dart';
 import '../bottomnav/page/bottom_nav.dart';
+
 enum PaymentMethod {
   reward,
   applePay,
@@ -60,6 +62,7 @@ class CartController extends GetxController {
       }
     }
   }
+
   void clearLocalCart() {
     cartItems.clear();
     box.remove('cartItems');
@@ -73,7 +76,6 @@ class CartController extends GetxController {
     }
   }
 
-
   void saveCartItems() {
     box.write('cartItems', cartItems);
     printStoredItems();
@@ -85,7 +87,6 @@ class CartController extends GetxController {
     return (total + delivery).toStringAsFixed(2);
   }
 
-
   // Optional: If you need to trigger recalculations explicitly
   void updateTotalAmount(String amount) {
     total_amount.value = amount;
@@ -94,7 +95,6 @@ class CartController extends GetxController {
   void updateDeliveryCharge(String charge) {
     delivery_charge.value = charge;
   }
-
 
   int get uniqueItemCount => cartItems.length;
 
@@ -113,7 +113,6 @@ class CartController extends GetxController {
     }
   }
 
-
   Future<void> toggleCart(
       int? Id,
       String type,
@@ -121,12 +120,14 @@ class CartController extends GetxController {
       String itemName,
       String itemPrice,
       String itemImage,
-      Map<int, Map<String, dynamic>>? selectedServices
-      ) async {
+      Map<int, Map<String, dynamic>>? selectedServices,
+      {int? variantId,
+      ProductVariant? selectedVariant}) async {
     final isLaundry = Box.read('selectedButton') == 'laundry';
 
     if (!isLaundry) {
-      final isAlreadyInFetchedCart = fetchedcartItems.any((item) => item['product_id'] == productId);
+      final isAlreadyInFetchedCart =
+          fetchedcartItems.any((item) => item['product_id'] == productId);
       if (isAlreadyInFetchedCart) {
         Get.snackbar('Info', '$itemName is already in the cart.');
         return;
@@ -134,7 +135,8 @@ class CartController extends GetxController {
 
       // final String? type = box.read('selectedButton') ?? 'grocery';
 
-      final itemIndex = cartItems.indexWhere((item) => item['product_id'] == productId);
+      final itemIndex =
+          cartItems.indexWhere((item) => item['product_id'] == productId);
       if (itemIndex >= 0) {
         cartItems.removeAt(itemIndex);
       }
@@ -156,9 +158,11 @@ class CartController extends GetxController {
     }
     // Create a new cart item
     final newItem = {
-     'promotion_item_id': Id,
+      'promotion_item_id': Id,
       'type': type,
       'product_id': productId,
+      "variant_id": variantId,
+      "variant": selectedVariant,
       'name': itemName,
       if (type == 'grocery') 'price': itemPrice,
       'image': itemImage,
@@ -167,21 +171,13 @@ class CartController extends GetxController {
       if (type == 'laundry') 'service': servicesList,
     };
 
-    // final newItem1 = {
-    //   'type':type,
-    //   'product_id': productId,
-    //   'name': itemName,
-    //   // 'price': itemPrice,
-    //   'image': itemImage,
-    //   'quantity': 1,
-    //   'service': servicesList
-    // };
-
     cartItems.add(newItem);
 
     final token = box.read('access_token');
     if (token != null) {
-      postCartItems(newItem,).then((success) {
+      postCartItems(
+        newItem,
+      ).then((success) {
         if (success) {
           fetchedcartItems.add(newItem);
           if (selectedServices != null) {
@@ -218,7 +214,7 @@ class CartController extends GetxController {
         // } else {
         //   fetchedcartItems.refresh();
         // }
-       // saveCartItems();
+        // saveCartItems();
         final token = box.read('access_token');
         if (token != null) {
           postCartItems(fetchedcartItems[itemIndex]);
@@ -227,7 +223,7 @@ class CartController extends GetxController {
       }
     } else {
       final itemIndex =
-      cartItems.indexWhere((item) => item['product_id'] == productId);
+          cartItems.indexWhere((item) => item['product_id'] == productId);
       if (itemIndex >= 0) {
         cartItems[itemIndex]['quantity'] += change;
 
@@ -258,10 +254,8 @@ class CartController extends GetxController {
 
   List<Map<String, dynamic>> getCartItems() {
     if (GetStorage().read('access_token') == null) {
-
       return cartItems;
     } else {
-
       return fetchedcartItems;
     }
   }
@@ -296,7 +290,8 @@ class CartController extends GetxController {
           final data = jsonDecode(response.body);
           if (data['success']) {
             print(data['message']);
-            removeItemLocally(productId); // Ensure local removal happens only on success
+            removeItemLocally(
+                productId); // Ensure local removal happens only on success
             int currentQuantity = int.tryParse(total_quantity.value) ?? 0;
             if (currentQuantity > 0) {
               total_quantity.value = (currentQuantity - 1).toString();
@@ -316,10 +311,10 @@ class CartController extends GetxController {
     }
   }
 
-
   void removeItemLocally(int productId) {
     // Remove item from fetched cart
-    final itemIndex = fetchedcartItems.indexWhere((item) => item['product_id'] == productId);
+    final itemIndex =
+        fetchedcartItems.indexWhere((item) => item['product_id'] == productId);
     if (itemIndex >= 0) {
       print("Deleted item from fetched cart: ${fetchedcartItems[itemIndex]}");
       fetchedcartItems.removeAt(itemIndex);
@@ -327,17 +322,19 @@ class CartController extends GetxController {
     }
 
     // Remove item from local cart
-    final localItemIndex = cartItems.indexWhere((item) => item['product_id'] == productId);
+    final localItemIndex =
+        cartItems.indexWhere((item) => item['product_id'] == productId);
     if (localItemIndex >= 0) {
-      print("Deleted item from local cart: ${cartItems[localItemIndex]}"); // Corrected to use localItemIndex
+      print(
+          "Deleted item from local cart: ${cartItems[localItemIndex]}"); // Corrected to use localItemIndex
       cartItems.removeAt(localItemIndex);
       cartItems.refresh();
       // saveCartItems(); // Uncomment if needed
     }
   }
 
-
-  void removeFromCart(String itemName, String itemPrice, String itemImage,String type) {
+  void removeFromCart(
+      String itemName, String itemPrice, String itemImage, String type) {
     final itemIndex = cartItems.indexWhere((item) => item['name'] == itemName);
     if (itemIndex >= 0) {
       cartItems.removeAt(itemIndex);
@@ -360,8 +357,8 @@ class CartController extends GetxController {
     final String? selectedShopId = GetStorage().read('selected_shop_id');
 
     if (selectedShopId == null) {
-      print("Error: 'shop_id' is missing.");
-      Get.snackbar('Error', "'shop_id' is missing.", snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar('Error', "'shop_id' is missing.",
+          snackPosition: SnackPosition.BOTTOM);
       return false;
     }
 
@@ -376,21 +373,21 @@ class CartController extends GetxController {
       'type': type,
       'shop_id': selectedShopId,
       'items': [
-        if (type == 'grocery') {
-          'product_id': cartItem['product_id'],
-          'quantity': cartItem['quantity'],
-          'price': cartItem['price'],
-          "promotion_item_id": cartItem['promotion_item_id']
-        } else if (type == 'laundry') {
-          'product_id': cartItem['product_id'],
-          'quantity': cartItem['quantity'],
-          'services': cartItem['service'],
-        }
+        if (type == 'grocery')
+          {
+            'product_id': cartItem['product_id'],
+            'quantity': cartItem['quantity'],
+            'price': cartItem['price'],
+            "promotion_item_id": cartItem['promotion_item_id']
+          }
+        else if (type == 'laundry')
+          {
+            'product_id': cartItem['product_id'],
+            'quantity': cartItem['quantity'],
+            'services': cartItem['service'],
+          }
       ],
     };
-
-    print("Request Body: $cartItem");
-    print("Formatted Body: $body");
 
     try {
       final response = await http.post(
@@ -403,16 +400,14 @@ class CartController extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        print("Response: ${response.body}");
-        print(token);
-        print(response.request);
         final data = jsonDecode(response.body);
         if (data['success'] == true) {
           await fetchCartItems();
           return true;
         } else {
           print("Failed to add items to cart: ${data['message']}");
-          Get.snackbar('Error', data['message'], snackPosition: SnackPosition.BOTTOM);
+          Get.snackbar('Error', data['message'],
+              snackPosition: SnackPosition.BOTTOM);
           return false;
         }
       } else {
@@ -426,14 +421,15 @@ class CartController extends GetxController {
       }
     } catch (e) {
       print('Error occurred: $e');
-      Get.snackbar('Error', 'An unexpected error occurred: $e', snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar('Error', 'An unexpected error occurred: $e',
+          snackPosition: SnackPosition.BOTTOM);
       return false;
     }
   }
 
   Future<void> fetchCartItems() async {
     GetStorage Box = GetStorage();
-    final String token = box.read('access_token') ;
+    final String token = box.read('access_token');
     final String? selectedShopId = GetStorage().read('selected_shop_id');
     String Type = Box.read('selectedButton') ?? 'grocery';
 
@@ -441,9 +437,8 @@ class CartController extends GetxController {
       Type = 'grocery';
     }
 
-    String baseUri = Type == 'grocery'
-        ? Api.CartGetgrocery
-        : Api.CartGetlaundry;
+    String baseUri =
+        Type == 'grocery' ? Api.CartGetgrocery : Api.CartGetlaundry;
 
     final uri = Uri.parse(baseUri).replace(queryParameters: {
       'shop_id': selectedShopId,
@@ -460,11 +455,11 @@ class CartController extends GetxController {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        print(response.request);
+
         if (data['success'] == true && data['data'] != null) {
           final items = data['data']['items'];
           userData.value = data['data']['user'];
-          print(userData.value);
+
           if (userData.value != null &&
               userData.value!['latitude'] != null &&
               userData.value!['longitude'] != null) {
@@ -475,7 +470,8 @@ class CartController extends GetxController {
           }
           if (items != null && items.isNotEmpty) {
             // Add type to each item before storing
-            final typedItems = List<Map<String, dynamic>>.from(items).map((item) {
+            final typedItems =
+                List<Map<String, dynamic>>.from(items).map((item) {
               return {...item, 'type': Type};
             }).toList();
             fetchedcartItems.assignAll(typedItems);
@@ -516,12 +512,9 @@ class CartController extends GetxController {
 
     double totalAmount = convertToDouble(totalPrice);
     double delivery = convertToDouble(
-        delivery_charge.value.isNotEmpty
-            ? delivery_charge.value
-            : '0.0');
+        delivery_charge.value.isNotEmpty ? delivery_charge.value : '0.0');
 
     print('amount: $totalAmount');
-
 
     List<Map<String, dynamic>> items = getCartItems().map((item) {
       return {
@@ -530,18 +523,18 @@ class CartController extends GetxController {
         "price": item['price'],
         "services": (item['services'] as List<dynamic>?)
             ?.map((serviceItem) {
-          final serviceId = serviceItem['service']?['id'];
-          // Ensure `service_id` is valid
-          if (serviceId == null) {
-            print("Invalid service_id for service: $serviceItem");
-            return null;
-          }
-          return {
-            "id": serviceId, // Nested `service_id`
-            "name": serviceItem['service']?['name'] ?? 'Unknown Service',
-            "price": serviceItem['price'],
-          };
-        })
+              final serviceId = serviceItem['service']?['id'];
+              // Ensure `service_id` is valid
+              if (serviceId == null) {
+                print("Invalid service_id for service: $serviceItem");
+                return null;
+              }
+              return {
+                "id": serviceId, // Nested `service_id`
+                "name": serviceItem['service']?['name'] ?? 'Unknown Service',
+                "price": serviceItem['price'],
+              };
+            })
             .where((service) => service != null)
             .toList(), // Filter out invalid services
       };
@@ -549,11 +542,12 @@ class CartController extends GetxController {
 
     print('Items: $items');
     print(bix.read('selectedButton'));
-    final String tipToSend = selectedTip.value == 'Custom' && customTipAmount.value.isNotEmpty
-        ? customTipAmount.value
-        : selectedTip.value.isNotEmpty
-        ? selectedTip.value
-        : '0.00';
+    final String tipToSend =
+        selectedTip.value == 'Custom' && customTipAmount.value.isNotEmpty
+            ? customTipAmount.value
+            : selectedTip.value.isNotEmpty
+                ? selectedTip.value
+                : '0.00';
 
     final Map<String, dynamic> body = {
       "type": bix.read('selectedButton') ?? 'grocery',
@@ -562,9 +556,9 @@ class CartController extends GetxController {
         "method": selectedPaymentMethod.value.toString().split('.').last,
       },
       "delivery_charge": delivery,
-      "service_charge":"0.00",
-      "tip":tipToSend,
-      "special_request":"${specialRequest}",
+      "service_charge": "0.00",
+      "tip": tipToSend,
+      "special_request": "${specialRequest}",
       "total": {
         "count": total_quantity.value,
         "amount": totalAmount,
@@ -598,14 +592,19 @@ class CartController extends GetxController {
           final Map<String, dynamic> respJson = json.decode(response.body);
           dynamic dataNode = respJson['data'] ?? respJson;
           if (dataNode is Map<String, dynamic>) {
-            if (dataNode.containsKey('order') && dataNode['order'] is Map<String, dynamic>) {
+            if (dataNode.containsKey('order') &&
+                dataNode['order'] is Map<String, dynamic>) {
               final orderNode = dataNode['order'] as Map<String, dynamic>;
-              if (orderNode['id'] != null) createdOrderId = orderNode['id'].toString();
+              if (orderNode['id'] != null)
+                createdOrderId = orderNode['id'].toString();
               if (createdOrderId == null && orderNode['order_id'] != null) {
                 createdOrderId = orderNode['order_id'].toString();
               }
-              final dynamic dateCandidate = orderNode['created_at'] ?? orderNode['date'] ?? orderNode['order_date'];
-              if (dateCandidate != null) createdOrderDate = dateCandidate.toString();
+              final dynamic dateCandidate = orderNode['created_at'] ??
+                  orderNode['date'] ??
+                  orderNode['order_date'];
+              if (dateCandidate != null)
+                createdOrderDate = dateCandidate.toString();
             }
             if (createdOrderId == null && dataNode['order_id'] != null) {
               createdOrderId = dataNode['order_id'].toString();
@@ -614,8 +613,11 @@ class CartController extends GetxController {
               createdOrderId = dataNode['id'].toString();
             }
             if (createdOrderDate == null) {
-              final dynamic dateCandidate = dataNode['created_at'] ?? dataNode['date'] ?? dataNode['order_date'];
-              if (dateCandidate != null) createdOrderDate = dateCandidate.toString();
+              final dynamic dateCandidate = dataNode['created_at'] ??
+                  dataNode['date'] ??
+                  dataNode['order_date'];
+              if (dateCandidate != null)
+                createdOrderDate = dateCandidate.toString();
             }
           }
         } catch (e) {
@@ -639,7 +641,8 @@ class CartController extends GetxController {
           );
 
           Future.delayed(Duration(seconds: 4), () {
-            Get.offAll(() => Completedpage(orderId: createdOrderId, orderDate: createdOrderDate));
+            Get.offAll(() => Completedpage(
+                orderId: createdOrderId, orderDate: createdOrderDate));
           });
         } else {
           Get.offAll(() => CustomBottomNavBar());
@@ -666,16 +669,14 @@ class CartController extends GetxController {
     customTipAmount.value = '';
   }
 
-  int get localCartItemCount => cartItems
-      .where((item) => item['type'] == selectedCategory.value)
-      .length;
+  int get localCartItemCount =>
+      cartItems.where((item) => item['type'] == selectedCategory.value).length;
 
   int get serverCartItemCount => fetchedcartItems.length;
 
   int get localItemCount => cartItems
       .where((item) => item['type'] == selectedCategory.value)
       .fold(0, (sum, item) => sum + (item['quantity'] as int));
-
 
   int get serverItemCount =>
       fetchedcartItems.fold(0, (sum, item) => sum + (item['quantity'] as int));
@@ -684,8 +685,9 @@ class CartController extends GetxController {
     final accessToken = box.read('access_token');
     return accessToken != null && accessToken.isNotEmpty;
   }
+
   var selectedCategory = 'grocery'.obs;
-var isLoading = false.obs;
+  var isLoading = false.obs;
   Future<void> updateCategory(String category) async {
     selectedCategory.value = category;
     box.write('selectedButton', category);
@@ -728,7 +730,6 @@ var isLoading = false.obs;
   //     isLoading.value = false;
   //   }
   // }
-
 
   // Future<String?> initiatePayment() async {
   //   final user = userData.value!;
@@ -840,7 +841,7 @@ var isLoading = false.obs;
           print('Access Token: $accessToken');
           print('User Type: $userType');
           print(user);
-          if (accessToken != null && userType != null && user!= null) {
+          if (accessToken != null && userType != null && user != null) {
             box.write('access_token', accessToken);
             box.write('user_type', userType);
             box.write('user', user);
@@ -856,14 +857,17 @@ var isLoading = false.obs;
             print('FCM Token after successful login: $fcmToken');
             if (cartItems.isNotEmpty) {
               for (var cartItem in cartItems) {
-                await postCartItems( cartItem,);
+                await postCartItems(
+                  cartItem,
+                );
               }
             }
             clearLocalCart();
             await Future.delayed(Duration(seconds: 1));
             Get.offAll(() => CustomBottomNavBar());
           } else {
-            Get.snackbar('Error', 'Login failed: Access token or user type not found');
+            Get.snackbar(
+                'Error', 'Login failed: Access token or user type not found');
           }
         } else {
           Get.snackbar('Error', 'Login failed: Unexpected response format');
@@ -898,5 +902,3 @@ var isLoading = false.obs;
   //   // and waiting for confirmation from Apple/your payment processor
   // }
 }
-
-

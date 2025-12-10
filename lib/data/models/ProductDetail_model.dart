@@ -47,7 +47,7 @@ class ProductData {
     return ProductData(
       id: json['id'] ?? 0,
       shopId: json['shop_id'] ?? 0,
-      productId: json['product_id'] ?? 0,
+      productId: json['id'] ?? 0,
       price: json['price']?.toString() ?? '',
       popular: json['popular'] is int
           ? json['popular']

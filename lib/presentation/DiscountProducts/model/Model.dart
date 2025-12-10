@@ -1,4 +1,3 @@
-
 class DiscountProductsResponse {
   final bool success;
   final List<DiscountProduct> data;
