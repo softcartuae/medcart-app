@@ -162,7 +162,7 @@ class CartController extends GetxController {
       'type': type,
       'product_id': productId,
       "variant_id": variantId,
-      "variant": selectedVariant,
+      "variant": selectedVariant?.toMap(),
       'name': itemName,
       if (type == 'grocery') 'price': itemPrice,
       'image': itemImage,
@@ -375,6 +375,7 @@ class CartController extends GetxController {
       'items': [
         if (type == 'grocery')
           {
+            'variant_id': cartItem['variant_id'],
             'product_id': cartItem['product_id'],
             'quantity': cartItem['quantity'],
             'price': cartItem['price'],
@@ -382,6 +383,7 @@ class CartController extends GetxController {
           }
         else if (type == 'laundry')
           {
+            'variant_id': cartItem['variant_id'],
             'product_id': cartItem['product_id'],
             'quantity': cartItem['quantity'],
             'services': cartItem['service'],

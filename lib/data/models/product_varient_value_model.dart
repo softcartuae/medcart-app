@@ -24,6 +24,8 @@ class ProductVariant {
       );
     }
 
+    
+
     return ProductVariant(
       id: json["id"] ?? 0,
       sku: json["sku"]?.toString() ?? "",
@@ -36,6 +38,19 @@ class ProductVariant {
           : [],
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      "id": id,
+      "sku": sku,
+      "price": price.toStringAsFixed(2),
+      "stock": stock,
+      "values": values.map((v) => v.toMap()).toList(),
+    };
+  }
+
+
+
 }
 
 class VariantValue {
@@ -64,6 +79,13 @@ class VariantValue {
       attributeValue: AttributeValue.fromJson(json["attribute_value"]),
     );
   }
+    Map<String, dynamic> toMap() {
+    return {
+      "id": id,
+      "attribute": attribute.toMap(),
+      "attribute_value": attributeValue.toMap(),
+    };
+  }
 }
 
 class Attribute {
@@ -80,6 +102,12 @@ class Attribute {
       name: json["name"]?.toString() ?? "",
     );
   }
+  Map<String, dynamic> toMap() {
+    return {
+      "id": id,
+      "name": name,
+    };
+  }
 }
 
 class AttributeValue {
@@ -95,5 +123,11 @@ class AttributeValue {
       id: json["id"] ?? 0,
       value: json["value"]?.toString() ?? "",
     );
+  }
+   Map<String, dynamic> toMap() {
+    return {
+      "id": id,
+      "value": value,
+    };
   }
 }

@@ -38,7 +38,7 @@ class CategoriesNavbar extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           languagecontroller.categoriesText,
           style: TextStyle(
@@ -51,20 +51,20 @@ class CategoriesNavbar extends StatelessWidget {
         future: fetchData(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (snapshot.hasError) {
             return Center(child: Text("Error: ${snapshot.error}"));
           } else if (categoryController.categories.isEmpty) {
             if (type == 'laundry') {
-              return Center(child: Text("No laundry items found."));
+              return const Center(child: Text("No laundry items found."));
             } else if (type == 'grocery') {
-              return Center(child: Text("No grocery items found."));
+              return const Center(child: Text("No grocery items found."));
             } else {
-              return Center(child: Text("No categories found."));
+              return const Center(child: Text("No categories found."));
             }
           } else {
             return GridView.builder(
-              padding: EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 10.0,
@@ -84,7 +84,7 @@ class CategoriesNavbar extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(
-                        height: 144.h,
+                        height: 135.h,
                         width: 140.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -120,9 +120,9 @@ class CategoriesNavbar extends StatelessWidget {
                                       ),
                               ),
                             ),
-                            Spacer(),
+                            const Spacer(),
                             Container(
-                              height: 26.h,
+                              height: 20.h,
                               decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   borderRadius: BorderRadius.only(

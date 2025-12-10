@@ -99,6 +99,7 @@ class _CartPageState extends State<CartPage> {
           // else if (snapshot.hasError) {
           //   return Center(child: Text('Error: ${snapshot.error}'));
           // }
+
           else {
             return Obx(() {
               // Check if fetched cart items are empty after fetching
@@ -145,8 +146,6 @@ class _CartPageState extends State<CartPage> {
                       }
                       return itemType == selectedType;
                     }).toList(); // Debug print
-                  
-
 
               if (itemsToDisplay.isNotEmpty) {
                 return SingleChildScrollView(
@@ -161,9 +160,16 @@ class _CartPageState extends State<CartPage> {
                         itemBuilder: (context, index) {
                           final item =
                               itemsToDisplay[index]; // Use filtered items
-                           
-                          final variant = item['variant'] as ProductVariant?;
-                               
+
+                          final variantJson = item['variant'];
+                          if (variantJson == null) {
+                            print('Variant is null for item: ${item['name']}');
+                          }
+                          final ProductVariant? selectedVariant =
+                              variantJson != null
+                                  ? ProductVariant.fromJson(variantJson)
+                                  : null;
+
                           final int productId = item['product_id'];
                           return IntrinsicHeight(
                             child: Container(
@@ -267,6 +273,30 @@ class _CartPageState extends State<CartPage> {
                                             fontSize: 12.sp,
                                           ),
                                         ),
+                                        // Show variant attributes (e.g. Color: Red, Size: M)
+                                        if (selectedVariant != null &&
+                                            selectedVariant
+                                                .values.isNotEmpty) ...[
+                                          SizedBox(height: 4.h),
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children:
+                                                selectedVariant.values.map((v) {
+                                              final attrName = v.attribute.name;
+                                              final attrValue =
+                                                  v.attributeValue.value;
+                                              return Text(
+                                                '$attrName: $attrValue',
+                                                style: TextStyle(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: Colors.grey[700],
+                                                ),
+                                              );
+                                            }).toList(),
+                                          ),
+                                        ],
                                         const Spacer(),
 
                                         if (Box.read('selectedButton') ==
