@@ -1,11 +1,10 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:armaan_mini_market/widgets/button/button.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:shimmer/shimmer.dart';
 import '../../data/apiClient/api.dart';
 import '../../data/models/models.dart';
 import '../Cart/cart_controller.dart';
@@ -30,6 +29,7 @@ class DetailPage extends StatelessWidget {
 
   GetStorage Box = GetStorage();
   DetailPage({
+    super.key,
     required this.categoryId,
     required this.categoryName,
   });
@@ -328,23 +328,14 @@ class DetailPage extends StatelessWidget {
                                                     child: Center(
                                                       child: item.product.image
                                                               .isNotEmpty
-                                                          ? CachedNetworkImage(
+                                                          ? CustomNetworkImage(
                                                               imageUrl:
                                                                   '${Api.ImageUrl}/products/${item.product.image}',
                                                               fit: BoxFit
                                                                   .contain,
                                                               height: 100.h,
                                                               width: 100.w,
-                                                              placeholder: (context,
-                                                                      url) =>
-                                                                  const Center(
-                                                                child:
-                                                                    CircularProgressIndicator(),
-                                                              ),
-                                                              errorWidget:
-                                                                  (context, url,
-                                                                          error) =>
-                                                                      Icon(
+                                                              errorWidget: Icon(
                                                                 Icons
                                                                     .hide_image_outlined,
                                                                 size: 70.sp,
@@ -685,7 +676,6 @@ class DetailPage extends StatelessWidget {
                                                                     item.product
                                                                         .image,
                                                                     selectedServices,
-                                                                 
                                                                   );
                                                                 }
                                                               }

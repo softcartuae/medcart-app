@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -20,13 +21,12 @@ class BrandGridSection extends StatelessWidget {
       }
 
       final products = controller.products
-          .where((product) => product.image != null && product.image!.isNotEmpty)
+          .where(
+              (product) => product.image != null && product.image!.isNotEmpty)
           .toList();
 
       return Container(
-        decoration: const BoxDecoration(
-          color: AppColors.primary
-        ),
+        decoration: const BoxDecoration(color: AppColors.primary),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -35,8 +35,12 @@ class BrandGridSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("TOP BRANDS", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold,color: Colors.white)),
-                   ],
+                  Text("TOP BRANDS",
+                      style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white)),
+                ],
               ),
             ),
             Padding(
@@ -53,7 +57,8 @@ class BrandGridSection extends StatelessWidget {
                 ),
                 itemBuilder: (context, index) {
                   final product = products[index];
-                  final imageUrl = "${Api.ImageUrl}/brand_products/${product.image}";
+                  final imageUrl =
+                      "${Api.ImageUrl}/brand_products/${product.image}";
 
                   return GestureDetector(
                     onTap: () {
@@ -72,17 +77,19 @@ class BrandGridSection extends StatelessWidget {
                         ],
                       ),
                       padding: EdgeInsets.all(8.w),
-                      child: Image.network(
-                        imageUrl,
+                      child: CustomNetworkImage(
+                        imageUrl: imageUrl,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported),
+                        errorWidget: const Icon(Icons.image_not_supported),
                       ),
                     ),
                   );
                 },
               ),
             ),
-            SizedBox(height: 10.h,)
+            SizedBox(
+              height: 10.h,
+            )
           ],
         ),
       );
@@ -90,16 +97,12 @@ class BrandGridSection extends StatelessWidget {
   }
 }
 
-
-
-
 class BrandProductController extends GetxController {
   var isLoading = true.obs;
   var products = <DiscountProduct>[].obs;
 
   final String? token = GetStorage().read('access_token');
   // '73|jynJkN161pgRV87HqPEAtxyxCgEDyOmPeWhTqxFh609be3bc';
-
 
   @override
   void onInit() {
@@ -119,7 +122,8 @@ class BrandProductController extends GetxController {
         },
       );
       if (response.statusCode == 200) {
-        final data = DiscountProductsResponse.fromJson(json.decode(response.body));
+        final data =
+            DiscountProductsResponse.fromJson(json.decode(response.body));
         products.assignAll(data.data);
       } else {
         Get.snackbar('Error', 'Failed to load data');

@@ -61,7 +61,7 @@ class MyApp extends StatelessWidget {
           Locale('en'),
           Locale('es'),
         ],
-        title: 'Flutter Demo',
+        title: 'Groccery App',
         // home: PrinterPage(),
         initialRoute: AppRoutes.Splash,
         getPages: AppPages.Lists,

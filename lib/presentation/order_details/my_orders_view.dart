@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -87,18 +88,17 @@ class OrderViewPage extends StatelessWidget {
                           child: Column(
                             children: [
                               ListTile(
-                                leading: Image.network(
-                                  '${Api.ImageUrl}/products/thumbs/${item.product.image}',
+                                leading: CustomNetworkImage(
+                                  imageUrl:
+                                      '${Api.ImageUrl}/products/thumbs/${item.product.image}',
                                   width: 50,
                                   height: 50,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Icon(
-                                      Icons.image_not_supported_outlined,
-                                      size: 40.w,
-                                      color: Colors.grey.shade400,
-                                    );
-                                  },
+                                  errorWidget: Icon(
+                                    Icons.image_not_supported_outlined,
+                                    size: 40.w,
+                                    color: Colors.grey.shade400,
+                                  ),
                                 ),
                                 title: Text(
                                   item.product.name,
@@ -139,8 +139,8 @@ class OrderViewPage extends StatelessWidget {
                                 trailing: order.type != "laundry"
                                     ? Text(
                                         "Qty: ${item.quantity}",
-                                        style:
-                                            const TextStyle(color: AppColors.primary),
+                                        style: const TextStyle(
+                                            color: AppColors.primary),
                                       )
                                     : const Text(''),
                               ),

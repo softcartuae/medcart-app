@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:flutter/material.dart';
 
 @pragma('vm:entry-point') // prevents tree shaking for background handler
 Future<void> handleBackgroundMessage(RemoteMessage message) async {
@@ -41,13 +40,15 @@ Future<void> handleBackgroundMessage(RemoteMessage message) async {
 
 class FirebaseApi {
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _flLocal = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _flLocal =
+      FlutterLocalNotificationsPlugin();
 
   // Android channel
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel', // id
     'High Importance Notifications', // title
-    description: 'This channel is used for important notifications.', // description
+    description:
+        'This channel is used for important notifications.', // description
     importance: Importance.max,
   );
 
@@ -77,7 +78,8 @@ class FirebaseApi {
       android: androidInit,
       iOS: iOSInit,
     );
-    await _flLocal.initialize(initSettings, onDidReceiveNotificationResponse: (details) {
+    await _flLocal.initialize(initSettings,
+        onDidReceiveNotificationResponse: (details) {
       // Handle notification tapped when app is in foreground/background (local)
       log('Local notification tapped: ${details.payload}');
     });
@@ -85,7 +87,8 @@ class FirebaseApi {
     // Create an Android notification channel (Android only)
     if (Platform.isAndroid) {
       await _flLocal
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
           ?.createNotificationChannel(_channel);
       // Set foreground notification presentation options for iOS
     }
@@ -114,12 +117,14 @@ class FirebaseApi {
         const androidDetails = AndroidNotificationDetails(
           'high_importance_channel',
           'High Importance Notifications',
-          channelDescription: 'This channel is used for important notifications.',
+          channelDescription:
+              'This channel is used for important notifications.',
           importance: Importance.max,
           priority: Priority.high,
           playSound: true,
         );
-        const platformDetails = NotificationDetails(android: androidDetails, iOS: DarwinNotificationDetails());
+        const platformDetails = NotificationDetails(
+            android: androidDetails, iOS: DarwinNotificationDetails());
         await _flLocal.show(
           message.hashCode,
           notification.title,
@@ -132,18 +137,23 @@ class FirebaseApi {
         const androidDetails = AndroidNotificationDetails(
           'high_importance_channel',
           'High Importance Notifications',
-          channelDescription: 'This channel is used for important notifications.',
+          channelDescription:
+              'This channel is used for important notifications.',
           importance: Importance.max,
           priority: Priority.high,
           playSound: true,
         );
-        const platformDetails = NotificationDetails(android: androidDetails, iOS: DarwinNotificationDetails());
-        await _flLocal.show(message.hashCode, 'New message', message.data.toString(), platformDetails);
+        const platformDetails = NotificationDetails(
+            android: androidDetails, iOS: DarwinNotificationDetails());
+        await _flLocal.show(message.hashCode, 'New message',
+            message.data.toString(), platformDetails);
       }
     });
 
     // When the app is opened from a terminated state by tapping a notification
-    FirebaseMessaging.instance.getInitialMessage().then((RemoteMessage? message) {
+    FirebaseMessaging.instance
+        .getInitialMessage()
+        .then((RemoteMessage? message) {
       if (message != null) {
         log('[FCM] getInitialMessage: ${message.messageId}');
         // handle navigation, data processing...

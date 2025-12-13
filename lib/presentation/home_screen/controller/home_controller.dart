@@ -111,6 +111,12 @@ class HomeController extends GetxController {
     final String type = GetStorage().read('selectedButton') ?? 'grocery';
     final String? selectedShopId = GetStorage().read('selected_shop_id');
 
+    if (selectedShopId == null) {
+      print('No shop selected');
+      isLoading(false);
+      return;
+    }
+
     try {
       isLoading(true);
       final url = Uri.parse('${Api.ApiUrl}/promotions?shop_id=$selectedShopId');
@@ -156,14 +162,16 @@ class HomeController extends GetxController {
   }
 
   Future<void> fetchPopularProductsBasedOnToken() async {
-    final String? token = GetStorage().read('access_token'); // Fetch token from storage
+    final String? token =
+        GetStorage().read('access_token'); // Fetch token from storage
 
     try {
       if (token != null) {
         final popularProductsList = await _apiService.fetchPopularProducts();
         popularProducts.value = popularProductsList;
       } else {
-        final popularProductsList = await _apiService.fetchPopularProductstoken();
+        final popularProductsList =
+            await _apiService.fetchPopularProductstoken();
         popularProducts.value = popularProductsList;
       }
     } catch (e) {
@@ -255,7 +263,9 @@ class HomeController extends GetxController {
       final token = GetStorage().read('access_token');
 
       if (selectedShopId == null) {
-        throw Exception('No shop selected');
+        print('No shop selected');
+        isLoading(false);
+        return;
       }
 
       final response = await http.get(
@@ -285,12 +295,16 @@ class HomeController extends GetxController {
     }
   }
 
-
   Future<void> fetchWishlist() async {
     try {
       final String? token = GetStorage().read('access_token');
       final String type = GetStorage().read('selectedButton') ?? 'grocery';
       final String? selectedShopId = GetStorage().read('selected_shop_id');
+
+      if (selectedShopId == null) {
+        print('No shop selected');
+        return;
+      }
 
       final response = await http.get(
         Uri.parse("${Api.ApiUrl}/wishlists?shop_id=$selectedShopId&type=$type"),
@@ -304,7 +318,8 @@ class HomeController extends GetxController {
         final jsonData = json.decode(response.body);
         List<dynamic> data = jsonData['data'];
 
-        wishlist.value = data.map<int>((item) => item['product_id'] as int).toList();
+        wishlist.value =
+            data.map<int>((item) => item['product_id'] as int).toList();
         print('Wishlist fetched: ${wishlist.value}');
       } else {
         print('Failed to load wishlist: ${response.statusCode}');

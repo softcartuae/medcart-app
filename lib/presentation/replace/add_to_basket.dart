@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,8 +53,8 @@ class ProductDetailPage extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Image.network(
-              itemImage,
+            CustomNetworkImage(
+              imageUrl: itemImage,
               height: 146.h,
             ),
             SizedBox(height: 14.h),

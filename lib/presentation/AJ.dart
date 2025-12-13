@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -103,8 +104,8 @@ class AjPage extends StatelessWidget {
                           ),
                         ),
                         Center(
-                          child: Image.network(
-                            '${Api.ImageUrl}/aj/${product.image}',
+                          child: CustomNetworkImage(
+                            imageUrl: '${Api.ImageUrl}/aj/${product.image}',
                             fit: BoxFit.cover,
                             height: 80.h,
                             width: 80.w,

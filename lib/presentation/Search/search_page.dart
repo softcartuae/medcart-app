@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -197,13 +198,12 @@ class SearchPage extends StatelessWidget {
                                     ),
                                     Expanded(
                                       child: Center(
-                                        child: Image.network(
+                                        child: CustomNetworkImage(
                                           fit: BoxFit.contain,
                                           width: 100.w,
-                                          '${Api.ImageUrl}/products/${product.product.image}',
-                                          errorBuilder:
-                                              (context, error, stackTrace) =>
-                                                  Icon(
+                                          imageUrl:
+                                              '${Api.ImageUrl}/products/${product.product.image}',
+                                          errorWidget: Icon(
                                             Icons.hide_image_outlined,
                                             size: 70.sp,
                                             color: Colors.grey,

@@ -6,7 +6,6 @@ import '../data/apiClient/api.dart';
 import '../data/models/deals_model.dart';
 
 class DealController extends GetxController {
-
   var isLoading = true.obs;
   var deals = <Deal>[].obs;
 
@@ -20,7 +19,8 @@ class DealController extends GetxController {
     final String? token = GetStorage().read('access_token');
     final String type = GetStorage().read('selectedButton') ?? 'grocery';
     final String? selectedShopId = GetStorage().read('selected_shop_id');
-    final url = Uri.parse('${Api.ApiUrl}/deals?shop_id=$selectedShopId&type=grocery');
+    final url =
+        Uri.parse('${Api.ApiUrl}/deals?shop_id=$selectedShopId&type=grocery');
 
     try {
       isLoading(true);
@@ -43,6 +43,7 @@ class DealController extends GetxController {
       } else {
         print("Failed to load deals: ${response.statusCode}");
       }
+      print(deals.value);
     } catch (e) {
       print("Error fetching deals: $e");
     } finally {

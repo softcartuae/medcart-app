@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -79,9 +80,15 @@ class DiscountImageSlider extends StatelessWidget {
                                       offset: Offset(2, 2),
                                     )
                                   ],
-                                  image: DecorationImage(
-                                    image: NetworkImage(imageUrl),
+                                  color: Colors.white,
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  child: CustomNetworkImage(
+                                    imageUrl: imageUrl,
                                     fit: BoxFit.cover,
+                                    width: 140.w,
+                                    height: double.infinity,
                                   ),
                                 ),
                               ),

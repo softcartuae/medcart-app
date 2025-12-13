@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -82,40 +83,50 @@ class MostPopularView extends StatelessWidget {
                         ),
                       ],
                       borderRadius: BorderRadius.circular(8.r),
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          '${Api.ImageUrl}/categories/${item.image}',
-                        ),
-                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                    child: Stack(
                       children: [
-                        Expanded(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15.r),
+                        Positioned.fill(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8.r),
+                            child: CustomNetworkImage(
+                              imageUrl:
+                                  '${Api.ImageUrl}/categories/${item.image}',
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
-                        SizedBox(height: 25.h),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical:
-                                  ScreenUtil().screenWidth > 600 ? 0.h : 10.h),
-                          child: Center(
-                            child: Text(
-                              item.name,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15.r),
+                                ),
                               ),
-                              textAlign: TextAlign.start,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
+                            SizedBox(height: 25.h),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: ScreenUtil().screenWidth > 600
+                                      ? 0.h
+                                      : 10.h),
+                              child: Center(
+                                child: Text(
+                                  item.name,
+                                  style: TextStyle(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                  textAlign: TextAlign.start,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

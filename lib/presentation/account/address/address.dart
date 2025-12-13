@@ -3,7 +3,7 @@ import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_location_marker/flutter_map_location_marker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:latlong2/latlong.dart';
+
 import 'package:get/get.dart';
 import '../../../widgets/button/button.dart';
 import '../../Language Selection/language_controller.dart';

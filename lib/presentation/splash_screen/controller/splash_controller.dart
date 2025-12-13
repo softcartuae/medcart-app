@@ -27,8 +27,8 @@ class SplashController extends GetxController {
         final data = json.decode(response.body);
         final splashResponse = SplashResponse.fromJson(data);
 
-        if (splashResponse.success && splashResponse.data.isNotEmpty) {
-          splashData = splashResponse.data[0];
+        if (splashResponse.success) {
+          splashData = splashResponse.data;
         }
       }
     } catch (e) {

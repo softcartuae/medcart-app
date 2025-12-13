@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -48,8 +49,8 @@ class FavoritesPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: ListTile(
-                  leading: Image.network(
-                    item['image']!,
+                  leading: CustomNetworkImage(
+                    imageUrl: item['image']!,
                     width: 50.w,
                     height: 50.h,
                     fit: BoxFit.cover,

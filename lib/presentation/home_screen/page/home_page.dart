@@ -1,5 +1,5 @@
 import 'package:armaan_mini_market/widgets/app_bar/Appbar.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
@@ -53,7 +53,7 @@ class HomePage extends StatelessWidget {
             return const Center(
                 child: CircularProgressIndicator(color: AppColors.primary));
           }
-      
+
           return RefreshIndicator(
             color: AppColors.primary,
             backgroundColor: Colors.white,
@@ -100,7 +100,6 @@ class HomePage extends StatelessWidget {
                                 ),
                                 suffixIcon: IconButton(
                                   icon: const Icon(Icons.search,
-
                                       color: AppColors.primary),
                                   onPressed: () {
                                     // Navigate to SearchPage with the query
@@ -245,29 +244,10 @@ class HomePage extends StatelessWidget {
                                                   BorderRadius.circular(10.r),
                                             ),
                                             child: promotion.banner.isNotEmpty
-                                                ? CachedNetworkImage(
+                                                ? CustomNetworkImage(
                                                     imageUrl:
                                                         "${Api.ImageUrl}/promotions/${promotion.banner}",
                                                     fit: BoxFit.cover,
-                                                    placeholder:
-                                                        (context, url) =>
-                                                            const Center(
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        color:
-                                                            AppColors.primary,
-                                                        strokeWidth: 2,
-                                                      ),
-                                                    ),
-                                                    errorWidget:
-                                                        (context, url, error) =>
-                                                            Center(
-                                                      child: Icon(
-                                                        Icons.broken_image,
-                                                        size: 30.sp,
-                                                        color: Colors.grey,
-                                                      ),
-                                                    ),
                                                   )
                                                 : Center(
                                                     child: Icon(

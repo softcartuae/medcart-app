@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
@@ -253,20 +254,18 @@ class PopularProductPage extends StatelessWidget {
                                       ),
                                       Expanded(
                                         child: Center(
-                                          child: Image.network(
-                                            '${Api.ImageUrl}/products/${item.product.image}',
+                                          child: CustomNetworkImage(
+                                            imageUrl:
+                                                '${Api.ImageUrl}/products/${item.product.image}',
                                             fit: BoxFit.contain,
                                             width: 100.w,
                                             height: 100.h,
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Icon(
-                                                Icons
-                                                    .image_not_supported_outlined,
-                                                size: 80.w,
-                                                color: Colors.grey.shade400,
-                                              );
-                                            },
+                                            errorWidget: Icon(
+                                              Icons
+                                                  .image_not_supported_outlined,
+                                              size: 80.w,
+                                              color: Colors.grey.shade400,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -429,8 +428,7 @@ class PopularProductPage extends StatelessWidget {
                                                     icon: Icon(
                                                       Icons.remove,
                                                       color: (quantity) > 1
-                                                          ? AppColors
-                                                              .primary
+                                                          ? AppColors.primary
                                                           : Colors.grey,
                                                     ),
                                                     onPressed: () {

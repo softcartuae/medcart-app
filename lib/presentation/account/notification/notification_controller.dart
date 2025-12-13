@@ -14,7 +14,7 @@ class NotificationController extends GetxController {
   final count = 0.obs;
   final String? token = GetStorage().read('access_token');
   final int? userId = GetStorage().read('user_id');
-  final String? selectedStoreId = GetStorage().read('selected_shop_id');
+  // final String? selectedStoreId = GetStorage().read('selected_shop_id');
 
   Future<void> fetchNotifications() async {
     if (userId == null) {
@@ -24,7 +24,14 @@ class NotificationController extends GetxController {
     }
 
     isLoading.value = true;
-    final url = Uri.parse('${Api.ApiUrl}/notifications?shop_id=$selectedStoreId&user_id=$userId');
+    final String? selectedStoreId = GetStorage().read('selected_shop_id');
+    if (selectedStoreId == null) {
+      log('Shop ID is not available');
+      isLoading.value = false;
+      return;
+    }
+    final url = Uri.parse(
+        '${Api.ApiUrl}/notifications?shop_id=$selectedStoreId&user_id=$userId');
 
     try {
       final response = await http.get(
@@ -44,10 +51,12 @@ class NotificationController extends GetxController {
               .map((item) => NotificationModel.fromJson(item))
               .toList();
           notifications.assignAll(fetchedNotifications);
-          unreadCount.value = fetchedNotifications.where((n) => !n.isRead).length;
+          unreadCount.value =
+              fetchedNotifications.where((n) => !n.isRead).length;
         }
       } else {
-        print('Failed to load notifications. Status code: ${response.statusCode}');
+        print(
+            'Failed to load notifications. Status code: ${response.statusCode}');
         print('Response body: ${response.body}');
       }
     } catch (e) {
@@ -87,7 +96,8 @@ class NotificationController extends GetxController {
           print('Failed to mark notification as read: ${jsonData['message']}');
         }
       } else {
-        print('Failed to mark notification as read. Status code: ${response.statusCode}');
+        print(
+            'Failed to mark notification as read. Status code: ${response.statusCode}');
       }
     } catch (e) {
       print('Error marking notification as read: $e');
@@ -97,6 +107,11 @@ class NotificationController extends GetxController {
   Future<void> clearAllNotifications() async {
     final String? token = GetStorage().read('access_token');
     final String? selectedShopId = GetStorage().read('selected_shop_id');
+
+    if (selectedShopId == null) {
+      print('No shop selected');
+      return;
+    }
 
     try {
       final response = await http.post(
@@ -126,7 +141,8 @@ class NotificationController extends GetxController {
           print('Failed to delete notifications: ${jsonData['message']}');
         }
       } else {
-        print('Failed to delete notifications. Status code: ${response.statusCode}');
+        print(
+            'Failed to delete notifications. Status code: ${response.statusCode}');
       }
     } catch (e) {
       print('Error clearing notifications: $e');

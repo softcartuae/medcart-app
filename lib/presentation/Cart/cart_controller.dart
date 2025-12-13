@@ -433,6 +433,11 @@ class CartController extends GetxController {
     GetStorage Box = GetStorage();
     final String token = box.read('access_token');
     final String? selectedShopId = GetStorage().read('selected_shop_id');
+
+    if (selectedShopId == null) {
+      print('No shop selected');
+      return;
+    }
     String Type = Box.read('selectedButton') ?? 'grocery';
 
     if (Type == 'promotion') {
@@ -551,9 +556,17 @@ class CartController extends GetxController {
                 ? selectedTip.value
                 : '0.00';
 
+    final String? selectedShopId = GetStorage().read('selected_shop_id');
+
+    if (selectedShopId == null) {
+      Get.snackbar('Error', 'No shop selected',
+          snackPosition: SnackPosition.BOTTOM);
+      return;
+    }
+
     final Map<String, dynamic> body = {
       "type": bix.read('selectedButton') ?? 'grocery',
-      "shop_id": GetStorage().read('selected_shop_id'),
+      "shop_id": selectedShopId,
       "payment": {
         "method": selectedPaymentMethod.value.toString().split('.').last,
       },

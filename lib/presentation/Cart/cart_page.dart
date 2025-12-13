@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/data/models/deals_model.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
@@ -196,14 +197,13 @@ class _CartPageState extends State<CartPage> {
                                         child: Center(
                                           child: item['image'] != null &&
                                                   item['image'].isNotEmpty
-                                              ? Image.network(
-                                                  '${Api.ImageUrl}/products/${item['image']}',
+                                              ? CustomNetworkImage(
+                                                  imageUrl:
+                                                      '${Api.ImageUrl}/products/${item['image']}',
                                                   width: 80.w,
                                                   height: 80.h,
                                                   fit: BoxFit.contain,
-                                                  errorBuilder: (context, error,
-                                                          stackTrace) =>
-                                                      Icon(
+                                                  errorWidget: Icon(
                                                     Icons.hide_image_outlined,
                                                     size: 90.sp,
                                                     color: Colors.grey,

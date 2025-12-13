@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/services.dart';
@@ -158,20 +159,17 @@ class Account extends StatelessWidget {
                                                               .person, // Default icon
                                                           size: 60.h,
                                                         )
-                                                      : Image.network(
-                                                          '${Api.ImageUrl}/users/${user.image}',
+                                                      : CustomNetworkImage(
+                                                          imageUrl:
+                                                              '${Api.ImageUrl}/users/${user.image}',
                                                           height: 60.h,
                                                           width: 70.w,
                                                           fit: BoxFit.fill,
-                                                          errorBuilder:
-                                                              (context, error,
-                                                                  stackTrace) {
-                                                            return Icon(
-                                                              Icons
-                                                                  .person, // Fallback icon
-                                                              size: 60.h,
-                                                            );
-                                                          },
+                                                          errorWidget: Icon(
+                                                            Icons
+                                                                .person, // Fallback icon
+                                                            size: 60.h,
+                                                          ),
                                                         ),
                                                 )),
                                           ),

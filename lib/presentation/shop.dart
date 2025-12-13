@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
@@ -103,24 +104,22 @@ class SelectStorePage extends StatelessWidget {
                                           topLeft: Radius.circular(12.r),
                                           topRight: Radius.circular(12.r),
                                         ),
-                                        child: Image.network(
-                                          '${Api.ImageUrl}/shops/${store.image}',
+                                        child: CustomNetworkImage(
+                                          imageUrl:
+                                              '${Api.ImageUrl}/shops/${store.image}',
                                           width: double.infinity,
                                           height: 100.h,
                                           fit: BoxFit.cover,
-                                          errorBuilder:
-                                              (context, error, stackTrace) {
-                                            return Container(
-                                              width: double.infinity,
-                                              height: 100.h,
-                                              color: Colors.grey.shade300,
-                                              child: Icon(
-                                                Icons.error,
-                                                color: Colors.white,
-                                                size: 40.sp,
-                                              ),
-                                            );
-                                          },
+                                          errorWidget: Container(
+                                            width: double.infinity,
+                                            height: 100.h,
+                                            color: Colors.grey.shade300,
+                                            child: Icon(
+                                              Icons.error,
+                                              color: Colors.white,
+                                              size: 40.sp,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                       // Store name and address

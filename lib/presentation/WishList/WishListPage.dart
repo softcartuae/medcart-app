@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -82,30 +83,14 @@ class WishlistPage extends StatelessWidget {
                               child: ClipRRect(
                                 borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(10)),
-                                child: Image.network(
-                                  "${Api.ImageUrl}/products/${item.product.image}",
+                                child: CustomNetworkImage(
+                                  imageUrl:
+                                      "${Api.ImageUrl}/products/${item.product.image}",
                                   fit: BoxFit.cover,
                                   width: double.infinity,
-                                  loadingBuilder:
-                                      (context, child, loadingProgress) {
-                                    if (loadingProgress == null) return child;
-                                    return Center(
-                                      child: CircularProgressIndicator(
-                                        value: loadingProgress
-                                                    .expectedTotalBytes !=
-                                                null
-                                            ? loadingProgress
-                                                    .cumulativeBytesLoaded /
-                                                loadingProgress
-                                                    .expectedTotalBytes!
-                                            : null,
-                                      ),
-                                    );
-                                  },
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      Center(
-                                          child: Icon(Icons.broken_image,
-                                              size: 50, color: Colors.grey)),
+                                  errorWidget: Center(
+                                      child: Icon(Icons.broken_image,
+                                          size: 50, color: Colors.grey)),
                                 ),
                               ),
                             ),

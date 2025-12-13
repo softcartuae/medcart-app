@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/data/models/product_varient_value_model.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/helper/helper_class.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
@@ -113,21 +114,22 @@ class ProductDetail extends StatelessWidget {
                                       panEnabled: true, // Allow panning
                                       minScale: 0.5, // Minimum zoom scale
                                       maxScale: 4, // Maximum zoom scale
-                                      child: Image.network(
-                                        '${Api.ImageUrl}/products/${product.image}',
+                                      child: CustomNetworkImage(
+                                        imageUrl:
+                                            '${Api.ImageUrl}/products/${product.image}',
                                         fit: BoxFit.contain,
                                       ),
                                     ),
                                   ),
                                 );
                               },
-                              child: Image.network(
-                                '${Api.ImageUrl}/products/${product.image}',
+                              child: CustomNetworkImage(
+                                imageUrl:
+                                    '${Api.ImageUrl}/products/${product.image}',
                                 width: 180.w,
                                 height: 180.h,
                                 fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Icon(
+                                errorWidget: Icon(
                                   Icons.hide_image_outlined,
                                   size: 180.sp,
                                   color: Colors.grey,
@@ -482,16 +484,16 @@ class ProductDetail extends StatelessWidget {
                                   .primary, // Disable color when in cart
                               ontap: () {
                                 cartController.toggleCart(
-                                    null,
-                                    product.type,
-                                    productData.id,
-                                    product.name,
-                                    value?.price.toString() ?? product.price,
-                                    product.image,
-                                    selectedVariant: value,
-                                    null,
-                                     variantId: value?.id,
-                                    );
+                                  null,
+                                  product.type,
+                                  productData.id,
+                                  product.name,
+                                  value?.price.toString() ?? product.price,
+                                  product.image,
+                                  selectedVariant: value,
+                                  null,
+                                  variantId: value?.id,
+                                );
                                 GetStorage().write('status', '0');
                                 Get.offAll(CustomBottomNavBar());
                               },

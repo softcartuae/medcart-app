@@ -62,6 +62,9 @@ class CustomBottomNavBar extends StatelessWidget {
                 if (currentNavigator != null && currentNavigator.canPop()) {
                   currentNavigator.pop();
                   return false; // Prevent the app from closing
+                } else if (bottomNavController.selectedIndex.value != 0) {
+                  bottomNavController.updateIndex(0);
+                  return false; // Go to Home tab
                 } else {
                   return true; // Allow the app to close if there's nothing to pop
                 }
@@ -229,8 +232,8 @@ class CustomBottomNavBar extends StatelessWidget {
       String imagePath, int index, BottomNavController controller) {
     bool isSelected = controller.selectedIndex.value == index;
     return Container(
-      height: 34.h,
-      width: 40.w,
+      height: index == 3 ? 40.h : 34.h,
+      width: index == 3 ? 50.w : 40.w,
       padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
         color: isSelected ? AppColors.primary : Colors.transparent,
@@ -239,8 +242,8 @@ class CustomBottomNavBar extends StatelessWidget {
       child: Center(
         child: SvgPicture.asset(
           imagePath,
-          width: 18.w,
-          height: 18.h,
+          width: index == 3 ? 25.w : 18.w,
+          height: index == 3 ? 25.h : 18.h,
           color: isSelected ? Colors.white : Colors.black,
         ),
       ),

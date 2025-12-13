@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -54,8 +55,9 @@ class MissingItemPage extends StatelessWidget {
                   // Product details
                   Column(
                     children: [
-                      Image.network(
-                        '${Api.ImageUrl}/products/${order.product.image}',
+                      CustomNetworkImage(
+                        imageUrl:
+                            '${Api.ImageUrl}/products/${order.product.image}',
                         height: 100.h,
                       ),
                       SizedBox(height: 8.h),
@@ -151,8 +153,9 @@ class MissingItemPage extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Center(
-                                        child: Image.network(
-                                          '${Api.ImageUrl}/products/${replacementItem.product.image}',
+                                        child: CustomNetworkImage(
+                                          imageUrl:
+                                              '${Api.ImageUrl}/products/${replacementItem.product.image}',
                                           height: 80.h,
                                           width: 80.w,
                                           fit: BoxFit.contain,

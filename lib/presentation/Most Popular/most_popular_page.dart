@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -120,16 +121,15 @@ class MostPopularPage extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Image.network(
-                                '${Api.ImageUrl}/categories/${item.image}',
+                              CustomNetworkImage(
+                                imageUrl:
+                                    '${Api.ImageUrl}/categories/${item.image}',
                                 fit: BoxFit.contain,
                                 width: 100.w,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Icon(
-                                    Icons.photo,
-                                    size: 100.sp,
-                                  );
-                                },
+                                errorWidget: Icon(
+                                  Icons.photo,
+                                  size: 100.sp,
+                                ),
                               ),
                               Spacer(),
                               Center(

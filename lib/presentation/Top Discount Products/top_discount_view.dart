@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -155,8 +156,9 @@ class TopDiscountView extends StatelessWidget {
                             ),
                             Expanded(
                               child: Center(
-                                child: Image.network(
-                                  '${Api.ImageUrl}/products/${item.product.image}',
+                                child: CustomNetworkImage(
+                                  imageUrl:
+                                      '${Api.ImageUrl}/products/${item.product.image}',
                                   fit: BoxFit.contain,
                                   height: 100.h,
                                   width: 100.w,

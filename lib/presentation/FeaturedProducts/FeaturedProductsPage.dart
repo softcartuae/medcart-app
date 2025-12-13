@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../DiscountProducts/model/Model.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 class FeaturedImageSlider extends StatelessWidget {
@@ -43,11 +44,10 @@ class FeaturedImageSlider extends StatelessWidget {
                 ? const Center(child: Text('No products found'))
                 : CarouselSlider(
                     options: CarouselOptions(
-                      height: 120.h,
-                      enlargeCenterPage: true,
+                      height: 270,
+                      viewportFraction: 1, // 🚀 Full width slide
                       autoPlay: true,
-                      aspectRatio: 16 / 9,
-                      autoPlayInterval: const Duration(seconds: 3),
+                      enlargeCenterPage: false, // 🚀 Prevent shrinking effect
                     ),
                     items: products.map((product) {
                       final imageUrl =
@@ -60,12 +60,13 @@ class FeaturedImageSlider extends StatelessWidget {
                                   FeaturedInnerPage(productId: product.id));
                             },
                             child: Container(
-                              margin: EdgeInsets.symmetric(horizontal: 5.w),
-                              decoration: BoxDecoration(
+                              margin: EdgeInsets.symmetric(horizontal: 8.w),
+                              child: ClipRRect(
                                 borderRadius: BorderRadius.circular(8.r),
-                                image: DecorationImage(
-                                  image: NetworkImage(imageUrl),
-                                  fit: BoxFit.fill,
+                                child: CustomNetworkImage(
+                                  imageUrl: imageUrl,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
                                 ),
                               ),
                             ),

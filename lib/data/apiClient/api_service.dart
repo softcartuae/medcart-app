@@ -49,8 +49,9 @@ class ApiService {
     final String type = GetStorage().read('selectedButton') ?? 'grocery';
     final String? selectedStoreId = box.read('selected_shop_id');
     final String? token = GetStorage().read('access_token');
-    final String apiUrl = '${Api.ApiUrl}/products/popular/cart?&type=$type&shop_id=$selectedStoreId';
-    final response = await http.get(Uri.parse(apiUrl),headers: {
+    final String apiUrl =
+        '${Api.ApiUrl}/products/popular/cart?&type=$type&shop_id=$selectedStoreId';
+    final response = await http.get(Uri.parse(apiUrl), headers: {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer $token',
     });
@@ -69,14 +70,18 @@ class ApiService {
     }
   }
 
-  Future<List<Models>> fetchCategoryProducts(int categoryId, String type) async {
+  Future<List<Models>> fetchCategoryProducts(
+      int categoryId, String type) async {
     final String? selectedStoreId = box.read('selected_shop_id');
-    final response = await http.get(Uri.parse('${Api.CategoryProduct}=$categoryId&type=$type&shop_id=$selectedStoreId'));
+    final response = await http.get(Uri.parse(
+        '${Api.CategoryProduct}=$categoryId&type=$type&shop_id=$selectedStoreId'));
 
     if (response.statusCode == 200) {
       print(response.request);
       final data = jsonDecode(response.body);
-      if (data['success'] == true && data['data'] != null && data['data'] is List) {
+      if (data['success'] == true &&
+          data['data'] != null &&
+          data['data'] is List) {
         return (data['data'] as List)
             .map((item) => Models.fromJson(item))
             .toList();
@@ -91,7 +96,8 @@ class ApiService {
   Future<List<Models>> fetchTabs(int subcategoryId, String type) async {
     final String? selectedStoreId = box.read('selected_shop_id');
 
-    final response = await http.get(Uri.parse('${Api.BaseUrl}/api/products?subcategory_id=$subcategoryId&type=$type&shop_id=$selectedStoreId'));
+    final response = await http.get(Uri.parse(
+        '${Api.BaseUrl}/api/products?subcategory_id=$subcategoryId&type=$type&shop_id=$selectedStoreId'));
 
     if (response.statusCode == 200) {
       print(response.request);
@@ -107,21 +113,36 @@ class ApiService {
     }
   }
 
-  Future<List<SubcategoryModel>> fetchSubcategories(int categoryId, String type) async {
+  Future<List<SubcategoryModel>> fetchSubcategories(
+      int categoryId, String type) async {
     final String? selectedStoreId = box.read('selected_shop_id');
     //final response = await http.get(Uri.parse('${Api.BaseUrl}/api/product-subcategories?category_id=$categoryId&type=$type'));
-    final response = await http.get(Uri.parse('${Api.BaseUrl}/api/product-subcategories?category_id=$categoryId&type=$type&shop_id=$selectedStoreId'));
+    final response = await http.get(Uri.parse(
+        '${Api.BaseUrl}/api/product-subcategories?category_id=$categoryId&type=$type&shop_id=$selectedStoreId'));
 
+    // final temp = {
+    //   "data": [
+    //     {"id": 101, "name": "Citrus", "category_id": 10},
+    //     {"id": 102, "name": "Berries", "category_id": 10}
+    //   ]
+    // };
+    // List<dynamic> subcategoriesJson = temp["data"] as List;
+    // return subcategoriesJson
+    //     .map((json) => SubcategoryModel.fromJson(json))
+    //     .toList();
 
     if (response.statusCode == 200) {
       print(response.request);
       final data = jsonDecode(response.body);
       List<dynamic> subcategoriesJson = data['data'];
-      return subcategoriesJson.map((json) => SubcategoryModel.fromJson(json)).toList();
+      return subcategoriesJson
+          .map((json) => SubcategoryModel.fromJson(json))
+          .toList();
     } else {
       throw Exception('Failed to load subcategories');
     }
   }
+
   Future<List<Models>> fetchDiscountProducts() async {
     // Directly use the Api.DiscountProduct URL without checking for token
     final String apiUrl = Api.DiscountProduct;
@@ -148,7 +169,6 @@ class ApiService {
     final String? select5edStoreId = box.read('selected_shop_id');
     final response = await http.get(Uri.parse('${Api.PopularCategories}'));
 
-
     if (response.statusCode == 200) {
       print(response.request);
       final data = jsonDecode(response.body);
@@ -164,7 +184,6 @@ class ApiService {
     }
   }
 
-
   Future<List<Category>> fetchLaundryCategories() async {
     final response = await http.get(Uri.parse(Api.CategoryLaundry));
 
@@ -176,7 +195,4 @@ class ApiService {
       throw Exception('Failed to load categories');
     }
   }
-
-
-
 }

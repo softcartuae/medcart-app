@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,26 +19,21 @@ class DealsPage extends StatelessWidget {
     Map<int, RxInt> quantityMap = {};
     GetStorage Box = GetStorage();
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        title: const Text(
-          'Deals',
-          style: TextStyle(color: Colors.white),
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          backgroundColor: AppColors.primary,
+          title: const Text(
+            'Deals',
+            style: TextStyle(color: Colors.white),
+          ),
         ),
-      ),
-      body: FutureBuilder(
-        future: dealController.fetchDeals(), // Fetch deals data
-        builder: (context, AsyncSnapshot<void> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+        body: Obx(() {
+          if (dealController.isLoading.value) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (snapshot.hasError) {
-            return const Center(child: Text('Failed to load deals.'));
-          }
 
-          if(snapshot.hasData == false){
-                return const Center(child: Text('Deals Not Available For Now'));
+          if (dealController.deals.isEmpty) {
+            return const Center(child: Text('Deals Not Available For Now'));
           }
 
           return Padding(
@@ -73,23 +69,26 @@ class DealsPage extends StatelessWidget {
                 RxBool isSelected = false.obs;
                 return GestureDetector(
                   onTap: () {
-                    isSelected.value = !isSelected.value;
-                    if (isSelected.value) {
-                      String priceToPost = deal.price.toString();
-                      if (deal.promotionPrice != null) {
-                        priceToPost = deal.promotionPrice
-                            .toString(); // Use promotionPrice if it's not null
-                      }
-                      cartController.toggleCart(
-                        null,
-                        {}.toString(),
-                        deal.product!.id,
-                        deal.product!.name,
-                        priceToPost,
-                        deal.product!.image,
-                        {},
-                      );
-                    } // Toggle the selected state
+                    // isSelected.value = !isSelected.value;
+                    Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) =>
+                            ProductDetail(productId: deal.product!.id)));
+                    // if (isSelected.value) {
+                    //   String priceToPost = deal.price.toString();
+                    //   if (deal.promotionPrice != null) {
+                    //     priceToPost = deal.promotionPrice
+                    //         .toString(); // Use promotionPrice if it's not null
+                    //   }
+                    //   cartController.toggleCart(
+                    //     null,
+                    //     {}.toString(),
+                    //     deal.product!.id,
+                    //     deal.product!.name,
+                    //     priceToPost,
+                    //     deal.product!.image,
+                    //     {},
+                    //   );
+                    // } // Toggle the selected state
                   },
                   child: IntrinsicHeight(
                     child: Container(
@@ -97,8 +96,8 @@ class DealsPage extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(15.r),
-                        boxShadow: [
-                          const BoxShadow(
+                        boxShadow: const [
+                          BoxShadow(
                             color: Colors.black26,
                             blurRadius: 4.0,
                             offset: Offset(0, 2),
@@ -138,11 +137,12 @@ class DealsPage extends StatelessWidget {
                               ),
                               Expanded(
                                 child: Center(
-                                  child: Image.network(
+                                  child: CustomNetworkImage(
+                                    imageUrl:
+                                        '${Api.ImageUrl}/products/${deal.product?.image}',
                                     fit: BoxFit.contain,
                                     height: 100.h,
                                     width: 100.w,
-                                    '${Api.ImageUrl}/products/${deal.product?.image}',
                                   ),
                                 ),
                               ),
@@ -258,7 +258,7 @@ class DealsPage extends StatelessWidget {
                         ),
                         Obx(() {
                           final quantity = quantityMap[deal.product!.id]!
-                              .value; // Use .value for RxInt
+                              .value; // Use .value
                           return isSelected.value
                               ? Positioned.fill(
                                   child: Container(
@@ -357,8 +357,6 @@ class DealsPage extends StatelessWidget {
               },
             ),
           );
-        },
-      ),
-    );
+        }));
   }
 }

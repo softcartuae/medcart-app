@@ -1,4 +1,5 @@
 // import 'package:flutter/material.dart';
+// import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 // import 'package:get/get.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get_storage/get_storage.dart';
@@ -202,12 +203,12 @@
 //                                                 Expanded(
 //                                                   child: Center(
 //                                                     child: item.product.image.isNotEmpty
-//                                                         ? Image.network(
-//                                                       '${Api.ImageUrl}/products/${item.product.image}',
+//                                                         ? CustomNetworkImage(
+//                                                       imageUrl: '${Api.ImageUrl}/products/${item.product.image}',
 //                                                       fit: BoxFit.contain,
 //                                                       height: 100.h,
 //                                                       width: 100.w,
-//                                                       errorBuilder: (context, error, stackTrace) => Icon(
+//                                                       errorWidget: Icon(
 //                                                         Icons.hide_image_outlined,
 //                                                         size: 70.sp,
 //                                                         color: Colors.grey,

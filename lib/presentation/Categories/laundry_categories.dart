@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -136,15 +137,14 @@ class LaundryCategories extends StatelessWidget {
                             //   fit: BoxFit.contain,
                             // ),
                           ),
-                          child: Image.network(
-                            '${Api.ImageUrl}/categories/thumbs/${category.image}',
-                            errorBuilder: (context, error, stackTrace) {
-                              return Icon(
-                                Icons.image_not_supported_outlined,
-                                size: 40.w,
-                                color: Colors.grey.shade400,
-                              );
-                            },
+                          child: CustomNetworkImage(
+                            imageUrl:
+                                '${Api.ImageUrl}/categories/thumbs/${category.image}',
+                            errorWidget: Icon(
+                              Icons.image_not_supported_outlined,
+                              size: 40.w,
+                              color: Colors.grey.shade400,
+                            ),
                           ),
                         ),
                         Text(

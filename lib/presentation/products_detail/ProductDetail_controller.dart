@@ -15,9 +15,10 @@ class ProductController extends GetxController {
 
   // Fetch product data based on productId
   Future<ProductResponse> fetchProductData(int productId) async {
-    final url = Uri.parse("${Api.ApiUrl}/products/${1}");
+    final url = Uri.parse("${Api.ApiUrl}/products/$productId");
 
     try {
+
       isLoading(true);
       final response = await http.get(url);
 
@@ -39,7 +40,6 @@ class ProductController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = "Error: $e";
-      print("Error: $e");
       throw Exception(errorMessage.value);
     } finally {
       isLoading(false);

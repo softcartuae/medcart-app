@@ -1,4 +1,5 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -100,14 +101,13 @@ class CategoriesNavbar extends StatelessWidget {
                               child: Center(
                                 child: category.image != null &&
                                         category.image!.isNotEmpty
-                                    ? Image.network(
-                                        '${Api.ImageUrl}/categories/${category.image}',
+                                    ? CustomNetworkImage(
+                                        imageUrl:
+                                            '${Api.ImageUrl}/categories/${category.image}',
                                         fit: BoxFit.cover,
                                         height: 80.h,
                                         width: 80.w,
-                                        errorBuilder:
-                                            (context, error, stackTrace) =>
-                                                Icon(
+                                        errorWidget: Icon(
                                           Icons.hide_image_outlined,
                                           size: 94.sp,
                                           color: Colors.grey,

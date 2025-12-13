@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:armaan_mini_market/presentation/Top%20Discount%20Products/top_discount_view.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import '../../data/apiClient/api.dart';
 import '../Cart/cart_controller.dart';
 import '../Language Selection/language_controller.dart';
@@ -252,8 +253,9 @@ class TopDiscountPage extends StatelessWidget {
                                       ),
                                       Expanded(
                                         child: Center(
-                                          child: Image.network(
-                                            '${Api.ImageUrl}/products/${item.product.image}',
+                                          child: CustomNetworkImage(
+                                            imageUrl:
+                                                '${Api.ImageUrl}/products/${item.product.image}',
                                             fit: BoxFit.contain,
                                             width: 100.w,
                                             height: 100.h,

@@ -34,7 +34,7 @@ class Deal {
       discountType: json['discount_type'], // Nullable
       discountValue: json['discount_value'], // Nullable
       promotionPrice: json['promotion_price'], // Nullable
-      product: json['product'] != null ? Product.fromJson(json['product']) : null, // Handle null
+      product: json != null ? Product.fromJson(json) : null, // Handle null
     );
   }
 }
@@ -43,7 +43,7 @@ class Product {
   final int id;
   final String name;
   final String image;
-  final String packaging ;
+  final String packaging;
   final String price;
 
   Product({
@@ -59,7 +59,7 @@ class Product {
       id: json['id'] ?? 0, // Default to 0 if null
       name: json['name'] ?? '', // Default to empty string if null
       image: json['image'] ?? '',
-      packaging: json['packaging'] ?? '',// Default to empty string if null
+      packaging: json['packaging'] ?? '', // Default to empty string if null
       price: json['price'] ?? '', // Default to empty string if null
     );
   }

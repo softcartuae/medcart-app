@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,10 +26,10 @@ class SubcategoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Models>>(
-      future: productsController.fetchTabs(subcategory.id),
+      future: productsController.fetchSubCategoryProducts(subcategory.id),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         } else if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
         } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -64,23 +65,9 @@ class SubcategoryPage extends StatelessWidget {
               quantityMap.putIfAbsent(product.product.id, () => 1.obs);
               return GestureDetector(
                 onTap: () {
-                  isSelected.value = !isSelected.value;
-                  if (isSelected.value) {
-                    String priceToPost = product.price.toString();
-                    if (product.promotionPrice != null) {
-                      priceToPost = product.promotionPrice
-                          .toString(); // Use promotionPrice if it's not null
-                    }
-                    cartController.toggleCart(
-                      null,
-                      {}.toString(),
-                      product.product.id,
-                      product.product.name,
-                      priceToPost,
-                      product.product.image,
-                      {},
-                    );
-                  } // Toggle the selected state
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => ProductDetail(productId: product.id)));
+                  return;
                 },
                 child: IntrinsicHeight(
                   child: Container(
@@ -88,7 +75,7 @@ class SubcategoryPage extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(15.r),
-                      boxShadow: [
+                      boxShadow: const [
                         BoxShadow(
                           color: Colors.black26,
                           blurRadius: 4,
@@ -106,7 +93,7 @@ class SubcategoryPage extends StatelessWidget {
                               children: [
                                 GestureDetector(
                                   onTap: () {},
-                                  child: Icon(
+                                  child: const Icon(
                                     Icons.favorite_border,
                                     color: Colors.grey,
                                   ),
@@ -131,8 +118,9 @@ class SubcategoryPage extends StatelessWidget {
                           Expanded(
                             child: Center(
                               child: product.product.image.isNotEmpty
-                                  ? Image.network(
-                                      '${Api.BaseUrl}/storage/images/products/${product.product.image}',
+                                  ? CustomNetworkImage(
+                                      imageUrl:
+                                          '${Api.BaseUrl}/storage/images/products/${product.product.image}',
                                       fit: BoxFit.cover,
                                       height: 80.h,
                                       width: 80.w,
@@ -178,7 +166,7 @@ class SubcategoryPage extends StatelessWidget {
                               children: [
                                 if (product.promotionPrice == null)
                                   Text(
-                                    '\AED${product.price}',
+                                    'AED${product.price}',
                                     style: TextStyle(
                                       fontSize: 8.sp,
                                       fontWeight: FontWeight.w700,
@@ -190,7 +178,7 @@ class SubcategoryPage extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '\AED${product.price}',
+                                        'AED${product.price}',
                                         style: TextStyle(
                                           fontSize: 8.sp,
                                           fontWeight: FontWeight.w700,
@@ -199,7 +187,7 @@ class SubcategoryPage extends StatelessWidget {
                                         ),
                                       ),
                                       Text(
-                                        '\AED${product.promotionPrice}',
+                                        'AED${product.promotionPrice}',
                                         style: TextStyle(
                                           fontSize: 8.sp,
                                           fontWeight: FontWeight.w700,
@@ -227,6 +215,30 @@ class SubcategoryPage extends StatelessWidget {
                                     onTap: isInCart
                                         ? null
                                         : () {
+                                            isSelected.value =
+                                                !isSelected.value;
+                                            if (isSelected.value) {
+                                              String priceToPost =
+                                                  product.price.toString();
+                                              if (product.promotionPrice !=
+                                                  null) {
+                                                priceToPost = product
+                                                    .promotionPrice
+                                                    .toString(); // Use promotionPrice if it's not null
+                                              }
+                                              cartController.toggleCart(
+                                                null,
+                                                {}.toString(),
+                                                product.product.id,
+                                                product.product.name,
+                                                priceToPost,
+                                                product.product.image,
+                                                {},
+                                              );
+                                            } // Toggle the selected state
+
+                                            return;
+
                                             cartController.toggleCart(
                                               null,
                                               {}.toString(),

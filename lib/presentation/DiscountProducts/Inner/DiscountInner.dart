@@ -1,3 +1,4 @@
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -242,11 +243,11 @@ class DiscountInnerPage extends StatelessWidget {
                           ),
                           SizedBox(height: 6.h),
                           Expanded(
-                            child: Image.network(
-                              '${Api.ImageUrl}/products/${product.image}',
+                            child: CustomNetworkImage(
+                              imageUrl:
+                                  '${Api.ImageUrl}/products/${product.image}',
                               fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) =>
-                                  Icon(Icons.image_not_supported),
+                              errorWidget: Icon(Icons.image_not_supported),
                             ),
                           ),
                           SizedBox(height: 6.h),

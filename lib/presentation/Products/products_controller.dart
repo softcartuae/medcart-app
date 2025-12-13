@@ -56,6 +56,17 @@ class ProductsController extends GetxController {
     }
   }
 
+  Future<List<Models>> fetchSubCategoryProducts(int subcategoryId) async {
+    final type = Box.read('selectedButton');
+    try {
+      // Fetch data directly without modifying isLoading or productItems
+      return await apiService.fetchTabs(subcategoryId, type);
+    } catch (e) {
+      print('Error fetching subcategory products: $e');
+      return [];
+    }
+  }
+
   Future<List<SubcategoryModel>> fetchSubcategories(int categoryId) async {
     final type = Box.read('selectedButton'); // Read 'type' here
     try {

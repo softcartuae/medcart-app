@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -184,10 +185,11 @@ class PromoProductsPage extends StatelessWidget {
                                         ),
                                         Expanded(
                                           child: Center(
-                                            child: Image.network(
+                                            child: CustomNetworkImage(
                                               fit: BoxFit.contain,
                                               width: 100.w,
-                                              '${Api.ImageUrl}/products/${item.product.image}',
+                                              imageUrl:
+                                                  '${Api.ImageUrl}/products/${item.product.image}',
                                             ),
                                           ),
                                         ),

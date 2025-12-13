@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:armaan_mini_market/presentation/Promotions/promotiontimer.dart';
@@ -17,13 +18,14 @@ class PromotionsPage extends StatelessWidget {
       children: [
         Obx(() {
           if (controller.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: const CircularProgressIndicator());
           } else if (controller.promotionsList.isEmpty) {
-            return Center(child: Text('No promotions available'));
+            return const Center(child: Text('No promotions available'));
           } else {
             // Filter promotions based on the end date
             final now = DateTime.now();
-            final activePromotions = controller.promotionsList.where((promotion) {
+            final activePromotions =
+                controller.promotionsList.where((promotion) {
               try {
                 final endDate = dateFormatter.parse(promotion.end);
                 return endDate.isAfter(now);
@@ -48,7 +50,8 @@ class PromotionsPage extends StatelessWidget {
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => PromoProductsPage(promotionName: promotion.name),
+                        builder: (_) =>
+                            PromoProductsPage(promotionName: promotion.name),
                       ),
                     );
                   },
@@ -59,15 +62,17 @@ class PromotionsPage extends StatelessWidget {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            '${Api.ImageUrl}/promotions/${promotion.banner}',
+                          child: CustomNetworkImage(
+                            imageUrl:
+                                '${Api.ImageUrl}/promotions/${promotion.banner}',
                             width: double.infinity,
                             fit: BoxFit.cover,
                           ),
                         ),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8.0, horizontal: 12.0),
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.6),
                             borderRadius: const BorderRadius.only(
@@ -89,4 +94,3 @@ class PromotionsPage extends StatelessWidget {
     );
   }
 }
-

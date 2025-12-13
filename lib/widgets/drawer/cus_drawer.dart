@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -143,16 +144,15 @@ class CustomMenu extends StatelessWidget {
                                           child: user?.image == null ||
                                                   user!.image!.isEmpty
                                               ? Icon(Icons.person, size: 60.h)
-                                              : Image.network(
-                                                  '${Api.ImageUrl}/users/${user.image}',
+                                              : CustomNetworkImage(
+                                                  imageUrl:
+                                                      '${Api.ImageUrl}/users/${user.image}',
                                                   height: 60.h,
                                                   width: 70.w,
                                                   fit: BoxFit.fill,
-                                                  errorBuilder: (context, error,
-                                                      stackTrace) {
-                                                    return Icon(Icons.person,
-                                                        size: 60.h);
-                                                  },
+                                                  errorWidget: Icon(
+                                                      Icons.person,
+                                                      size: 60.h),
                                                 ),
                                         ),
                                       ),
@@ -436,20 +436,23 @@ class CustomMenu extends StatelessWidget {
                     print("Tapped");
                     languagecontroller.openWhatsApp();
                   },
-                  child: Image.network(
-                    "https://static.vecteezy.com/system/resources/thumbnails/018/930/746/small/whatsapp-logo-whatsapp-icon-whatsapp-transparent-free-png.png",
+                  child: CustomNetworkImage(
+                    imageUrl:
+                        "https://static.vecteezy.com/system/resources/thumbnails/018/930/746/small/whatsapp-logo-whatsapp-icon-whatsapp-transparent-free-png.png",
                     width: 38.w,
                   ),
                 ),
-                Image.network(
-                  "https://cdn-icons-png.flaticon.com/128/15707/15707749.png",
+                CustomNetworkImage(
+                  imageUrl:
+                      "https://cdn-icons-png.flaticon.com/128/15707/15707749.png",
                   width: 24.w,
                 ),
                 SizedBox(
                   width: 6.w,
                 ),
-                Image.network(
-                  "https://cdn-icons-png.flaticon.com/128/5968/5968764.png",
+                CustomNetworkImage(
+                  imageUrl:
+                      "https://cdn-icons-png.flaticon.com/128/5968/5968764.png",
                   width: 24.w,
                 ),
               ],

@@ -13,6 +13,7 @@ import 'package:armaan_mini_market/presentation/Delivery%20Time%20Slots/delivery
 import 'package:armaan_mini_market/presentation/home_screen/page/home_page.dart';
 import 'package:armaan_mini_market/tst12.dart';
 import 'package:armaan_mini_market/widgets/button/button.dart';
+import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import '../../data/apiClient/api.dart';
 import '../../data/models/register_model.dart';
 import '../Cart/cart_controller.dart';
@@ -400,14 +401,13 @@ class OrderDetails extends StatelessWidget {
                                 child: Center(
                                   child: item['image'] != null &&
                                           item['image'].isNotEmpty
-                                      ? Image.network(
-                                          '${Api.ImageUrl}/products/${item['image']}',
+                                      ? CustomNetworkImage(
+                                          imageUrl:
+                                              '${Api.ImageUrl}/products/${item['image']}',
                                           width: 80.w,
                                           height: 80.h,
                                           fit: BoxFit.contain,
-                                          errorBuilder:
-                                              (context, error, stackTrace) =>
-                                                  Icon(
+                                          errorWidget: Icon(
                                             Icons.hide_image_outlined,
                                             size: 50.sp,
                                             color: Colors.grey,
