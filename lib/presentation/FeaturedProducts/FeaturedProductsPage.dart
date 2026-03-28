@@ -34,7 +34,10 @@ class FeaturedImageSlider extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             child: Text(
               "Featured Products",
-              style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black),
             ),
           ),
           SizedBox(height: 10.h),

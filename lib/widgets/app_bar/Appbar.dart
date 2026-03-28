@@ -21,6 +21,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     
 
     return AppBar(
+      toolbarHeight: toolbarHeight,
       backgroundColor: AppColors.primary,
       iconTheme: const IconThemeData(color: Colors.white),
       title: Text(
@@ -29,10 +30,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             fontSize: 18.sp, fontWeight: FontWeight.w600, color: Colors.white),
       ),
     );
-
-   
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(60);
+  Size get preferredSize => Size.fromHeight(toolbarHeight);
 }

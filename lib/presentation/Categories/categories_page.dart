@@ -1,16 +1,15 @@
 import 'package:armaan_mini_market/constants/app_colors.dart';
+import 'package:armaan_mini_market/data/apiClient/api.dart';
+import 'package:armaan_mini_market/presentation/Categories/categories_detail.dart';
+import 'package:armaan_mini_market/presentation/Categories/see%20all_page.dart';
+import 'package:armaan_mini_market/presentation/Language%20Selection/language_controller.dart';
+import 'package:armaan_mini_market/presentation/home_screen/controller/home_controller.dart';
 import 'package:armaan_mini_market/widgets/custom_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:armaan_mini_market/presentation/Categories/see%20all_page.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:shimmer/shimmer.dart';
-
-import '../../data/apiClient/api.dart';
-import '../Language Selection/language_controller.dart';
-import '../home_screen/controller/home_controller.dart';
-import 'categories_detail.dart';
 
 class CategoriesPage extends StatelessWidget {
   final HomeController categoryController = Get.put(HomeController());
@@ -20,39 +19,44 @@ class CategoriesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // 🔹 Header
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 languagecontroller.categoriesText,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: ScreenUtil().screenWidth > 600 ? 16.sp : 18.sp,
-                ),
+                style:   TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black),
               ),
               GestureDetector(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const SeeAllPage()),
+                  );
+                },
                 child: Text(
                   languagecontroller.seeallText,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14.sp,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                     fontSize: 16,
                     color: AppColors.primary,
                   ),
                 ),
-                onTap: () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SeeAllPage()));
-                },
               ),
             ],
           ),
         ),
+
+        // 🔹 Grid
         FutureBuilder(
           future: categoryController.fetchCategories(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
+
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
@@ -63,27 +67,26 @@ class CategoriesPage extends StatelessWidget {
                   mainAxisSpacing: 10.h,
                   childAspectRatio: 0.7,
                 ),
-                itemCount: categoryController.categories.length,
+                itemCount: 12,
                 itemBuilder: (context, index) {
                   return Shimmer.fromColors(
                     baseColor: Colors.grey[300]!,
                     highlightColor: Colors.grey[100]!,
                     child: Column(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
+                        AspectRatio(
+                          aspectRatio: 1,
                           child: Container(
-                            height: 80.h,
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(10.r),
                             ),
                           ),
                         ),
                         SizedBox(height: 5.h),
                         Container(
                           height: 10.h,
-                          width: 60.w,
+                          margin: EdgeInsets.symmetric(horizontal: 8.w),
                           color: Colors.white,
                         ),
                       ],
@@ -91,72 +94,74 @@ class CategoriesPage extends StatelessWidget {
                   );
                 },
               );
-            } else if (snapshot.hasError) {
-              return const Center(child: Text("Error loading categories."));
-            } else {
-              final limitedCategories =
-                  categoryController.categories.take(12).toList();
-              return GridView.builder(
-                padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 12.w,
-                  mainAxisSpacing: 12.h,
-                  childAspectRatio: 0.7,
-                  mainAxisExtent: 124,
-                ),
-                itemCount: limitedCategories.length,
-                itemBuilder: (context, index) {
-                  final category = limitedCategories[index];
-                  return GestureDetector(
-                    onTap: () {
-                      // Push DetailPage within the current navigator
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => DetailPage(
-                            categoryId: category.id.toString(),
-                            categoryName: category.name,
-                          ),
+         
+            }
+
+            if (snapshot.hasError) {
+              return const Text("Error loading categories");
+            }
+
+            final categories = categoryController.categories.take(12).toList();
+
+            return GridView.builder(
+              padding: const EdgeInsets.all(12),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: categories.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 0.8, 
+              ),
+              itemBuilder: (context, index) {
+                final category = categories[index];
+
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => DetailPage(
+                          categoryId: category.id.toString(),
+                          categoryName: category.name,
                         ),
-                      );
-                    },
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 60.h,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                          ),
+                      ),
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      // 🔹 Image
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
                           child: CustomNetworkImage(
                             imageUrl: category.image == 'default_image.png'
                                 ? '${Api.ImageUrl}/default.jpg'
                                 : '${Api.ImageUrl}/categories/thumbs/${category.image}',
-                            errorWidget: Icon(
-                              Icons.image_not_supported_outlined,
-                              size: 40.w,
-                              color: Colors.grey.shade400,
-                            ),
+                            fit: BoxFit.cover,
+                            width: double.infinity,
                           ),
                         ),
-                    
-                        Text(
-                          category.name,
-                          style: TextStyle(
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w800,
-                          ),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                        ),
+                      ),
 
-                      ],
-                    ),
-                  );
-                },
-              );
-            }
+                      const SizedBox(height: 6),
+
+                      // 🔹 Text
+                      Text(
+                        category.name,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
           },
         ),
       ],

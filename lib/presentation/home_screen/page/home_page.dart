@@ -48,7 +48,7 @@ class HomePage extends StatelessWidget {
       child: Scaffold(
         // drawer: CusDrawer(),
         backgroundColor: Colors.white,
-        appBar: CustomAppBar(toolbarHeight: 100.h),
+        appBar: CustomAppBar(toolbarHeight: 40.h),
         body: Obx(() {
           if (controller.isLoading.value) {
             // Loading logic here
@@ -141,7 +141,7 @@ class HomePage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    SizedBox(height: 10.h),
+                    // SizedBox(height: 10.h),
                     if (controller.isLaundrySelected.value)
                       LaundryCategories()
                     else if (controller.isOfferSelected.value)
@@ -163,7 +163,6 @@ class HomePage extends StatelessWidget {
                             child: const CusCarousel(),
                           ),
 
-                          SizedBox(height: 10.h),
                           Obx(() {
                             if (controller.isLoading.value) {
                               return const Center(
@@ -193,24 +192,19 @@ class HomePage extends StatelessWidget {
 
                             final promotions =
                                 controller.promotionResponse.value!.data;
-                            final hasFewItems = promotions.length <= 2;
                             return SizedBox(
                               height: 120.h,
                               child: CarouselSlider(
                                 options: CarouselOptions(
                                   height: 120.h,
-                                  autoPlay: true, // Always enable auto-play
-                                  autoPlayInterval: const Duration(
-                                      seconds:
-                                          3), // Change slide every 3 seconds
-                                  autoPlayAnimationDuration: const Duration(
-                                      milliseconds: 800), // Animation duration
-                                  autoPlayCurve:
-                                      Curves.fastOutSlowIn, // Animation curve
-                                  pauseAutoPlayOnTouch:
-                                      true, // Pause when user touches
-                                  enlargeCenterPage: promotions.length > 1,
-                                  viewportFraction: hasFewItems ? 0.3 : 0.4,
+                                  viewportFraction: 1,
+                                  enlargeCenterPage: false,
+                                  autoPlay: true,
+                                  autoPlayInterval: const Duration(seconds: 3),
+                                  autoPlayAnimationDuration:
+                                      const Duration(milliseconds: 800),
+                                  autoPlayCurve: Curves.fastOutSlowIn,
+                                  pauseAutoPlayOnTouch: true,
                                   enableInfiniteScroll: promotions.length > 1,
                                   onPageChanged: (index, reason) {
                                     controller.currentIndex.value = index;
@@ -229,21 +223,18 @@ class HomePage extends StatelessWidget {
                                             transition: Transition.rightToLeft,
                                           );
                                         },
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(10.r),
-                                          child: Container(
-                                            width: 100.w,
-                                            decoration: BoxDecoration(
-                                              color: Colors.grey.shade200,
-                                              borderRadius:
-                                                  BorderRadius.circular(10.r),
-                                            ),
+                                        child: Container(
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 8.w),
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(10.r),
                                             child: promotion.banner.isNotEmpty
                                                 ? CustomNetworkImage(
                                                     imageUrl:
                                                         "${Api.ImageUrl}/promotions/app/${promotion.banner}",
                                                     fit: BoxFit.cover,
+                                                    width: double.infinity,
                                                   )
                                                 : Center(
                                                     child: Icon(

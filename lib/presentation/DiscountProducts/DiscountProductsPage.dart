@@ -44,14 +44,17 @@ class DiscountImageSlider extends StatelessWidget {
                   child: Text(
                     "Top Discount Products",
                     style:
-                        TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                        TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black),
                   ),
                 ),
                 SizedBox(
                   height: 5.h,
                 ),
                 SizedBox(
-                  height: 170.h,
+                  height: 120.h,
                   child: products.isEmpty
                       ? const Center(child: Text('No products found'))
                       : ListView.builder(
