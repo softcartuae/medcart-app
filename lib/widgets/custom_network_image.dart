@@ -11,14 +11,14 @@ class CustomNetworkImage extends StatelessWidget {
   final Widget? errorWidget;
 
   const CustomNetworkImage({
-    Key? key,
+    super.key,
     required this.imageUrl,
     this.height,
     this.width,
     this.fit,
     this.placeholder,
     this.errorWidget,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +41,7 @@ class CustomNetworkImage extends StatelessWidget {
       errorWidget: (context, url, error) =>
           errorWidget ??
           const Center(
+            
             child: Icon(
               Icons.image,
               color: Colors.grey,

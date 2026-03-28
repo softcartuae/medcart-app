@@ -26,7 +26,7 @@ Future<void> handleBackgroundMessage(RemoteMessage message) async {
   );
   const platformDetails = NotificationDetails(android: androidDetails);
   await fln.initialize(const InitializationSettings(
-    android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+    android: AndroidInitializationSettings('@mipmap/launcher_icon'),
     iOS: DarwinInitializationSettings(),
   ));
   // Use notification title/body from message.notification when available
@@ -72,7 +72,7 @@ class FirebaseApi {
     }
 
     // Initialize flutter_local_notifications for foreground notifications
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidInit = AndroidInitializationSettings('@mipmap/launcher_icon');
     const iOSInit = DarwinInitializationSettings();
     const initSettings = InitializationSettings(
       android: androidInit,

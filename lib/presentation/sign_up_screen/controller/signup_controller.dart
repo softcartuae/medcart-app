@@ -4,13 +4,13 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart'; // Import Firebase Auth
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import '../../../data/apiClient/api.dart';
 import '../../../data/models/register_model.dart';
 import '../../Cart/cart_controller.dart';
 import '../../OTP Field/otp_field.dart';
 import '../../bottomnav/page/bottom_nav.dart';
-import '../../home_screen/page/home_page.dart';
 
 class SignupController extends GetxController {
   RxBool isChecked = false.obs;
@@ -22,15 +22,15 @@ class SignupController extends GetxController {
   var selectedCountryCode = ''.obs;
   var verificationId = ''.obs;
   var isRegistrationSuccessful = false.obs;
-  final CartController cartController =
-  Get.find<CartController>();
+  final CartController cartController = Get.find<CartController>();
 
   final TextEditingController nameController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final TextEditingController mobileNoController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController passwordConfirmController = TextEditingController();
+  final TextEditingController passwordConfirmController =
+      TextEditingController();
   final TextEditingController otpController = TextEditingController();
 
   // List to keep track of registered mobile numbers
@@ -68,7 +68,8 @@ class SignupController extends GetxController {
 
   // Method to send OTP
   Future<void> sendOtp() async {
-    final phoneNumber = '${selectedCountryCode.value}${mobileNoController.text}';
+    final phoneNumber =
+        '${selectedCountryCode.value}${mobileNoController.text}';
     try {
       await FirebaseAuth.instance.verifyPhoneNumber(
         phoneNumber: phoneNumber,
@@ -84,7 +85,8 @@ class SignupController extends GetxController {
         },
         codeSent: (String verificationId, int? resendToken) {
           this.verificationId.value = verificationId;
-          Get.snackbar('OTP Sent', 'An OTP has been sent to your mobile number.',
+          Get.snackbar(
+              'OTP Sent', 'An OTP has been sent to your mobile number.',
               snackPosition: SnackPosition.BOTTOM);
         },
         codeAutoRetrievalTimeout: (String verificationId) {
@@ -107,8 +109,17 @@ class SignupController extends GetxController {
       return;
     }
 
+    if (verificationId.value.isEmpty) {
+      Get.snackbar(
+          'Error', 'Verification ID is missing. Please wait or resend OTP.',
+          snackPosition: SnackPosition.BOTTOM);
+      print('Error: verificationId is empty');
+      return;
+    }
+
     isLoading.value = true; // Start loading
     try {
+      print('Verifying OTP: $otp with ID: ${verificationId.value}');
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId.value,
         smsCode: otp,
@@ -121,7 +132,7 @@ class SignupController extends GetxController {
     } catch (e) {
       Get.snackbar('Error', 'Failed to verify OTP: $e',
           snackPosition: SnackPosition.BOTTOM);
-      print('Error: $e');
+      print('Error verifying OTP: $e');
     } finally {
       isLoading.value = false; // Stop loading
     }
@@ -134,9 +145,20 @@ class SignupController extends GetxController {
       final String? selectedStoreId = GetStorage().read('selected_shop_id');
       final double? latitude = GetStorage().read('latitude');
       final double? longitude = GetStorage().read('longitude');
-      final String? language = GetStorage().read('selectedLanguage') ?? 'English';
-         String? fcmToken = GetStorage().read('fcm_token');
-
+      final String? language =
+          GetStorage().read('selectedLanguage') ?? 'English';
+      String? fcmToken = GetStorage().read('fcm_token');
+      if (fcmToken == null || fcmToken.isEmpty) {
+        try {
+          fcmToken = await FirebaseMessaging.instance.getToken();
+          if (fcmToken != null) {
+            GetStorage().write('fcm_token', fcmToken);
+            print('Fetched new FCM Token: $fcmToken');
+          }
+        } catch (e) {
+          print('Error fetching FCM token: $e');
+        }
+      }
 
       final response = await http.post(
         Uri.parse(Api.Register),
@@ -153,7 +175,7 @@ class SignupController extends GetxController {
           'latitude': latitude,
           'longitude': longitude,
           'language': language,
-           'fcm_token': fcmToken,
+          'fcm_token': fcmToken,
         }),
       );
 
@@ -184,15 +206,17 @@ class SignupController extends GetxController {
 
         registeredMobileNumbers.add(mobileNoController.text);
         Get.offAll(() => CustomBottomNavBar());
-
       } else {
         // Handle and simplify duplicate email error
-        final errorRaw = responseData['error'] ?? responseData['message'] ?? 'Registration failed';
+        final errorRaw = responseData['error'] ??
+            responseData['message'] ??
+            'Registration failed';
         String userFriendlyError = errorRaw.toString();
 
         // Clean duplicate entry errors
         if (userFriendlyError.contains("Duplicate entry")) {
-          final match = RegExp(r"Duplicate entry '(.+?)'").firstMatch(userFriendlyError);
+          final match =
+              RegExp(r"Duplicate entry '(.+?)'").firstMatch(userFriendlyError);
           if (match != null) {
             final email = match.group(1);
             userFriendlyError = "Email '$email' is already registered.";
@@ -217,8 +241,6 @@ class SignupController extends GetxController {
       isLoading.value = false;
     }
   }
-
-
 
   // Form validation logic
   bool _validateForm() {
@@ -281,7 +303,7 @@ class SignupController extends GetxController {
         // Parse the response if needed
         final responseData = jsonDecode(response.body);
         //Get.snackbar('Success', 'Mobile number validated successfully!',
-            //snackPosition: SnackPosition.BOTTOM);
+        //snackPosition: SnackPosition.BOTTOM);
         print('Response: $responseData');
 
         isRegistrationSuccessful.value = true; // Set to true on success
@@ -300,11 +322,10 @@ class SignupController extends GetxController {
     }
   }
 
-
   @override
   void onClose() {
     nameController.dispose();
-   // addressController.dispose();
+    // addressController.dispose();
     mobileNoController.dispose();
     emailController.dispose();
     passwordController.dispose();
@@ -312,5 +333,4 @@ class SignupController extends GetxController {
     otpController.dispose();
     super.onClose();
   }
-
 }

@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:armaan_mini_market/presentation/Categories/see%20all_page.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -102,7 +101,7 @@ class CategoriesPage extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
+                  crossAxisCount: 3,
                   crossAxisSpacing: 12.w,
                   mainAxisSpacing: 12.h,
                   childAspectRatio: 0.7,
@@ -129,16 +128,11 @@ class CategoriesPage extends StatelessWidget {
                           height: 60.h,
                           decoration: const BoxDecoration(
                             color: Colors.white,
-                            // image: DecorationImage(
-                            //   image: NetworkImage(
-                            //     '${Api.ImageUrl}/categories/${category.image}',
-                            //   ),
-                            //   fit: BoxFit.contain,
-                            // ),
                           ),
                           child: CustomNetworkImage(
-                            imageUrl:
-                                '${Api.ImageUrl}/categories/thumbs/${category.image}',
+                            imageUrl: category.image == 'default_image.png'
+                                ? '${Api.ImageUrl}/default.jpg'
+                                : '${Api.ImageUrl}/categories/thumbs/${category.image}',
                             errorWidget: Icon(
                               Icons.image_not_supported_outlined,
                               size: 40.w,
@@ -146,15 +140,7 @@ class CategoriesPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        // Image.network( '${Api.ImageUrl}/categories/thumbs/${category.image}',
-                        //   errorBuilder: (context, error, stackTrace) {
-                        //     return Icon(
-                        //       Icons.image_not_supported_outlined,
-                        //       size: 40.w,
-                        //       color: Colors.grey.shade400,
-                        //     );
-                        //   },
-                        // ),
+                    
                         Text(
                           category.name,
                           style: TextStyle(
@@ -164,6 +150,7 @@ class CategoriesPage extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 2,
                         ),
+
                       ],
                     ),
                   );

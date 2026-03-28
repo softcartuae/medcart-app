@@ -43,8 +43,8 @@ class LaundryCategories extends StatelessWidget {
                   ),
                 ),
                 onTap: () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => SeeAllPage()));
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SeeAllPage()));
                 },
               ),
             ],
@@ -57,7 +57,7 @@ class LaundryCategories extends StatelessWidget {
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 10.w,
@@ -72,7 +72,7 @@ class LaundryCategories extends StatelessWidget {
                     child: Column(
                       children: [
                         Padding(
-                          padding: EdgeInsets.all(8.0),
+                          padding: const EdgeInsets.all(8.0),
                           child: Container(
                             height: 80.h,
                             decoration: BoxDecoration(
@@ -93,18 +93,18 @@ class LaundryCategories extends StatelessWidget {
                 },
               );
             } else if (snapshot.hasError) {
-              return Center(child: Text("Error loading categories."));
+              return const Center(child: Text("Error loading categories."));
             } else if (categoryController.categories.isEmpty ||
                 categoryController.categories
                     .every((category) => category.type != 'laundry')) {
-              return Center(child: Text("No laundry items found"));
+              return const Center(child: Text("No laundry items found"));
             } else {
               return GridView.builder(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
+                  crossAxisCount: 3,
                   crossAxisSpacing: 12.w,
                   mainAxisSpacing: 12.h,
                   childAspectRatio: 0.7,
@@ -128,7 +128,7 @@ class LaundryCategories extends StatelessWidget {
                       children: [
                         Container(
                           height: 70.h,
-                          decoration: BoxDecoration(
+                          decoration: const BoxDecoration(
                             color: Colors.white,
                             // image: DecorationImage(
                             //   image: NetworkImage(
@@ -138,8 +138,7 @@ class LaundryCategories extends StatelessWidget {
                             // ),
                           ),
                           child: CustomNetworkImage(
-                            imageUrl:
-                                '${Api.ImageUrl}/categories/thumbs/${category.image}',
+                            imageUrl: '${Api.ImageUrl}/${category.image}',
                             errorWidget: Icon(
                               Icons.image_not_supported_outlined,
                               size: 40.w,

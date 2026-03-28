@@ -18,7 +18,7 @@ class PromotionsPage extends StatelessWidget {
       children: [
         Obx(() {
           if (controller.isLoading.value) {
-            return const Center(child: const CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (controller.promotionsList.isEmpty) {
             return const Center(child: Text('No promotions available'));
           } else {

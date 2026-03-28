@@ -1,6 +1,8 @@
 import 'package:armaan_mini_market/widgets/app_bar/Appbar.dart';
 import 'package:armaan_mini_market/widgets/custom_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/services.dart';
@@ -124,24 +126,18 @@ class HomePage extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 10.w),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (_) => ScannerPage()));
-                            },
-                            child: Container(
-                                height: 45.h,
-                                width: 45.w,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10.r),
-                                  color: Colors.grey.shade100,
-                                ),
-                                child: Icon(
-                                  Icons.document_scanner,
-                                  color: AppColors.primary,
-                                  size: 26.sp,
-                                )),
-                          ),
+                          Container(
+                              height: 45.h,
+                              width: 45.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10.r),
+                                color: Colors.grey.shade100,
+                              ),
+                              child: Icon(
+                                Icons.document_scanner,
+                                color: AppColors.primary,
+                                size: 26.sp,
+                              )),
                         ],
                       ),
                     ),
@@ -246,7 +242,7 @@ class HomePage extends StatelessWidget {
                                             child: promotion.banner.isNotEmpty
                                                 ? CustomNetworkImage(
                                                     imageUrl:
-                                                        "${Api.ImageUrl}/promotions/${promotion.banner}",
+                                                        "${Api.ImageUrl}/promotions/app/${promotion.banner}",
                                                     fit: BoxFit.cover,
                                                   )
                                                 : Center(

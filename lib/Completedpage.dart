@@ -15,7 +15,7 @@ class Completedpage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String _formatOrderDate(String raw) {
+    String formatOrderDate(String raw) {
       try {
         // Try ISO or common formats
         DateTime? parsed = DateTime.tryParse(raw);
@@ -32,7 +32,7 @@ class Completedpage extends StatelessWidget {
       return raw.length >= 10 ? raw.substring(0, 10) : raw;
     }
 
-    String _formatOrderTime(String raw) {
+    String formatOrderTime(String raw) {
       try {
         DateTime? parsed = DateTime.tryParse(raw);
         if (parsed == null) {
@@ -118,7 +118,7 @@ class Completedpage extends StatelessWidget {
               if (orderDate != null) ...[
                 const SizedBox(height: 6),
                 Text(
-                  'Order Date : ${_formatOrderDate(orderDate!)} ${_formatOrderTime(orderDate!)}',
+                  'Order Date : ${formatOrderDate(orderDate!)} ${formatOrderTime(orderDate!)}',
                   style: const TextStyle(
                     fontSize: 14,
                     color: Colors.black54,

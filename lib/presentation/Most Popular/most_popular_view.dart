@@ -90,8 +90,7 @@ class MostPopularView extends StatelessWidget {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8.r),
                             child: CustomNetworkImage(
-                              imageUrl:
-                                  '${Api.ImageUrl}/categories/${item.image}',
+                              imageUrl: '${Api.ImageUrl}/${item.image}',
                               fit: BoxFit.cover,
                             ),
                           ),

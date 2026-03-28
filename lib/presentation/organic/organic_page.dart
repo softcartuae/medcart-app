@@ -1,17 +1,14 @@
-import 'dart:convert';
 import 'package:armaan_mini_market/widgets/custom_network_image.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 import '../../data/apiClient/api.dart';
 import '../../data/models/models.dart';
 import '../Cart/cart_controller.dart';
 import '../Products/products_controller.dart';
 import '../products_detail/ProductDetail.dart';
-import 'all_organic_food.dart';
 
 class SubcategoryPage extends StatelessWidget {
   final SubcategoryModel subcategory;

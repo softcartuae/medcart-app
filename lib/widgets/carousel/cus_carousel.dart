@@ -69,7 +69,7 @@ class CusCarousel extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         child: CustomNetworkImage(
                           imageUrl:
-                              '${Api.ImageUrl}/promotions/${promotion.banner}',
+                              '${Api.ImageUrl}/promotions/app/${promotion.banner}',
                           fit: BoxFit.cover,
                           width: double.infinity,
                           height: double.infinity,

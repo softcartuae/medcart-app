@@ -6,7 +6,6 @@ import '../../../data/models/category_model.dart';
 import '../../../data/apiClient/api.dart';
 import '../models/models.dart';
 import '../models/most_popular_model.dart';
-import '../models/promotion_model.dart';
 
 class ApiService {
   final box = GetStorage();
@@ -28,7 +27,7 @@ class ApiService {
 
   Future<List<Models>> fetchPopularProductstoken() async {
     final String? selectedStoreId = box.read('selected_shop_id');
-    final String apiUrl = '${Api.PopularProduct}';
+    final String apiUrl = Api.PopularProduct;
     final response = await http.get(Uri.parse(apiUrl));
     if (response.statusCode == 200) {
       print(response.request);

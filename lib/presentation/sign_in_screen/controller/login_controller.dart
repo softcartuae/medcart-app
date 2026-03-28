@@ -1,9 +1,10 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import '../../../Admin/orders_list.dart';
+
 import '../../../data/apiClient/api.dart';
 import '../../Cart/cart_controller.dart';
 import '../../bottomnav/page/bottom_nav.dart';
@@ -18,7 +19,7 @@ class LoginController extends GetxController {
 
   final box = GetStorage();
   final CartController cartController =
-  Get.find<CartController>(); // Get CartController
+      Get.find<CartController>(); // Get CartController
 
   void toggleSelection() {
     isSelected.value = !isSelected.value; // Toggle the selection state
@@ -28,6 +29,18 @@ class LoginController extends GetxController {
   Future<void> login() async {
     try {
       String? fcmToken = GetStorage().read('fcm_token');
+      if (fcmToken == null || fcmToken.isEmpty) {
+        try {
+          fcmToken = await FirebaseMessaging.instance.getToken();
+          if (fcmToken != null) {
+            GetStorage().write('fcm_token', fcmToken);
+            print('Fetched new FCM Token: $fcmToken');
+          }
+        } catch (e) {
+          print('Error fetching FCM token: $e');
+        }
+      }
+
       final response = await http.post(
         Uri.parse(Api.Login),
         headers: {'Content-Type': 'application/json'},
@@ -50,7 +63,7 @@ class LoginController extends GetxController {
           print('Access Token: $accessToken');
           print('User Type: $userType');
           print(user);
-          if (accessToken != null && userType != null && user!= null) {
+          if (accessToken != null && userType != null && user != null) {
             box.write('access_token', accessToken);
             box.write('user_type', userType);
             box.write('user', user);
@@ -68,25 +81,21 @@ class LoginController extends GetxController {
             // Removed the userType check and navigation logic
             if (cartController.cartItems.isNotEmpty) {
               for (var cartItem in cartController.cartItems) {
-                await cartController.postCartItems( cartItem,);
-                //await cartController.postCartItems1( cartItem,);
-               // print(cartController.postCartItems(accessToken, cartItem, 'grocery'));
+                await cartController.postCartItems(
+                  cartItem,
+                );
+            
               }
-              // for (var cartItem2 in cartController.cartItems) {
-              //   //await cartController.postCartItems( cartItem,);
-              //   await cartController.postCartItems1( cartItem2,);
-              //   // print(cartController.postCartItems(accessToken, cartItem, 'grocery'));
-              // }
+  
             }
-            // if (cartController.cartItems.isNotEmpty) {
-            //
-            // }
+ 
 
             cartController.clearLocalCart();
             await Future.delayed(Duration(seconds: 1));
             Get.offAll(() => CustomBottomNavBar());
           } else {
-            Get.snackbar('Error', 'Login failed: Access token or user type not found');
+            Get.snackbar(
+                'Error', 'Login failed: Access token or user type not found');
           }
         } else {
           Get.snackbar('Error', 'Login failed: Unexpected response format');
@@ -99,8 +108,6 @@ class LoginController extends GetxController {
       print("${e.toString()}");
     }
   }
-
-
 
   String? validateEmail(String value) {
     isNumberValid.value = value.isNotEmpty && value.length == 10;

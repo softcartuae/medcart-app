@@ -11,11 +11,13 @@ class ForgotPasswordOtpController extends GetxController {
   RxBool isLoading = false.obs;
   var verificationId = ''.obs;
   RxBool isOtpVisible = false.obs;
-  var selectedCountryCode = ''.obs; // Store country code (optional for international numbers)
+  var selectedCountryCode =
+      ''.obs; // Store country code (optional for international numbers)
   final TextEditingController mobileNoController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmNewPasswordController = TextEditingController();
+  final TextEditingController confirmNewPasswordController =
+      TextEditingController();
 
   // Start OTP Verification
   Future<void> startOtpVerification() async {
@@ -28,7 +30,8 @@ class ForgotPasswordOtpController extends GetxController {
   }
 
   Future<void> sendOtp() async {
-    final phoneNumber = '${selectedCountryCode.value}${mobileNoController.text}'; // Mobile number with country code
+    final phoneNumber =
+        '${selectedCountryCode.value}${mobileNoController.text}'; // Mobile number with country code
     try {
       await FirebaseAuth.instance.verifyPhoneNumber(
         phoneNumber: phoneNumber,
@@ -43,7 +46,8 @@ class ForgotPasswordOtpController extends GetxController {
         },
         codeSent: (String verificationId, int? resendToken) {
           this.verificationId.value = verificationId;
-          Get.snackbar('OTP Sent', 'An OTP has been sent to your mobile number.',
+          Get.snackbar(
+              'OTP Sent', 'An OTP has been sent to your mobile number.',
               snackPosition: SnackPosition.BOTTOM);
         },
         codeAutoRetrievalTimeout: (String verificationId) {
@@ -66,7 +70,16 @@ class ForgotPasswordOtpController extends GetxController {
       return;
     }
 
+    if (verificationId.value.isEmpty) {
+      Get.snackbar(
+          'Error', 'Verification ID is missing. Please wait or resend OTP.',
+          snackPosition: SnackPosition.BOTTOM);
+      print('Error: verificationId is empty');
+      return;
+    }
+
     try {
+      print('Verifying OTP: $otp with ID: ${verificationId.value}');
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
           verificationId: verificationId.value, smsCode: otp);
 
@@ -80,12 +93,11 @@ class ForgotPasswordOtpController extends GetxController {
     } catch (e) {
       Get.snackbar('Error', 'Failed to verify OTP: $e',
           snackPosition: SnackPosition.BOTTOM);
-      print('Error: $e');
+      print('Error verifying OTP: $e');
     }
   }
 
   // Reset the password after OTP verification
-
 
   // Form validation for mobile number input
   bool _validateMobileForm() {
@@ -159,6 +171,7 @@ class ForgotPasswordOtpController extends GetxController {
       isLoading.value = false;
     }
   }
+
   @override
   void onClose() {
     mobileNoController.dispose();

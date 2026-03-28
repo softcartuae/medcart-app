@@ -2,7 +2,7 @@ name: armaan_mini_market
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -31,21 +31,20 @@ dependencies:
   flutter:
     sdk: flutter
 
-
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-#  cupertino_icons: ^1.0.8
-#  get:
-#  animated_bottom_navigation_bar:
-#  flutter_screenutil:
-#  carousel_slider:
-#  smooth_page_indicator:
-#  flutter_rating_bar:
-#  telr_payment_gateway:
-#  get_storage:
-#  http:
-#  html:
-#  xml:
+  #  cupertino_icons: ^1.0.8
+  #  get:
+  #  animated_bottom_navigation_bar:
+  #  flutter_screenutil:
+  #  carousel_slider:
+  #  smooth_page_indicator:
+  #  flutter_rating_bar:
+  #  telr_payment_gateway:
+  #  get_storage:
+  #  http:
+  #  html:
+  #  xml:
   cupertino_icons: ^1.0.6
   flutter_screenutil:
   get:
@@ -54,7 +53,7 @@ dependencies:
   smooth_page_indicator:
   get_storage:
   lottie:
-#  qr_code_scanner:
+  #  qr_code_scanner:
   share_plus:
   intl_phone_field:
   flutter_svg:
@@ -78,7 +77,7 @@ dependencies:
   # telr_payment_gateway:
   flutter_staggered_grid_view:
   permission_handler:
-  mobile_scanner :
+  mobile_scanner:
   cached_network_image:
   esc_pos_printer:
   esc_pos_utils:
@@ -86,7 +85,7 @@ dependencies:
   webview_flutter_wkwebview:
   webview_flutter_android:
   pay:
-#  blue_thermal_printer:
+  #  blue_thermal_printer:
   flutter_animate:
   flutter_local_notifications: ^19.4.2
 dev_dependencies:
@@ -99,13 +98,13 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.11.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -113,7 +112,7 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-     - assets/
+    - assets/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

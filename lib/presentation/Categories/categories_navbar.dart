@@ -103,7 +103,7 @@ class CategoriesNavbar extends StatelessWidget {
                                         category.image!.isNotEmpty
                                     ? CustomNetworkImage(
                                         imageUrl:
-                                            '${Api.ImageUrl}/categories/${category.image}',
+                                            '${Api.ImageUrl}/${category.image}',
                                         fit: BoxFit.cover,
                                         height: 80.h,
                                         width: 80.w,

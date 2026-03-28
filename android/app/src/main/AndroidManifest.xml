@@ -33,7 +33,7 @@
         android:label="Soft Cart"
         android:name="${applicationName}"
         tools:replace="android:name, android:label"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icon">
 
         <activity
             android:name=".MainActivity"
