@@ -21,6 +21,7 @@ import '../Language Selection/language_controller.dart';
 import '../account/address/address.dart';
 import '../account/user_data.dart';
 import '../sign_up_screen/controller/signup_controller.dart';
+import 'package:armaan_mini_market/presentation/order_details/my_instractions.dart';
 
 class OrderDetails extends StatelessWidget {
   OrderDetails({super.key})
@@ -34,13 +35,6 @@ class OrderDetails extends StatelessWidget {
   final UserController userController = Get.put(UserController());
   final TextEditingController textController;
   GetStorage Box = GetStorage();
-
-  final Set<int> _selected = {};
-
-  static final List<({IconData icon, String label})> _items = [
-    (icon: Icons.door_front_door_outlined, label: 'Leave at\ndoor'),
-    (icon: Icons.phone_disabled_outlined, label: 'Avoid\ncalling'),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -337,78 +331,11 @@ class OrderDetails extends StatelessWidget {
                     SizedBox(
                       height: 10.h,
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'ADD DELIVERY INSTRUCTIONS',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade600,
-                            fontSize: 12.sp,
-                            letterSpacing: 0.6,
-                          ),
-                        ),
-                        SizedBox(height: 10.h),
-                        SizedBox(
-                          height: 100.h,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: _items.length,
-                            separatorBuilder: (_, __) => SizedBox(width: 12.w),
-                            itemBuilder: (context, index) {
-                              final item = _items[index];
-                              final selected = _selected.contains(index);
-                              return GestureDetector(
-                                onTap: () {},
-                                child: Container(
-                                  width: 100.w,
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 8.w, vertical: 8.h),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: Border.all(
-                                      color: selected
-                                          ? AppColors.primary
-                                          : Colors.transparent,
-                                      width: 2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.06),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        item.icon,
-                                        size: 26.sp,
-                                        color: Colors.grey.shade800,
-                                      ),
-                                      SizedBox(height: 6.h),
-                                      Text(
-                                        item.label,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.grey.shade800,
-                                          height: 1.2,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
+                    DeliveryInstructionsSection(
+                      instructionsNotifier:
+                          cartController.deliveryInstructionsNotifier,
+                      onToggleInstruction:
+                          cartController.toggleDeliveryInstruction,
                     ),
                     SizedBox(height: 12.h),
                     Divider(

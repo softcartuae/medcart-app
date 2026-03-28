@@ -30,6 +30,15 @@ enum PaymentMethod {
 }
 
 class CartController extends GetxController {
+  /// Values sent on the order body as `instractions` (API spelling).
+  static const String instructionLeaveAtDoor = 'leave at door';
+  static const String instructionAvoidCalling = 'avoid calling';
+  static const String instructionDontRingBell = 'dont ring bell';
+
+  /// Selected delivery instruction keys (multi-select). Drives checkout UI + `instractions` in `postOrder`.
+  final ValueNotifier<Set<String>> deliveryInstructionsNotifier =
+      ValueNotifier<Set<String>>(<String>{});
+
   var cartItems = <Map<String, dynamic>>[].obs;
   var popularProducts = <Models>[].obs;
   var fetchedcartItems = <Map<String, dynamic>>[].obs;
@@ -63,10 +72,34 @@ class CartController extends GetxController {
     }
   }
 
+
+
+  void toggleDeliveryInstruction(String apiValue) {
+    final next = Set<String>.from(deliveryInstructionsNotifier.value);
+    if (next.contains(apiValue)) {
+      next.remove(apiValue);
+    } else {
+      next.add(apiValue);
+    }
+    deliveryInstructionsNotifier.value = next;
+  }
+
+  /// Sorted list for JSON (`instractions` array).
+  List<String> get instractionsForApi {
+    final list = List<String>.from(deliveryInstructionsNotifier.value);
+    list.sort();
+    return list;
+  }
+
+  void clearDeliveryInstructions() {
+    deliveryInstructionsNotifier.value = <String>{};
+  }
+
   void clearLocalCart() {
     cartItems.clear();
     box.remove('cartItems');
     printStoredItems();
+    clearDeliveryInstructions();
   }
 
   void loadCartItems() {
@@ -574,6 +607,7 @@ class CartController extends GetxController {
       "service_charge": "0.00",
       "tip": tipToSend,
       "special_request": "${specialRequest}",
+      "instractions": instractionsForApi,
       "total": {
         "count": total_quantity.value,
         "amount": totalAmount,
