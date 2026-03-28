@@ -636,7 +636,7 @@ class CartController extends GetxController {
             }
           }
         } catch (e) {
-          // ignore parse error, keep orderId null
+          
         }
         clearLocalCart();
         GetStorage().remove('status');

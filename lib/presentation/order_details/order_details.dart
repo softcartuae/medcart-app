@@ -23,14 +23,25 @@ import '../account/user_data.dart';
 import '../sign_up_screen/controller/signup_controller.dart';
 
 class OrderDetails extends StatelessWidget {
-  OrderDetails({super.key});
+  OrderDetails({super.key})
+      : textController = TextEditingController(
+          text: Get.find<CartController>().specialRequest.value,
+        );
   final CartController cartController = Get.find();
   final MapController mapController = MapController();
   final SignupController signupController = Get.put(SignupController());
   final WelcomeController languagecontroller = Get.put(WelcomeController());
   final UserController userController = Get.put(UserController());
-  final TextEditingController textController = TextEditingController();
+  final TextEditingController textController;
   GetStorage Box = GetStorage();
+
+  final Set<int> _selected = {};
+
+  static final List<({IconData icon, String label})> _items = [
+    (icon: Icons.door_front_door_outlined, label: 'Leave at\ndoor'),
+    (icon: Icons.phone_disabled_outlined, label: 'Avoid\ncalling'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final box = GetStorage();
@@ -326,49 +337,140 @@ class OrderDetails extends StatelessWidget {
                     SizedBox(
                       height: 10.h,
                     ),
-                    Text(
-                      "Special requests",
-                      style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: Colors.black,
-                          fontSize: 16.sp),
-                    ),
-                    ListTile(
-                      leading: Icon(Icons.chat_bubble_outline),
-                      title: Text(
-                        "Any special requests?",
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      subtitle: Text(
-                        "Anything else we need to know?",
-                        style: TextStyle(fontWeight: FontWeight.w500),
-                      ),
-                      onTap: () {
-                        Get.dialog(
-                          AlertDialog(
-                            title: Text("Special Request"),
-                            content: TextField(
-                              controller: textController,
-                              decoration: InputDecoration(
-                                  hintText: "Enter your request here"),
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Get.back(), // Close dialog
-                                child: Text("Cancel"),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  cartController.specialRequest.value =
-                                      textController.text;
-                                  Get.back(); // Close dialog
-                                },
-                                child: Text("Submit"),
-                              ),
-                            ],
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'ADD DELIVERY INSTRUCTIONS',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey.shade600,
+                            fontSize: 12.sp,
+                            letterSpacing: 0.6,
                           ),
-                        );
-                      },
+                        ),
+                        SizedBox(height: 10.h),
+                        SizedBox(
+                          height: 100.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: _items.length,
+                            separatorBuilder: (_, __) => SizedBox(width: 12.w),
+                            itemBuilder: (context, index) {
+                              final item = _items[index];
+                              final selected = _selected.contains(index);
+                              return GestureDetector(
+                                onTap: () {},
+                                child: Container(
+                                  width: 100.w,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 8.w, vertical: 8.h),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(14.r),
+                                    border: Border.all(
+                                      color: selected
+                                          ? AppColors.primary
+                                          : Colors.transparent,
+                                      width: 2,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.06),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        item.icon,
+                                        size: 26.sp,
+                                        color: Colors.grey.shade800,
+                                      ),
+                                      SizedBox(height: 6.h),
+                                      Text(
+                                        item.label,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 11.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.grey.shade800,
+                                          height: 1.2,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12.h),
+                    Divider(
+                        height: 1, thickness: 1, color: Colors.grey.shade300),
+                    SizedBox(height: 12.h),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "COMMENTS",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.grey.shade800,
+                          fontSize: 13.sp,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      child: TextField(
+                        controller: textController,
+                        onChanged: (value) {
+                          cartController.specialRequest.value = value;
+                        },
+                        maxLines: 5,
+                        minLines: 4,
+                        textCapitalization: TextCapitalization.sentences,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: Colors.grey.shade800,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: "Add a note to your order",
+                          hintStyle: TextStyle(
+                            fontSize: 14.sp,
+                            color: Colors.grey.shade500,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          filled: true,
+                          fillColor: Colors.transparent,
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 14.h,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Text(
+                      "Optional. E.g Please don't ring the bell.",
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: Colors.grey.shade700,
+                        height: 1.35,
+                      ),
                     ),
                     SizedBox(
                       height: 10.h,

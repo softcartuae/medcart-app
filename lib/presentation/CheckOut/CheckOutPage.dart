@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:armaan_mini_market/constants/app_colors.dart';
@@ -11,7 +13,6 @@ import 'package:armaan_mini_market/presentation/Cart/cart_page.dart';
 import 'package:armaan_mini_market/presentation/Delivery%20Time%20Slots/delivery_time_slots.dart';
 import 'package:armaan_mini_market/presentation/home_screen/page/home_page.dart';
 import 'package:armaan_mini_market/tst12.dart';
-import 'package:armaan_mini_market/widgets/button/button.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../data/apiClient/api.dart';
 import '../../data/models/register_model.dart';
@@ -317,7 +318,6 @@ class CheckOutPage extends StatelessWidget {
                           ],
                         ),
                       ),
-
                       SizedBox(
                         height: 10.h,
                       ),
@@ -325,9 +325,7 @@ class CheckOutPage extends StatelessWidget {
                         "Pay With",
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      SizedBox(
-                        height: 10.h,
-                      ),
+                   
                       Obx(() {
                         final rewardPoints =
                             double.tryParse("${user['total_reward_points']}") ??
@@ -355,12 +353,16 @@ class CheckOutPage extends StatelessWidget {
                       SizedBox(
                         height: 10.h,
                       ),
-                      // Obx(() => _buildPaymentMethod(
-                      //   icon: Icons.apple,
-                      //   title: "Apple Pay",
-                      //   isSelected: cartController.selectedPaymentMethod.value == PaymentMethod.applePay,
-                      //   onTap: () => cartController.selectedPaymentMethod.value = PaymentMethod.applePay,
-                      // )),
+                      if (Platform.isIOS)
+                        Obx(() => _buildPaymentMethod(
+                              icon: Icons.apple,
+                              title: "Apple Pay",
+                              isSelected:
+                                  cartController.selectedPaymentMethod.value ==
+                                      PaymentMethod.applePay,
+                              onTap: () => cartController.selectedPaymentMethod
+                                  .value = PaymentMethod.applePay,
+                            )),
                       Obx(() => _buildPaymentMethod(
                           icon: Icons.credit_card_sharp,
                           title: "Debit Or Credit Card",
@@ -405,38 +407,11 @@ class CheckOutPage extends StatelessWidget {
                               .shrink(); // Return nothing if no selection
                         }
 
-                        String buttonText = "Pay With";
-
-                        switch (method) {
-                          case PaymentMethod.reward:
-                            buttonText = "Pay With Reward Points";
-                            break;
-                          case PaymentMethod.applePay:
-                            buttonText = "Pay With Apple Pay";
-                            break;
-                          case PaymentMethod.debitCreditCard:
-                            buttonText = "Pay With Debit/Credit Card";
-                            break;
-                          case PaymentMethod.cashDelivery:
-                            buttonText = "Pay With Cash on Delivery";
-                            break;
-                          case PaymentMethod.cardMachine:
-                            buttonText = "Pay With Card Machine";
-                            break;
-                        }
-
-                        return Center(
-                          child: Button(
-                            color: AppColors.primary,
-                            text: Text(buttonText,
-                                style: TextStyle(color: Colors.white)),
-                            ontap: () {
-                              cartController.postOrder();
-                            },
-                          ),
+                        return _buildPaymentSubmitButton(
+                          method: method,
+                          onTap: () => cartController.postOrder(),
                         );
                       }),
-
                       SizedBox(
                         height: 10,
                       )
@@ -444,6 +419,70 @@ class CheckOutPage extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Pill-style pay control: "Pay with" + method icon + label (Apple Pay uses black like the system button).
+  Widget _buildPaymentSubmitButton({
+    required PaymentMethod method,
+    required VoidCallback onTap,
+  }) {
+    late final IconData icon;
+    late final String trailingLabel;
+    switch (method) {
+      case PaymentMethod.reward:
+        icon = Icons.card_giftcard_rounded;
+        trailingLabel = 'Reward Points';
+        break;
+      case PaymentMethod.applePay:
+        icon = Icons.apple;
+        trailingLabel = 'Pay';
+        break;
+      case PaymentMethod.debitCreditCard:
+        icon = Icons.credit_card_rounded;
+        trailingLabel = 'Card';
+        break;
+      case PaymentMethod.cashDelivery:
+        icon = Icons.payments_rounded;
+        trailingLabel = 'Cash';
+        break;
+      case PaymentMethod.cardMachine:
+        icon = Icons.credit_card_rounded;
+        trailingLabel = 'Card Machine';
+        break;
+    }
+
+    final textStyle = TextStyle(
+      color: Colors.white,
+      fontSize: 16.sp,
+      fontWeight: FontWeight.w500,
+    );
+
+    return Material(
+      color: AppColors.primary,
+      borderRadius: BorderRadius.circular(999),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 20.w),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Pay with ', style: textStyle),
+                  Icon(icon, color: Colors.white, size: 22.sp),
+                  SizedBox(width: 4.w),
+                  Text(trailingLabel, style: textStyle),
+                ],
+              ),
             ),
           ),
         ),
