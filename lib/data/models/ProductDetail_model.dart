@@ -3,13 +3,23 @@ import 'package:armaan_mini_market/data/models/product_varient_value_model.dart'
 class ProductResponse {
   bool success;
   ProductData data;
+  List<SimiliarProducts> similiarProducts;
 
-  ProductResponse({required this.success, required this.data});
+  ProductResponse({
+    required this.success,
+    required this.data,
+    required this.similiarProducts,
+  });
 
   factory ProductResponse.fromJson(Map<String, dynamic> json) {
     return ProductResponse(
-      success: json['success'],
+      success: json['success'] ?? false,
       data: ProductData.fromJson(json['data']),
+
+      similiarProducts: (json['similar_products'] as List?)
+              ?.map((x) => SimiliarProducts.fromJson(x))
+              .toList() ??
+          [],
     );
   }
 }
@@ -126,6 +136,22 @@ class Product {
         updatedAt: json['updated_at'] ?? '',
         category: Category.fromJson(json['category']),
         variants: variantList);
+  }
+}
+
+class SimiliarProducts {
+  final int? id;
+  final String?  name;
+  final String? image;
+
+  SimiliarProducts({required this.id, required this.name, required this.image});
+
+  factory SimiliarProducts.fromJson(Map<String, dynamic> json) {
+    return SimiliarProducts(
+      id: json['id'] as int?,
+      name: json['name'] as String?,
+      image: json['image'] as String?,
+    );
   }
 }
 

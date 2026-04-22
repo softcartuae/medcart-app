@@ -24,7 +24,6 @@ class PromoController extends GetxController {
     errorMessage.value = '';
     final String? token = GetStorage().read('access_token');
     final String? promId = GetStorage().read('promotion_id');
-print("promId$promId");
     try {
       final response = await http.get(
         Uri.parse('${Api.ApiUrl}/promotions/$promId'),
@@ -34,12 +33,10 @@ print("promId$promId");
       );
 
       if (response.statusCode == 200) {
-        print(response.request);
-        print('feeeeeeeeeeeeeeeeeeeeeeeee');
+       
         final jsonData = json.decode(response.body);
         if (jsonData['success'] == true && jsonData['data'] != null) {
           promotionResponse.value = PromotionResponse.fromJson(jsonData);
-          print("Data fetched successfully: ${jsonData['data']}");
         } else {
           errorMessage.value = 'No promotion data found';
         }
@@ -48,7 +45,6 @@ print("promId$promId");
       }
     } catch (e) {
       errorMessage.value = 'An error occurred: $e';
-      print("Error: $e");
     } finally {
       isLoading.value = false;
     }

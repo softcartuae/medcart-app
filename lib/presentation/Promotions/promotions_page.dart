@@ -12,6 +12,8 @@ class PromotionsPage extends StatelessWidget {
   final HomeController controller = Get.put(HomeController());
   final DateFormat dateFormatter = DateFormat('dd/MM/yyyy');
 
+  PromotionsPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -30,7 +32,6 @@ class PromotionsPage extends StatelessWidget {
                 final endDate = dateFormatter.parse(promotion.end);
                 return endDate.isAfter(now);
               } catch (e) {
-                print('Invalid date format for promotion: ${promotion.end}');
                 return false; // Exclude promotions with invalid dates
               }
             }).toList();

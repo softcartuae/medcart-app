@@ -223,7 +223,7 @@ class PaymentSection extends StatelessWidget {
                           checkColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.r)),
-                          side: MaterialStateBorderSide.resolveWith(
+                          side: WidgetStateBorderSide.resolveWith(
                             (states) => BorderSide.none,
                           ),
                         ),
@@ -246,7 +246,7 @@ class PaymentSection extends StatelessWidget {
               size: Size(80.w, 44.h),
               color: AppColors.primary,
               text: Text(languagecontroller.prevText,
-                  style: TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: Colors.white)),
               ontap: () {
                 deliveryTimeController.backToDeliveryTime();
               },
@@ -256,10 +256,10 @@ class PaymentSection extends StatelessWidget {
               size: Size(100.w, 44.h),
               color: AppColors.primary,
               text: Text(languagecontroller.confirmText,
-                  style: TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: Colors.white)),
               ontap: () async {
                 //await paymentMethodController.initiatePayment();
-                paymentMethodController.postOrder();
+                // paymentMethodController.postOrder();
               },
             ),
           ],

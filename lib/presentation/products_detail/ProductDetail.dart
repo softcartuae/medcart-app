@@ -475,6 +475,85 @@ class ProductDetail extends StatelessWidget {
                               ),
                             );
                           }),
+                          SizedBox(height: 14.h),
+                          if (snapshot.data!.similiarProducts.isNotEmpty) ...[
+                            Text(
+                              'Similar Products',
+                              style: TextStyle(
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: 10.h),
+                            SizedBox(
+                              height: 160.h,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemCount:
+                                    snapshot.data!.similiarProducts.length,
+                                itemBuilder: (context, index) {
+                                  final similarProduct =
+                                      snapshot.data!.similiarProducts[index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ProductDetail(
+                                            productId: similarProduct.id!,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      width: 120.w,
+                                      margin: EdgeInsets.only(right: 12.w),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius:
+                                            BorderRadius.circular(10.r),
+                                        border: Border.all(
+                                            color: Colors.grey.shade200),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.vertical(
+                                                      top: Radius.circular(
+                                                          10.r)),
+                                              child: CustomNetworkImage(
+                                                imageUrl:
+                                                    '${Api.ImageUrl}/products/${similarProduct.image}',
+                                                fit: BoxFit.contain,
+                                                width: double.infinity,
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.w),
+                                            child: Text(
+                                              similarProduct.name ?? '',
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: 12.sp,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            SizedBox(height: 14.h),
+                          ],
 
                           SizedBox(height: 14.h),
                           Center(

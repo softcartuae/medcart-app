@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
@@ -14,9 +15,8 @@ import 'package:armaan_mini_market/presentation/Delivery%20Time%20Slots/delivery
 import 'package:armaan_mini_market/presentation/home_screen/page/home_page.dart';
 import 'package:armaan_mini_market/tst12.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../../data/apiClient/api.dart';
-import '../../data/models/register_model.dart';
-import '../Cart/cart_controller.dart';
+import 'package:armaan_mini_market/Completedpage.dart';
+import 'package:armaan_mini_market/presentation/Cart/cart_controller.dart';
 import '../Language Selection/language_controller.dart';
 import '../account/address/address.dart';
 import '../account/user_data.dart';
@@ -90,7 +90,7 @@ class CheckOutPage extends StatelessWidget {
                       Container(
                         margin: EdgeInsets.only(top: 10.h),
                         decoration: BoxDecoration(
-                            border: Border(
+                            border: const Border(
                               top: BorderSide(color: Colors.black38, width: 1),
                               bottom:
                                   BorderSide(color: Colors.black38, width: 1),
@@ -124,7 +124,7 @@ class CheckOutPage extends StatelessWidget {
                                     TileLayer(
                                       urlTemplate:
                                           'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-                                      subdomains: ['0', '1', '2', '3'],
+                                      subdomains: const ['0', '1', '2', '3'],
                                     ),
                                     MarkerLayer(
                                       markers: [
@@ -133,7 +133,7 @@ class CheckOutPage extends StatelessWidget {
                                               cartController.userLocation.value,
                                           width: 40.w,
                                           height: 40.h,
-                                          child: Icon(Icons.location_pin,
+                                          child: const Icon(Icons.location_pin,
                                               size: 40,
                                               color: AppColors.primary),
                                         ),
@@ -153,10 +153,10 @@ class CheckOutPage extends StatelessWidget {
                                       color: Colors.grey.withOpacity(0.2),
                                       spreadRadius: 1,
                                       blurRadius: 4,
-                                      offset: Offset(0, 2),
+                                      offset: const Offset(0, 2),
                                     ),
                                   ],
-                                  borderRadius: BorderRadius.only(
+                                  borderRadius: const BorderRadius.only(
                                       bottomLeft: Radius.circular(10),
                                       bottomRight: Radius.circular(10))),
                               child: Obx(() {
@@ -174,7 +174,7 @@ class CheckOutPage extends StatelessWidget {
                                         children: [
                                           Text(
                                             user['name'] ?? 'No Name',
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                                 fontWeight: FontWeight.w600),
                                           ),
                                           Text(
@@ -224,7 +224,7 @@ class CheckOutPage extends StatelessWidget {
                         padding: EdgeInsets.symmetric(
                             vertical: 5.h, horizontal: 10.w),
                         decoration: BoxDecoration(
-                            border: Border(
+                            border: const Border(
                               top: BorderSide(color: Colors.black38, width: 1),
                               bottom:
                                   BorderSide(color: Colors.black38, width: 1),
@@ -235,14 +235,14 @@ class CheckOutPage extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10)),
                         child: Row(
                           children: [
-                            Icon(Icons.delivery_dining),
+                            const Icon(Icons.delivery_dining),
                             SizedBox(
                               width: 10.w,
                             ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                const Text(
                                   "Delivery",
                                   style: TextStyle(fontWeight: FontWeight.w600),
                                 ),
@@ -321,11 +321,10 @@ class CheckOutPage extends StatelessWidget {
                       SizedBox(
                         height: 10.h,
                       ),
-                      Text(
+                      const Text(
                         "Pay With",
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                   
                       Obx(() {
                         final rewardPoints =
                             double.tryParse("${user['total_reward_points']}") ??
@@ -353,16 +352,26 @@ class CheckOutPage extends StatelessWidget {
                       SizedBox(
                         height: 10.h,
                       ),
-                      if (Platform.isIOS)
-                        Obx(() => _buildPaymentMethod(
-                              icon: Icons.apple,
-                              title: "Apple Pay",
-                              isSelected:
-                                  cartController.selectedPaymentMethod.value ==
-                                      PaymentMethod.applePay,
-                              onTap: () => cartController.selectedPaymentMethod
-                                  .value = PaymentMethod.applePay,
-                            )),
+                      Obx(() => _buildPaymentMethod(
+                          icon: Icons.credit_card_sharp,
+                          title: "Online Pay",
+                          isSelected:
+                              cartController.selectedPaymentMethod.value ==
+                                  PaymentMethod.telr,
+                          onTap: () async {
+                            cartController.selectedPaymentMethod.value =
+                                PaymentMethod.telr;
+                          })),
+                      // if (Platform.isIOS)
+                      //   Obx(() => _buildPaymentMethod(
+                      //         icon: Icons.apple,
+                      //         title: "Apple Pay",
+                      //         isSelected:
+                      //             cartController.selectedPaymentMethod.value ==
+                      //                 PaymentMethod.applePay,
+                      //         onTap: () => cartController.selectedPaymentMethod
+                      //             .value = PaymentMethod.applePay,
+                      //       )),
                       Obx(() => _buildPaymentMethod(
                           icon: Icons.credit_card_sharp,
                           title: "Debit Or Credit Card",
@@ -372,10 +381,6 @@ class CheckOutPage extends StatelessWidget {
                           onTap: () async {
                             cartController.selectedPaymentMethod.value =
                                 PaymentMethod.debitCreditCard;
-                            // final paymentUrl = await cartController.initiatePayment();
-                            // if (paymentUrl != null) {
-                            //   showTelrPaymentSheet(paymentUrl);
-                            // }
                           })),
                       Obx(() => _buildPaymentMethod(
                             icon: Icons.money,
@@ -403,16 +408,21 @@ class CheckOutPage extends StatelessWidget {
                             cartController.selectedPaymentMethod.value;
 
                         if (method == null) {
-                          return SizedBox
-                              .shrink(); // Return nothing if no selection
+                          return const SizedBox.shrink();
                         }
 
                         return _buildPaymentSubmitButton(
                           method: method,
-                          onTap: () => cartController.postOrder(),
+                          onTap: () async {
+                            final payment = await cartController.postOrder();
+                            if (payment != null) {
+                              showTelrPaymentSheet(
+                                  payment["url"], payment["order_id"]);
+                            }
+                          },
                         );
                       }),
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       )
                     ],
@@ -434,6 +444,10 @@ class CheckOutPage extends StatelessWidget {
     late final IconData icon;
     late final String trailingLabel;
     switch (method) {
+      case PaymentMethod.telr:
+        icon = Icons.payment;
+        trailingLabel = 'Online Pay';
+        break;
       case PaymentMethod.reward:
         icon = Icons.card_giftcard_rounded;
         trailingLabel = 'Reward Points';
@@ -511,7 +525,7 @@ class CheckOutPage extends StatelessWidget {
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
-        margin: EdgeInsets.all(5),
+        margin: const EdgeInsets.all(5),
         decoration: BoxDecoration(
           border: Border.all(
             color: isSelected ? Colors.blue : Colors.grey,
@@ -609,7 +623,7 @@ class CheckOutPage extends StatelessWidget {
               title,
               style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600),
             ),
-            Spacer(),
+            const Spacer(),
             Container(
               width: 20.w,
               height: 20.h,
@@ -625,7 +639,7 @@ class CheckOutPage extends StatelessWidget {
                       child: Container(
                         width: 12.w,
                         height: 12.h,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.primary,
                         ),
@@ -677,7 +691,7 @@ class CheckOutPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       "Reward Points",
                       style: TextStyle(color: Colors.white),
                     ),
@@ -691,7 +705,7 @@ class CheckOutPage extends StatelessWidget {
                     ),
                     Text(
                       "AED $rewardAED",
-                      style: TextStyle(color: Colors.white),
+                      style: const TextStyle(color: Colors.white),
                     ),
                   ],
                 ),
@@ -711,7 +725,7 @@ class CheckOutPage extends StatelessWidget {
                         child: Container(
                           width: 12.w,
                           height: 12.h,
-                          decoration: BoxDecoration(
+                          decoration: const BoxDecoration(
                             shape: BoxShape.circle,
                             color: Colors.white,
                           ),
@@ -726,47 +740,63 @@ class CheckOutPage extends StatelessWidget {
     );
   }
 
-  void showTelrPaymentSheet(String url) {
+  Future<void> showTelrPaymentSheet(String url, String orderId) async {
     final controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
-          onNavigationRequest: (request) {
-            if (request.url.toLowerCase().contains("success")) {
-              Get.back();
-              // Process the order
-              cartController.postOrder();
-              // Prevent further navigation in the WebView
-              return NavigationDecision.prevent;
-            }
-            return NavigationDecision.navigate;
+          onPageStarted: (url) {
+            log("Page started: $url");
           },
-          onPageFinished: (url) {
-            // Additional check on page finish if needed
-            if (url.toLowerCase().contains("success")) {
-              Get.back();
-              cartController.postOrder();
-            }
-          },
+          onPageFinished: (url) {},
         ),
       )
       ..loadRequest(Uri.parse(url));
 
-    Get.bottomSheet(
-      DraggableScrollableSheet(
-        initialChildSize: 0.9,
-        builder: (_, scrollController) {
-          return Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-            ),
-            child: WebViewWidget(controller: controller),
-          );
-        },
-      ),
+    await showModalBottomSheet(
+      context: Get.context!,
       isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          height: Get.height * 0.9,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          ),
+          child: Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 10),
+                width: 40,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              Expanded(child: WebViewWidget(controller: controller)),
+            ],
+          ),
+        );
+      },
     );
+    final isSuccess = await cartController
+        .checkPaymentStatus(cartController.currentOrderId.value);
+
+    print("Payment Status: $isSuccess");
+
+    if (isSuccess) {
+      Get.offAll(() => Completedpage(
+            orderId: cartController.currentOrderId.value,
+            orderDate: cartController.currentOrderDate.value,
+          ));
+    } else {
+      Get.snackbar(
+        "Payment Verification",
+        "The payment verification failed. Please check your order history.",
+      );
+    }
   }
 }
 
@@ -776,11 +806,11 @@ Future<String?> _showCustomTipDialog(BuildContext context) {
   return showDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text('Enter Custom Tip'),
+      title: const Text('Enter Custom Tip'),
       content: TextField(
         controller: controller,
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(
+        decoration: const InputDecoration(
           hintText: 'Enter amount in AED',
           prefixText: 'AED ',
           border: OutlineInputBorder(),
@@ -789,7 +819,7 @@ Future<String?> _showCustomTipDialog(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text('Cancel'),
+          child: const Text('Cancel'),
         ),
         TextButton(
           onPressed: () {
@@ -798,7 +828,7 @@ Future<String?> _showCustomTipDialog(BuildContext context) {
               Navigator.pop(context, controller.text);
             }
           },
-          child: Text('Confirm'),
+          child: const Text('Confirm'),
         ),
       ],
     ),

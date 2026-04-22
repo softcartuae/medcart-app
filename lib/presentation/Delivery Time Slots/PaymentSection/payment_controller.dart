@@ -273,7 +273,7 @@ class PaymentMethodController extends GetxController {
         "change": changeAmount == 0 ? null : changeAmount
       },
       "delivery_charge": delivery,
-      "instractions": cartController.instractionsForApi,
+      "instructions": cartController.instractionsForApi,
       "total": {
         "count": cartcontroller.total_quantity.value,
         "amount": totalAmount,
@@ -313,9 +313,9 @@ class PaymentMethodController extends GetxController {
             barrierColor: Colors.black.withOpacity(0.5),
           );
 
-          Future.delayed(Duration(seconds: 4), () {
-            Get.offAll(() => Completedpage());
-          });
+          // Future.delayed(const Duration(seconds: 4), () {
+          //   Get.offAll(() => const Completedpage());
+          // });
         } else {
           Get.offAll(() => CustomBottomNavBar());
         }
@@ -324,7 +324,7 @@ class PaymentMethodController extends GetxController {
           'Order Success',
           'Your order has been placed successfully!',
           snackPosition: SnackPosition.BOTTOM,
-          duration: Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
         );
       } else {
         print(

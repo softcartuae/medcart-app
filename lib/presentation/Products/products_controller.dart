@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:armaan_mini_market/data/apiClient/api.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
+
 import '../../data/apiClient/api_service.dart';
 import '../../data/models/models.dart';
 
@@ -48,7 +46,7 @@ class ProductsController extends GetxController {
           await apiService.fetchTabs(subcategoryId, type); // Pass 'type'
       return productItems;
     } catch (e) {
-      print('Error: $e');
+    
       productItems.value = [];
       return [];
     } finally {
@@ -62,7 +60,6 @@ class ProductsController extends GetxController {
       // Fetch data directly without modifying isLoading or productItems
       return await apiService.fetchTabs(subcategoryId, type);
     } catch (e) {
-      print('Error fetching subcategory products: $e');
       return [];
     }
   }
@@ -75,7 +72,6 @@ class ProductsController extends GetxController {
           await apiService.fetchSubcategories(categoryId, type); // Pass 'type'
       return subcategories;
     } catch (e) {
-      print('Error: $e');
       productItems.value = [];
       return [];
     } finally {
