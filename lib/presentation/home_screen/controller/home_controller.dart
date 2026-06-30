@@ -112,7 +112,6 @@ class HomeController extends GetxController {
     final String? selectedShopId = GetStorage().read('selected_shop_id');
 
     if (selectedShopId == null) {
-      print('No shop selected');
       isLoading(false);
       return;
     }

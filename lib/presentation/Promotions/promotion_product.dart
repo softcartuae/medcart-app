@@ -14,7 +14,7 @@ import '../products_detail/ProductDetail.dart';
 class PromoProductsPage extends StatelessWidget {
   final String promotionName;
 
-  PromoProductsPage({required this.promotionName});
+  const PromoProductsPage({super.key, required this.promotionName});
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +23,7 @@ class PromoProductsPage extends StatelessWidget {
 
     final token = GetStorage().read('access_token');
     Map<int, RxInt> quantityMap = {}; // Ensure this is initialized
+    // ignore: non_constant_identifier_names
     GetStorage Box = GetStorage();
     final DateFormat dateFormatter = DateFormat('dd/MM/yyyy');
 
@@ -49,22 +50,22 @@ class PromoProductsPage extends StatelessWidget {
             Navigator.of(context).popUntil((route) => route.isFirst);
           },
         ),
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: AppColors.primary,
         title: Text(
           promotionName,
-          style: TextStyle(color: Colors.white),
+          style: const TextStyle(color: Colors.white),
         ),
       ),
       body: FutureBuilder(
         future: promotionController.fetchPromotion(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: const CircularProgressIndicator());
           } else if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           } else if (promotionController.promotionResponse.value == null) {
-            return Center(child: Text('No data available.'));
+            return const Center(child: Text('No data available.'));
           } else {
             var data = promotionController.promotionResponse.value!.data;
             final endDate = dateFormatter.parse(data.end);
@@ -89,7 +90,7 @@ class PromoProductsPage extends StatelessWidget {
                   padding: const EdgeInsets.all(8.0),
                   child: GridView.builder(
                     shrinkWrap: true,
-                    physics: BouncingScrollPhysics(),
+                    physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.vertical,
                     itemCount: data.items.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -421,7 +422,7 @@ class PromoProductsPage extends StatelessWidget {
                                               ),
                                             ),
                                           )
-                                        : SizedBox.shrink();
+                                        : const SizedBox.shrink();
                                   }),
                                 ],
                               ),

@@ -16,7 +16,7 @@ import '../../presentation/Promotions/promotion_product.dart';
 import '../../presentation/Promotions/promotion_product_controller.dart';
 
 class CusCarousel extends StatelessWidget {
-  const CusCarousel({Key? key}) : super(key: key);
+  const CusCarousel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class CusCarousel extends StatelessWidget {
       children: [
         Obx(() {
           if (carouselController.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (carouselController.activePromotions.isEmpty) {
@@ -52,7 +52,6 @@ class CusCarousel extends StatelessWidget {
                     onTap: () {
                       final selectedPromotionId = promotion.promotionId;
                       GetStorage().write('promotion_id', selectedPromotionId);
-                      print('Tapped promotion_id: $selectedPromotionId');
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) =>

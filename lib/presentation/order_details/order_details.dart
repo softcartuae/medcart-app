@@ -100,7 +100,7 @@ class OrderDetails extends StatelessWidget {
                             builder: (context, snapshot) {
                               if (snapshot.connectionState ==
                                   ConnectionState.waiting) {
-                                return Center(
+                                return const Center(
                                     child: CircularProgressIndicator());
                               } else if (snapshot.hasData) {
                                 final user = snapshot.data;
@@ -164,7 +164,7 @@ class OrderDetails extends StatelessWidget {
                                                           EdgeInsets.symmetric(
                                                               horizontal: 8.w),
                                                       child: Text(
-                                                        "\AED ${cartController.total_amount.value}",
+                                                        "AED ${cartController.total_amount.value}",
                                                         style: TextStyle(
                                                           fontWeight:
                                                               FontWeight.bold,
@@ -185,7 +185,7 @@ class OrderDetails extends StatelessWidget {
                                   ],
                                 );
                               } else {
-                                return Center(
+                                return const Center(
                                     child: Text('No user data found.'));
                               }
                             },
@@ -208,7 +208,7 @@ class OrderDetails extends StatelessWidget {
                     Container(
                       margin: EdgeInsets.only(top: 10.h),
                       decoration: BoxDecoration(
-                          border: Border(
+                          border: const Border(
                             top: BorderSide(color: Colors.black38, width: 1),
                             bottom: BorderSide(color: Colors.black38, width: 1),
                             left: BorderSide(color: Colors.black38, width: 1),
@@ -241,7 +241,7 @@ class OrderDetails extends StatelessWidget {
                                   TileLayer(
                                     urlTemplate:
                                         'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-                                    subdomains: ['0', '1', '2', '3'],
+                                    subdomains: const ['0', '1', '2', '3'],
                                   ),
                                   MarkerLayer(
                                     markers: [
@@ -250,7 +250,7 @@ class OrderDetails extends StatelessWidget {
                                             cartController.userLocation.value,
                                         width: 40.w,
                                         height: 40.h,
-                                        child: Icon(Icons.location_pin,
+                                        child: const Icon(Icons.location_pin,
                                             size: 40, color: AppColors.primary),
                                       ),
                                     ],
@@ -269,10 +269,10 @@ class OrderDetails extends StatelessWidget {
                                     color: Colors.grey.withOpacity(0.2),
                                     spreadRadius: 1,
                                     blurRadius: 4,
-                                    offset: Offset(0, 2),
+                                    offset: const Offset(0, 2),
                                   ),
                                 ],
-                                borderRadius: BorderRadius.only(
+                                borderRadius: const BorderRadius.only(
                                     bottomLeft: Radius.circular(10),
                                     bottomRight: Radius.circular(10))),
                             child: Obx(() {
@@ -412,7 +412,7 @@ class OrderDetails extends StatelessWidget {
                     ),
                     ListView.builder(
                       shrinkWrap: true,
-                      physics: BouncingScrollPhysics(),
+                      physics: const BouncingScrollPhysics(),
                       scrollDirection: Axis.vertical,
                       itemCount: cartController.getCartItems().length,
                       itemBuilder: (context, index) {
@@ -463,14 +463,14 @@ class OrderDetails extends StatelessWidget {
                                       'grocery') ...[
                                     Text(
                                       item['price'],
-                                      style: TextStyle(color: Colors.green),
+                                      style: const TextStyle(color: Colors.green),
                                     ),
                                     SizedBox(
                                       width: 5.w,
                                     ),
                                     Text(
                                       '*${item['quantity']}',
-                                      style: TextStyle(color: Colors.green),
+                                      style: const TextStyle(color: Colors.green),
                                     ),
                                   ] else if (Box.read('selectedButton') ==
                                       'laundry') ...[
@@ -515,7 +515,7 @@ class OrderDetails extends StatelessWidget {
                                                   ? service['price']
                                                   : '0';
                                           return Text(
-                                            '\AED${servicePrice}',
+                                            'AED$servicePrice',
                                             style: TextStyle(
                                               fontWeight: FontWeight.w600,
                                               fontSize: 10.sp,
@@ -544,7 +544,7 @@ class OrderDetails extends StatelessWidget {
                         );
                       },
                     ),
-                    Divider(
+                    const Divider(
                       thickness: 1.6,
                     ),
                     Padding(
@@ -565,7 +565,7 @@ class OrderDetails extends StatelessWidget {
                                   cartController.getCartItems().isNotEmpty) ...[
                                 Obx(() {
                                   return Text(
-                                    "\AED ${cartController.total_amount.value}",
+                                    "AED ${cartController.total_amount.value}",
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 18.sp,
@@ -576,7 +576,7 @@ class OrderDetails extends StatelessWidget {
                               ],
                             ],
                           ),
-                          Divider(
+                          const Divider(
                             thickness: 1.4,
                           ),
                           Row(
@@ -591,7 +591,7 @@ class OrderDetails extends StatelessWidget {
                               ),
                               Obx(
                                 () => Text(
-                                  "\AED ${cartController.delivery_charge.value}",
+                                  "AED ${cartController.delivery_charge.value}",
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18.sp,
@@ -601,7 +601,7 @@ class OrderDetails extends StatelessWidget {
                               )
                             ],
                           ),
-                          Divider(
+                          const Divider(
                             thickness: 1.4,
                           ),
                           Row(
@@ -624,7 +624,7 @@ class OrderDetails extends StatelessWidget {
                               )
                             ],
                           ),
-                          Divider(
+                          const Divider(
                             thickness: 1.4,
                           ),
                           Row(
@@ -642,7 +642,7 @@ class OrderDetails extends StatelessWidget {
                                   cartController.getCartItems().isNotEmpty) ...[
                                 Obx(() {
                                   return Text(
-                                    "\AED ${cartController.totalPrice}",
+                                    "AED ${cartController.totalPrice}",
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 18.sp,
@@ -664,7 +664,7 @@ class OrderDetails extends StatelessWidget {
                           color: AppColors.primary,
                           text: Text(
                             languagecontroller.prevText,
-                            style: TextStyle(color: Colors.white),
+                            style: const TextStyle(color: Colors.white),
                           ),
                           ontap: () {
                             Get.back();
@@ -677,7 +677,7 @@ class OrderDetails extends StatelessWidget {
                           size: Size(80.w, 44.h),
                           color: AppColors.primary,
                           text: Text(languagecontroller.nextText,
-                              style: TextStyle(color: Colors.white)),
+                              style: const TextStyle(color: Colors.white)),
                           ontap: () {
                             final user = userController.user.value;
                             if (user == null ||
@@ -703,7 +703,7 @@ class OrderDetails extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     )
                   ],

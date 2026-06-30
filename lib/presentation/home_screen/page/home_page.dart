@@ -1,6 +1,5 @@
 import 'package:armaan_mini_market/widgets/app_bar/Appbar.dart';
 import 'package:armaan_mini_market/widgets/custom_network_image.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:armaan_mini_market/presentation/Categories/categories_page.dart';
 import 'package:armaan_mini_market/presentation/Categories/laundry_categories.dart';
-import 'package:armaan_mini_market/presentation/Scanner/scanner_page.dart';
 import 'package:armaan_mini_market/widgets/carousel/cus_carousel.dart';
 import 'package:get/get.dart';
 import '../../../data/apiClient/api.dart';
@@ -70,7 +68,8 @@ class HomePage extends StatelessWidget {
                       child: Row(
                         children: [
                           GestureDetector(
-                            onTap: () {
+                            onTap: () async{
+                           
                               controller.toggleMenu();
                             },
                             child: Container(
@@ -151,17 +150,20 @@ class HomePage extends StatelessWidget {
                     else if (controller.isGrocerySelected.value)
                       Column(
                         children: [
-                          // if (promotionController.promotionResponse.value == null )
-                          GestureDetector(
-                            onTap: () {
-                              var data = promotionController
-                                  .promotionResponse.value!.data;
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (_) => PromoProductsPage(
-                                      promotionName: data.name)));
-                            },
-                            child: const CusCarousel(),
-                          ),
+                          if (promotionController.promotionResponse.value ==
+                              null)
+                            GestureDetector(
+                              onTap: () {
+                                var data = promotionController
+                                    .promotionResponse.value!.data;
+                                Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (_) => PromoProductsPage(
+                                        promotionName: data.name)));
+                              },
+                              child: const CusCarousel(),
+                            ),
+
+                          SizedBox(height: 20.h),
 
                           Obx(() {
                             if (controller.isLoading.value) {

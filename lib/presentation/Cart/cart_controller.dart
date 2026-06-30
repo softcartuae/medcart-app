@@ -27,6 +27,7 @@ enum PaymentMethod {
   debitCreditCard,
   cashDelivery,
   cardMachine,
+  telr,
 }
 
 class CartController extends GetxController {
@@ -47,8 +48,8 @@ class CartController extends GetxController {
   var total_amount = "0.00".obs;
   var total_quantity = "0".obs;
   var delivery_charge = "0.00".obs;
-  var currentLocation = Rx<LatLng>(LatLng(24.4971, 54.4060));
-  final Rx<LatLng> userLocation = LatLng(0, 0).obs;
+  var currentLocation = Rx<LatLng>(const LatLng(24.4971, 54.4060));
+  final Rx<LatLng> userLocation = const LatLng(0, 0).obs;
   var userData = Rx<Map<String, dynamic>?>(null);
   final RxString selectedTip = ''.obs;
   final RxString customTipAmount = ''.obs;
@@ -60,6 +61,9 @@ class CartController extends GetxController {
   final box = GetStorage();
   GetStorage Box = GetStorage();
   String currentDate = DateFormat('dd-MM-yyyy').format(DateTime.now());
+
+  final RxString currentOrderId = ''.obs;
+  final RxString currentOrderDate = ''.obs;
   @override
   void onInit() {
     super.onInit();
@@ -533,26 +537,15 @@ class CartController extends GetxController {
     return double.tryParse(numericString) ?? 0.0;
   }
 
-  Future<void> postOrder() async {
+  Future<Map<String, dynamic>?> postOrder() async {
     GetStorage bix = GetStorage();
-    // final DeliveryTimeController controller =
-    // Get.find<DeliveryTimeController>();
-    // final CollectionTimeController collectionTimecontroller =
-    // Get.find<CollectionTimeController>();
-
-    // final BottomNavController bottomNavController =
-    // Get.find<BottomNavController>();
     final String token = box.read('access_token');
 
-    print('count: ${total_quantity}');
-
-    print('method: $selectedPaymentMethod');
+    Map<String, dynamic> payment = {"url": "", "order_id": ""};
 
     double totalAmount = convertToDouble(totalPrice);
     double delivery = convertToDouble(
         delivery_charge.value.isNotEmpty ? delivery_charge.value : '0.0');
-
-    print('amount: $totalAmount');
 
     List<Map<String, dynamic>> items = getCartItems().map((item) {
       return {
@@ -562,24 +555,18 @@ class CartController extends GetxController {
         "services": (item['services'] as List<dynamic>?)
             ?.map((serviceItem) {
               final serviceId = serviceItem['service']?['id'];
-              // Ensure `service_id` is valid
-              if (serviceId == null) {
-                print("Invalid service_id for service: $serviceItem");
-                return null;
-              }
+              if (serviceId == null) return null;
               return {
-                "id": serviceId, // Nested `service_id`
+                "id": serviceId,
                 "name": serviceItem['service']?['name'] ?? 'Unknown Service',
                 "price": serviceItem['price'],
               };
             })
             .where((service) => service != null)
-            .toList(), // Filter out invalid services
+            .toList(),
       };
     }).toList();
 
-    print('Items: $items');
-    print(bix.read('selectedButton'));
     final String tipToSend =
         selectedTip.value == 'Custom' && customTipAmount.value.isNotEmpty
             ? customTipAmount.value
@@ -592,7 +579,7 @@ class CartController extends GetxController {
     if (selectedShopId == null) {
       Get.snackbar('Error', 'No shop selected',
           snackPosition: SnackPosition.BOTTOM);
-      return;
+      return null;
     }
 
     final Map<String, dynamic> body = {
@@ -623,88 +610,82 @@ class CartController extends GetxController {
         body: json.encode(body),
       );
 
-      print("body$body");
-      print("specialRequest$specialRequest");
-      print("tipToSend$tipToSend");
-      print("selectedPaymentMethod.value${selectedPaymentMethod.value}");
-      print(response.request);
       if (response.statusCode == 200) {
-        print("tipToSesssnd$tipToSend");
-        print("dhdhd$body");
-        print('Order placed successfully: ${response.body}');
-        // Try to extract orderId and orderDate from response
         String? createdOrderId;
         String? createdOrderDate;
+        String? paymentUrl;
         try {
           final Map<String, dynamic> respJson = json.decode(response.body);
+          payment["url"] = respJson['payment_url'];
+
           dynamic dataNode = respJson['data'] ?? respJson;
+          payment["order_id"] = dataNode['order_id'];
           if (dataNode is Map<String, dynamic>) {
             if (dataNode.containsKey('order') &&
                 dataNode['order'] is Map<String, dynamic>) {
               final orderNode = dataNode['order'] as Map<String, dynamic>;
-              if (orderNode['id'] != null)
-                createdOrderId = orderNode['id'].toString();
-              if (createdOrderId == null && orderNode['order_id'] != null) {
-                createdOrderId = orderNode['order_id'].toString();
-              }
-              final dynamic dateCandidate = orderNode['created_at'] ??
-                  orderNode['date'] ??
-                  orderNode['order_date'];
-              if (dateCandidate != null)
-                createdOrderDate = dateCandidate.toString();
-            }
-            if (createdOrderId == null && dataNode['order_id'] != null) {
-              createdOrderId = dataNode['order_id'].toString();
-            }
-            if (createdOrderId == null && dataNode['id'] != null) {
-              createdOrderId = dataNode['id'].toString();
-            }
-            if (createdOrderDate == null) {
-              final dynamic dateCandidate = dataNode['created_at'] ??
-                  dataNode['date'] ??
-                  dataNode['order_date'];
-              if (dateCandidate != null)
-                createdOrderDate = dateCandidate.toString();
+              createdOrderId =
+                  (orderNode['id'] ?? orderNode['order_id'])?.toString();
+              createdOrderDate = (orderNode['created_at'] ??
+                      orderNode['date'] ??
+                      orderNode['order_date'])
+                  ?.toString();
+            } else {
+              createdOrderId =
+                  (dataNode['id'] ?? dataNode['order_id'])?.toString();
+              createdOrderDate = (dataNode['created_at'] ??
+                      dataNode['date'] ??
+                      dataNode['order_date'])
+                  ?.toString();
             }
           }
         } catch (e) {}
         clearLocalCart();
         GetStorage().remove('status');
-        if (selectedPaymentMethodss.value.toLowerCase() == 'cash' ||
-            selectedPaymentMethodss.value.toLowerCase() == 'card') {
-          Get.dialog(
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Lottie.asset('assets/r00lF9hJbe.json'),
-                ],
-              ),
-            ),
-            barrierDismissible: false,
-            barrierColor: Colors.black.withOpacity(0.5),
-          );
 
-          Future.delayed(Duration(seconds: 4), () {
+        currentOrderId.value = payment["order_id"] ?? '';
+        currentOrderDate.value = createdOrderDate ?? '';
+
+        if (payment["url"].toString().isEmpty) {
+          Future.delayed(const Duration(seconds: 4), () {
             Get.offAll(() => Completedpage(
-                orderId: createdOrderId, orderDate: createdOrderDate));
+                orderId: payment["order_id"], orderDate: createdOrderDate));
           });
-        } else {
-          Get.offAll(() => CustomBottomNavBar());
         }
-        // Get.offAll(() => CustomBottomNavBar());
-        Get.snackbar(
-          'Order Success',
-          'Your order has been placed successfully!',
-          snackPosition: SnackPosition.BOTTOM,
-          duration: Duration(seconds: 1),
-        );
+
+        return payment;
       } else {
         print(
             'Failed to place order: ${response.statusCode} - ${response.body}');
+        return null;
       }
     } catch (e) {
       print('Error: $e');
+      return null;
+    }
+  }
+
+  Future<bool> checkPaymentStatus(String orderId) async {
+    final String token = box.read('access_token');
+    try {
+      final response = await http.get(
+        Uri.parse("${Api.ApiUrl}/payments/telr/status/$orderId"),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print("Payment Status Response ($orderId): ${response.body}");
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        // Assuming success if the API returns a positive status
+        return data['data']['payment_status'] == 'paid';
+      }
+      return false;
+    } catch (e) {
+      print("Error checking payment status: $e");
+      return false;
     }
   }
 
@@ -908,7 +889,7 @@ class CartController extends GetxController {
               }
             }
             clearLocalCart();
-            await Future.delayed(Duration(seconds: 1));
+            await Future.delayed(const Duration(seconds: 1));
             Get.offAll(() => CustomBottomNavBar());
           } else {
             Get.snackbar(
