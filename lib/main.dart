@@ -12,7 +12,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:armaan_mini_market/presentation/Language%20Selection/TranslationService.dart';
 import 'package:armaan_mini_market/presentation/Products/products_controller.dart';
 
-
 import 'firebase.dart';
 import 'l10n/app_localizations.dart';
 
@@ -42,6 +41,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return ScreenUtilInit(
       designSize: const Size(360, 690),
       minTextAdapt: true,
@@ -61,8 +61,7 @@ class MyApp extends StatelessWidget {
           Locale('en'),
           Locale('es'),
         ],
-        title: 'Groccery App',
-        // home: PrinterPage(),
+        title: 'Medcart',
         initialRoute: AppRoutes.Splash,
         getPages: AppPages.Lists,
         debugShowCheckedModeBanner: false,

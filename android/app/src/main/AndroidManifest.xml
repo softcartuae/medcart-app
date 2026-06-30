@@ -30,10 +30,10 @@
     </queries>
 
     <application
-        android:label="Soft Cart"
+        android:label="Medcart"
         android:name="${applicationName}"
         tools:replace="android:name, android:label"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/ic_launcher">
 
         <activity
             android:name=".MainActivity"

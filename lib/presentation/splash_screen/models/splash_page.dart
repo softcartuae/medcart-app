@@ -28,9 +28,8 @@ class SplashPage extends StatelessWidget {
                   const SizedBox(), // No error message
             );
           } else {
-            return Center(
-                child:
-                    const CircularProgressIndicator()); // Return empty widget
+            return const Center(
+                child: CircularProgressIndicator()); // Return empty widget
           }
         },
       ),

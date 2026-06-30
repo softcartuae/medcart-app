@@ -273,7 +273,7 @@ class PaymentMethodController extends GetxController {
         "change": changeAmount == 0 ? null : changeAmount
       },
       "delivery_charge": delivery,
-      "instractions": cartController.instractionsForApi,
+      "instructions": cartController.instractionsForApi,
       "total": {
         "count": cartcontroller.total_quantity.value,
         "amount": totalAmount,

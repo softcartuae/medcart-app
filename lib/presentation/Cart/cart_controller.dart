@@ -72,8 +72,6 @@ class CartController extends GetxController {
     }
   }
 
-
-
   void toggleDeliveryInstruction(String apiValue) {
     final next = Set<String>.from(deliveryInstructionsNotifier.value);
     if (next.contains(apiValue)) {
@@ -606,8 +604,8 @@ class CartController extends GetxController {
       "delivery_charge": delivery,
       "service_charge": "0.00",
       "tip": tipToSend,
-      "special_request": "${specialRequest}",
-      "instractions": instractionsForApi,
+      "special_request": "$specialRequest",
+      "instructions": instractionsForApi,
       "total": {
         "count": total_quantity.value,
         "amount": totalAmount,
@@ -669,9 +667,7 @@ class CartController extends GetxController {
                 createdOrderDate = dateCandidate.toString();
             }
           }
-        } catch (e) {
-          
-        }
+        } catch (e) {}
         clearLocalCart();
         GetStorage().remove('status');
         if (selectedPaymentMethodss.value.toLowerCase() == 'cash' ||
