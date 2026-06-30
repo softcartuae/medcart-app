@@ -5,7 +5,7 @@ class Api {
   static String type = GetStorage().read('selectedButton') ?? 'grocery';
   // static String BaseUrl = 'https://market.softcart.io/api/v1';
 
-  static String BaseUrl = 'https://market.softcart.io';
+  static String BaseUrl = 'https://medcart.softcart.io';
   static String ApiUrl = '$BaseUrl/api';
   static String ImageUrl = '$BaseUrl/storage/images';
   static String Category =
