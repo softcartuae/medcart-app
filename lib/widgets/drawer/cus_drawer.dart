@@ -270,11 +270,10 @@ class CustomMenu extends StatelessWidget {
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
+                    child: Material(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(12.r),
+                      clipBehavior: Clip.antiAlias,
                       child: ListTile(
                         leading: Container(
                           width: 34.w,

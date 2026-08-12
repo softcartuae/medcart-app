@@ -141,7 +141,7 @@ class ProductDetail extends StatelessWidget {
                           Text(
                             product.name,
                             style: TextStyle(
-                              fontSize: 20.sp,
+                              fontSize: 16.sp,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -258,7 +258,7 @@ class ProductDetail extends StatelessWidget {
                                 Text(
                                   '${value?.price ?? product.price} AED ',
                                   style: TextStyle(
-                                    fontSize: 16.sp,
+                                    fontSize: 14.sp,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 )
@@ -434,44 +434,48 @@ class ProductDetail extends StatelessWidget {
                             return Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
                                 borderRadius: BorderRadius.circular(10.r),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ListTile(
-                                    title: Text(
-                                      "Description",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16.sp,
-                                      ),
-                                    ),
-                                    trailing: Icon(
-                                      isExpanded
-                                          ? Icons.keyboard_arrow_up
-                                          : Icons.keyboard_arrow_down,
-                                      color: Colors.grey,
-                                    ),
-                                    onTap: () {
-                                      controller.toggleDescriptionExpansion();
-                                    },
-                                  ),
-                                  if (isExpanded)
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 16.w, vertical: 10.h),
-                                      child: Text(
-                                        (product.description ??
-                                                "No description available")
-                                            .toString(),
+                              child: Material(
+                                color: Colors.grey.shade100,
+                                borderRadius: BorderRadius.circular(10.r),
+                                clipBehavior: Clip.antiAlias,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    ListTile(
+                                      title: Text(
+                                        "Description",
                                         style: TextStyle(
-                                            fontSize: 14.sp,
-                                            color: Colors.black54),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14.sp,
+                                        ),
                                       ),
+                                      trailing: Icon(
+                                        isExpanded
+                                            ? Icons.keyboard_arrow_up
+                                            : Icons.keyboard_arrow_down,
+                                        color: Colors.grey,
+                                      ),
+                                      onTap: () {
+                                        controller.toggleDescriptionExpansion();
+                                      },
                                     ),
-                                ],
+                                    if (isExpanded)
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 16.w, vertical: 10.h),
+                                        child: Text(
+                                          (product.description ??
+                                                  "No description available")
+                                              .toString(),
+                                          style: TextStyle(
+                                              fontSize: 14.sp,
+                                              color: Colors.black54),
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
                             );
                           }),
@@ -480,7 +484,7 @@ class ProductDetail extends StatelessWidget {
                             Text(
                               'Similar Products',
                               style: TextStyle(
-                                fontSize: 18.sp,
+                                fontSize: 14.sp,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

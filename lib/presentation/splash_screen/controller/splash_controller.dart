@@ -8,12 +8,16 @@ import '../../bottomnav/page/bottom_nav.dart';
 import '../../shop.dart';
 import '../../shop_controller.dart';
 
+import '../../home_screen/controller/home_controller.dart';
+
 class SplashController extends GetxController {
   SplashScreenModel? splashData;
 
   @override
   void onInit() {
     super.onInit();
+    // Pre-initialize HomeController to fetch home categories/promotions during splash screen
+    Get.put(HomeController(), permanent: true);
     fetchSplashImage().then((_) => _init());
   }
 
@@ -29,6 +33,7 @@ class SplashController extends GetxController {
 
         if (splashResponse.success) {
           splashData = splashResponse.data;
+          update(); // Notify GetBuilder to rebuild the UI with the loaded splash image
         }
       }
     } catch (e) {
@@ -37,7 +42,7 @@ class SplashController extends GetxController {
   }
 
   Future<void> _init() async {
-    await Future.delayed(const Duration(seconds: 4)); // Splash delay
+    await Future.delayed(const Duration(seconds: 2)); // Reduced delay to 2 seconds for faster launch
 
     final box = GetStorage(); // Initialize GetStorage
     bool isLoggedIn = box.read('isLoggedIn') ?? false;

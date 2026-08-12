@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../data/apiClient/api.dart';
 import '../controller/splash_controller.dart';
 
@@ -9,13 +10,11 @@ class SplashPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SplashController splashController = Get.put(SplashController());
-
     return Scaffold(
       backgroundColor: Colors.white,
-      body: FutureBuilder(
-        future: splashController.fetchSplashImage(),
-        builder: (context, snapshot) {
+      body: GetBuilder<SplashController>(
+        init: SplashController(), // Instantiates and registers SplashController
+        builder: (splashController) {
           if (splashController.splashData != null) {
             return CachedNetworkImage(
               imageUrl:
@@ -23,13 +22,29 @@ class SplashPage extends StatelessWidget {
               width: double.infinity,
               height: double.infinity,
               fit: BoxFit.fill,
-              placeholder: (context, url) => const SizedBox(), // No loader
-              errorWidget: (context, url, error) =>
-                  const SizedBox(), // No error message
+              placeholder: (context, url) => Center(
+                child: Image.asset(
+                  'assets/appicon_foreground.png',
+                  width: 150.w,
+                  height: 150.h,
+                ),
+              ),
+              errorWidget: (context, url, error) => Center(
+                child: Image.asset(
+                  'assets/appicon_foreground.png',
+                  width: 150.w,
+                  height: 150.h,
+                ),
+              ),
             );
           } else {
-            return const Center(
-                child: CircularProgressIndicator()); // Return empty widget
+            return Center(
+              child: Image.asset(
+                'assets/appicon_foreground.png',
+                width: 150.w,
+                height: 150.h,
+              ),
+            );
           }
         },
       ),

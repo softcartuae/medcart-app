@@ -48,39 +48,42 @@ class FavoritesPage extends StatelessWidget {
                   color: Colors.grey.shade50,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
-                child: ListTile(
-                  leading: CustomNetworkImage(
-                    imageUrl: item['image']!,
-                    width: 50.w,
-                    height: 50.h,
-                    fit: BoxFit.cover,
-                  ),
-                  title: Text(
-                    item['name']!,
-                    style: GoogleFonts.roboto(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16.sp,
+                child: Material(
+                  color: Colors.transparent,
+                  child: ListTile(
+                    leading: CustomNetworkImage(
+                      imageUrl: item['image']!,
+                      width: 50.w,
+                      height: 50.h,
+                      fit: BoxFit.cover,
                     ),
-                  ),
-                  subtitle: Text(
-                    item['price']!,
-                    style: GoogleFonts.roboto(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14.sp,
+                    title: Text(
+                      item['name']!,
+                      style: GoogleFonts.roboto(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16.sp,
+                      ),
                     ),
-                  ),
-                  trailing: IconButton(
-                    icon: Icon(
-                      Icons.remove_circle_outline_rounded,
-                      color: AppColors.primary,
+                    subtitle: Text(
+                      item['price']!,
+                      style: GoogleFonts.roboto(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14.sp,
+                      ),
                     ),
-                    onPressed: () {
-                      favoriteController.toggleFavorite(
-                        item['name']!,
-                        item['price']!,
-                        item['image']!,
-                      );
-                    },
+                    trailing: IconButton(
+                      icon: Icon(
+                        Icons.remove_circle_outline_rounded,
+                        color: AppColors.primary,
+                      ),
+                      onPressed: () {
+                        favoriteController.toggleFavorite(
+                          item['name']!,
+                          item['price']!,
+                          item['image']!,
+                        );
+                      },
+                    ),
                   ),
                 ),
               );

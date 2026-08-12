@@ -138,7 +138,9 @@ class LaundryCategories extends StatelessWidget {
                             // ),
                           ),
                           child: CustomNetworkImage(
-                            imageUrl: '${Api.ImageUrl}/${category.image}',
+                            imageUrl: category.image == 'default_image.png'
+                                ? '${Api.ImageUrl}/default.jpg'
+                                : '${Api.ImageUrl}/categories/thumbs/${category.image}',
                             errorWidget: Icon(
                               Icons.image_not_supported_outlined,
                               size: 40.w,

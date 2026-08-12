@@ -116,7 +116,11 @@ class NotificationPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: ListTile(
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(15.r),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
                     contentPadding: EdgeInsets.all(15.w),
                     leading: Stack(
                       clipBehavior: Clip.none,
@@ -189,7 +193,8 @@ class NotificationPage extends StatelessWidget {
                     ),
                   ),
                 ),
-              );
+              ),
+            );
             },
           ),
         );

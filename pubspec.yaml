@@ -1,4 +1,4 @@
-name: armaan_mini_market
+name: medcart
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -48,7 +48,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   flutter_screenutil:
   get:
-  google_fonts:
+  google_fonts: ^8.2.0
   carousel_slider:
   smooth_page_indicator:
   get_storage:

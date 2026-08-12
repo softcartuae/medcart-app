@@ -97,8 +97,8 @@ class Account extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          iconTheme: IconThemeData(color: Colors.white),
-          systemOverlayStyle: SystemUiOverlayStyle(
+          iconTheme: const IconThemeData(color: Colors.white),
+          systemOverlayStyle: const SystemUiOverlayStyle(
             statusBarColor: AppColors.primary,
             statusBarIconBrightness: Brightness.light,
           ),
@@ -224,12 +224,11 @@ class Account extends StatelessWidget {
                                     return Padding(
                                       padding:
                                           EdgeInsets.symmetric(vertical: 8.0),
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: Colors.grey.shade200,
-                                          borderRadius:
-                                              BorderRadius.circular(12.r),
-                                        ),
+                                      child: Material(
+                                        color: Colors.grey.shade200,
+                                        borderRadius:
+                                            BorderRadius.circular(12.r),
+                                        clipBehavior: Clip.antiAlias,
                                         child: ListTile(
                                           leading: Container(
                                             width: 34.w,

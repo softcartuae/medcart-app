@@ -157,35 +157,40 @@ class CollectionTimeSection extends StatelessWidget {
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10.r),
                             border: Border.all(color: Colors.grey.shade200)),
-                        child: ListTile(
-                          title: Text(items[index],
-                              style: TextStyle(fontSize: 14.sp)),
-                          trailing: Obx(() {
-                            return Container(
-                              height: 30.h,
-                              width: 34.w,
-                              decoration: BoxDecoration(
-                                  color: Colors.grey.shade100,
-                                  borderRadius: BorderRadius.circular(30.r)),
-                              child: Checkbox(
-                                value: isCheckedList[index],
-                                onChanged: (value) {
-                                  collectionTimeController
-                                      .toggleCheckbox(index);
-                                },
-                                activeColor: Colors.transparent,
-                                checkColor: AppColors.primary,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5.r)),
-                                side: MaterialStateBorderSide.resolveWith(
-                                  (states) => BorderSide.none,
+                        child: Material(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(10.r),
+                          clipBehavior: Clip.antiAlias,
+                          child: ListTile(
+                            title: Text(items[index],
+                                style: TextStyle(fontSize: 14.sp)),
+                            trailing: Obx(() {
+                              return Container(
+                                height: 30.h,
+                                width: 34.w,
+                                decoration: BoxDecoration(
+                                    color: Colors.grey.shade100,
+                                    borderRadius: BorderRadius.circular(30.r)),
+                                child: Checkbox(
+                                  value: isCheckedList[index],
+                                  onChanged: (value) {
+                                    collectionTimeController
+                                        .toggleCheckbox(index);
+                                  },
+                                  activeColor: Colors.transparent,
+                                  checkColor: AppColors.primary,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5.r)),
+                                  side: MaterialStateBorderSide.resolveWith(
+                                    (states) => BorderSide.none,
+                                  ),
                                 ),
-                              ),
-                            );
-                          }),
-                          onTap: () {
-                            collectionTimeController.toggleCheckbox(index);
-                          },
+                              );
+                            }),
+                            onTap: () {
+                              collectionTimeController.toggleCheckbox(index);
+                            },
+                          ),
                         ),
                       ),
                     ],

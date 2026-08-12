@@ -40,7 +40,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    promotionController.fetchPromotion();
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
@@ -260,9 +259,7 @@ class HomePage extends StatelessWidget {
                               height: ScreenUtil().screenHeight > 1024
                                   ? 40.h
                                   : 1.h),
-                          // MostPopularPage(),
-                          // PopularProductPage(),
-                          // TopDiscountPage(),
+                         
                           BrandGridSection(),
                           SizedBox(height: 10.h),
                           FeaturedImageSlider(),

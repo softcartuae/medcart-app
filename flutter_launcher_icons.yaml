@@ -2,3 +2,5 @@ flutter_icons:
   android: true
   ios: true
   image_path: "assets/appicon.jpeg"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/appicon_foreground.png"

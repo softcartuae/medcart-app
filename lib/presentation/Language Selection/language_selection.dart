@@ -42,7 +42,7 @@ class WelcomePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image(image: AssetImage('assets/logo.png'), width: 100.w),
+                Image(image: AssetImage('assets/appicon_foreground.png'), width: 100.w),
                 // Dynamic localized text
                 Text(AppLocalizations.of(context)!.hello),
                 SizedBox(height: 20),
